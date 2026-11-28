@@ -18,8 +18,8 @@ problems, behind on none; the headline stands. The worked examples accepted none
 answers and rejected 31 of 86 right ones. 102 trials, 14.3 GPU-hours, all on the registered
 code, model digest and Ollama 0.40.11; tables in `dev/results/aoc2026/`. What is next, in priority
 order, is `PLAN.md`, "Open": the submission step's two defects (code), then a portfolio test on
-the 2026 puzzles (the maintainer's decision). Draft PRs #116 (file confinement) and #117 (a PLAN
-note) were held for the freeze and can now merge. Nothing is running.
+the 2026 puzzles (the maintainer's decision). File confinement for generated code
+(#110), held for the freeze, is restored, off by default. Nothing is running.
 
 ### The AoC 2026 registration (2026-11-14)
 
