@@ -54,7 +54,8 @@ Recorded 2026-11-14:
   repository's news). No training cutoff is stated on its Ollama page, its Hugging Face model
   card or its repository; the release date bounds it.
 - **Code and prompts:** as at commit `be93751`, tagged `aoc2026-registered`; later commits change
-  only documentation and comments.
+  only documentation, comments and code the runs don't execute (the checks in
+  `dev/recompute_results.py` and their tests, and the video sources in `dev/video/`).
 - **Configurations:** `config/nightly.yaml`. Fingerprints `71ebf97447af` (Part 1), `82198a33b31c`
   (Part 2 cold), `20faa44d9480` (Part 2 with context).
 - **Instrument:** Ollama 0.40.11; machine `m5pro-64` (Apple M5 Pro, 64 GB, macOS 27.0.1;
@@ -167,7 +168,7 @@ Built 2026-11-13, each with the test that fails without it:
    every path that runs generated code, off by default. With it on, the 69-solution ledger
    re-verifies 69/69, and the `--trials 3` pre-run check with it on gave 6/6 (2024 d1, fingerprint
    `1ac712678732`, run `20261113T183412Z_m5pro-precheck-sandbox`).
-   `tests/integration/test_sandbox_profile.py`.
+   `tests/integration/test_network_sandbox.py`.
 4. **The hidden-text audit** (`shared/page_audit.py`): hidden elements, comments, invisible
    characters and hover text in the puzzle articles; a day with any but hover text is reported
    apart and its submissions held. All but hover text is stripped before the prompt
