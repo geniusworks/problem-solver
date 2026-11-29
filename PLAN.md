@@ -88,11 +88,11 @@ of the reference model's 326 solves).
    correct ones. **Selection with the example as the only check**, on that run's 35 three-draft
    trials: taking the first draft that passes the example and answers solves 12, takes a wrong
    draft in 15 and finds nothing in 8; the oracle, choosing among the same drafts, solves 14. On
-   this problem one worked example lets through more wrong drafts than right ones. What
-   remains: the same on more problems, with more than one example where the page has them; the
-   AoC 2026 registration measures it on every attempt there. This
-   stands in for the partial checkers of other domains (unit tests, static analysis). Small, no
-   new GPU work beyond that set.
+   this problem one worked example lets through more wrong drafts than right ones. **On unseen
+   problems 2026-12-12** (`aoc2026-results.md`, every scored AoC 2026 attempt): the examples
+   accepted none of 19 wrong answers and rejected 31 of 86 right ones. What remains: the same
+   with more than one example where the page has them. This stands in for the partial checkers
+   of other domains (unit tests, static analysis). Small, no new GPU work beyond that set.
 2. **Where is AoC hard-wired?** Audit the seams (verification is keyed on year/day/part,
    `shared/verification.py`; fetch, parsing and prompts are AoC-shaped) and define a minimal
    problem-and-checker interface, shaped by what step 1 shows a checker must provide.
@@ -100,7 +100,11 @@ of the reference model's 326 solves).
    after the models' cutoff, and repeat the arm-1 sampling test there under the same rules
    (registered prediction, `--trials` ≥ 3).
 
-None of this displaces AoC 2026, which has a date; step 1 can run alongside it.
+Offering that interface to other agents, over the A2A (Agent2Agent) protocol, waits on step 2
+and on an agent that needs it. It would be an Agent Card with one skill, solving a problem with
+its checker, that returns the answer with the checker's verdict. It is a wrapper, not a
+measurement: it changes no solve rate. And because it runs model-written code for problems sent
+from outside, it needs file confinement on (`execution.confine_files`) and callers authenticated.
 
 ## Tested: speed-directed repair under the corrected harness
 
