@@ -97,6 +97,12 @@ of the reference model's 326 solves).
    after the models' cutoff, and repeat the arm-1 sampling test there under the same rules
    (registered prediction, `--trials` ≥ 3).
 
+Offering that interface to other agents, over the A2A (Agent2Agent) protocol, waits on step 2
+and on an agent that needs it. It would be an Agent Card with one skill, solving a problem with
+its checker, that returns the answer with the checker's verdict. It is a wrapper, not a
+measurement: it changes no solve rate. And because it runs model-written code for problems sent
+from outside, it needs file confinement on (`execution.confine_files`) and callers authenticated.
+
 None of this displaces AoC 2026, which has a date; step 1 can run alongside it.
 
 ## Tested: speed-directed repair under the corrected harness
