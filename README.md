@@ -390,9 +390,9 @@ one-way, so the ensemble was not run. AoC 2026 ran unattended 2026-12-01 to 12-1
 (`dev/progress/aoc2026-results.md`): 19 of 23 parts accepted, Part 1 first drafts at the
 2024–2025 rate (28 of 36 against 23 of 30), and the registered context test confirmed that the Part 1 context informs. Open, in
 priority order (`PLAN.md`, "Open"):
-1. **Two defects in the submission step**, found on the 2026 run: the text `None` is posted as
-   an answer, and answers that failed the worked examples are posted when nothing better exists.
-   *Waits on* code, with tests.
+1. **Whether to post answers that failed the worked examples**, as the submission step does
+   when nothing better exists: on the 2026 run that spent budget on wrong answers but also won
+   Day 3 Part 1. *Waits on* the maintainer's decision.
 2. **A portfolio test on the 2026 puzzles**: whether a second model solves what the reference
    missed, offline against the accepted answers. *Waits on* the maintainer's decision.
 

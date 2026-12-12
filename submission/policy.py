@@ -23,6 +23,9 @@ _ANSWERED = frozenset({Outcome.UNVERIFIED, Outcome.WRONG, Outcome.SOLVED, Outcom
 # AoC answers are single tokens; anything else is not a submittable answer.
 _MAX_ANSWER_LENGTH = 64
 
+# What a program prints when its function returned nothing: an output, not an answer.
+_NO_VALUE = frozenset({"None"})
+
 PENDING = "pending"
 
 
@@ -66,7 +69,8 @@ def normalise(answer: Optional[str]) -> Optional[str]:
     """The submittable form of a recorded answer, or None if it is not one. An unverified
     record keeps the program's whole output; the answer is its last line, as the oracle reads it."""
     text = answer_line(answer)
-    if not text or len(text) > _MAX_ANSWER_LENGTH or any(c.isspace() for c in text):
+    if (not text or text in _NO_VALUE or len(text) > _MAX_ANSWER_LENGTH
+            or any(c.isspace() for c in text)):
         return None
     return text
 

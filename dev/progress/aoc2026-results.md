@@ -85,11 +85,13 @@ taken after the examples and consensus, and on those days no draft passed the ex
 - **Day 10 Part 2.** The only candidates, `0` and `1`, both wrong.
 - **Day 12 Part 1.** `19472200` too low, which ruled out `-1`, `0` and `18`; then `None`, wrong.
 
-Two defects in the submission step, both to be fixed now the event is scored: an answer that is
-the text `None` (a program printing Python's `None`) is a candidate, and was posted twice, each
-time when "too low" had already ruled out every other candidate; and answers that failed the
-worked examples are posted when nothing better exists, which spent budget on `0`, `0,0` and `1`.
-Neither cost an answer that could have been right.
+Two weaknesses in the submission step, neither of which cost an answer that could have been
+right. An answer that was the text `None` (a program printing Python's `None`) was a candidate,
+and was posted twice, each time when "too low" had already ruled out every other candidate; it is
+no longer one (fixed after the run, in `submission/policy.py`). And answers that failed the
+worked examples are posted when nothing better exists, which spent budget on `0`, `0,0` and `1`
+but also got Day 3 Part 1 accepted, where every correct draft failed the example; whether to keep
+doing so is open, in `PLAN.md`.
 
 ## Not in this write-up
 

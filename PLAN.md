@@ -13,11 +13,11 @@ is the binding cost; portfolios: the one complementary pair was one-way, so the 
 run. In priority order; nothing starts without the maintainer's go, and each item says what it waits
 on:
 
-1. **Two defects in the submission step**, found on the AoC 2026 run
-   (`aoc2026-results.md`, "The misses"): `submission/policy.py` takes the text `None` as an
-   answer, and posts answers that failed the worked examples when nothing better exists. Neither
-   cost an answer that could have been right in 2026. *Waits on* code, each with the test that
-   fails without it.
+1. **Whether to post answers that failed the worked examples**, found on the AoC 2026 run
+   (`aoc2026-results.md`, "The misses"): the submission step posts them when nothing better
+   exists. That spent budget on `0`, `0,0` and `1`, but it also got Day 3 Part 1 accepted, where
+   every correct draft failed the example. *Waits on* the maintainer's decision, then code with
+   the test that fails without it.
 2. **A portfolio test on the AoC 2026 puzzles**: arm 3 again, on problems no model has seen,
    offline against the experiment account's accepted answers and never posting. The reference
    missed Day 7, 9 and 10 Part 2 and Day 12 Part 1. *Waits on* the maintainer's decision, then a

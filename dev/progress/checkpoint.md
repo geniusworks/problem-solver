@@ -17,9 +17,10 @@ with the Part 1 context, +42 points (95% Newcombe interval +18 to +60), ahead on
 problems, behind on none; the headline stands. The worked examples accepted none of 19 wrong
 answers and rejected 31 of 86 right ones. 102 trials, 14.3 GPU-hours, all on the registered
 code, model digest and Ollama 0.40.11; tables in `dev/results/aoc2026/`. What is next, in priority
-order, is `PLAN.md`, "Open": the submission step's two defects (code), then a portfolio test on
-the 2026 puzzles (the maintainer's decision). File confinement for generated code
-(#110), held for the freeze, is restored, off by default. Nothing is running.
+order, is `PLAN.md`, "Open": whether to post answers that failed the worked examples, then a
+portfolio test on the 2026 puzzles (both the maintainer's decision). An answer that is the text
+`None` is no longer a candidate. File confinement for generated code (#110), held for the freeze,
+is restored, off by default. Nothing is running.
 
 ### The AoC 2026 registration (2026-11-14)
 

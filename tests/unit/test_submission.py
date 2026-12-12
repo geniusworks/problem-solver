@@ -98,6 +98,12 @@ def test_candidates_are_pooled_deduplicated_and_ranked():
     assert [(c.answer, c.trials) for c in ranked] == [("20", 3), ("10", 1), ("30", 1), ("40", 1)]
 
 
+def test_a_program_that_printed_none_offers_no_candidate():
+    # posted as an answer on 2026 day 9 part 2 and day 12 part 1
+    runs = [experiment(trial(attempt("None"), attempt("working...\nNone"), attempt("7")))]
+    assert [c.answer for c in rank_candidates(runs, PROBLEM)] == ["7"]
+
+
 def test_a_part_not_reached_offers_no_candidates():
     runs = [experiment(trial(attempt("5"), outcome=Outcome.NOT_REACHED))]
     assert rank_candidates(runs, PROBLEM) == []
