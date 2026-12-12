@@ -12,6 +12,9 @@ venv/bin/python dev/verify_solutions.py
 
 It exits non-zero if any recorded solution is wrong, errors, or cannot be verified.
 
+The AoC 2026 programs are in `2026/`, with their own table in `2026/README.md`: they were solved
+on the experiment account, whose inputs and answers differ from those below.
+
 ## Verified solutions
 
 | Year | Day | Part | Answer | LLM Model(s) | Recorded (UTC) | Solution File |
