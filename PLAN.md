@@ -35,6 +35,12 @@ Done 2026-12-12:
 - **Worked examples on unseen problems:** of the scored attempts, they accepted none of 19 wrong
   answers and rejected 31 of 86 right ones (26 on two Part 1s whose answers the submission step's
   pooling still got accepted).
+- **File confinement for generated code restored** (#110, reverted by #115 for the freeze).
+  `execution.confine_files` extends the no-network sandbox profile: no reading under the home
+  directory, the repository or the temp directory beyond the run's own files, and no writes
+  outside its directory. Off by default, and the profile is byte-identical while off; turning it
+  on is an instrument change (a row in `dev/benchmarks/cross-machine-results.md` and the
+  `--trials 3` pre-run check).
 
 Done 2026-11-12:
 - **Speed-directed repair on 2025 d9 p2: inconclusive** (`m5pro-d9p2-speed-repair.md`).
@@ -180,13 +186,6 @@ replay differs unexplained is reverted and waits. The rest wait until after the 
 7. **At the next toolchain update,** drop the `isinstance(element, Tag)` guard in
    `shared/page_audit.py`'s `audit_page`: newer BeautifulSoup type hints make it always true, and
    mypy then reports the `continue` as unreachable. The pinned toolchain passes.
-8. **Merge the file confinement for generated code (PR #110),** once the last 2026 trial is
-   scored. `execution.confine_files` extends the no-network sandbox profile: no reading under
-   the home directory, the repository or the temp directory beyond the run's own files, and no
-   writes outside its directory. It is off by default and leaves the profile byte-identical
-   while off, but the nightly runs from the live checkout, and the registration records its code
-   as frozen at `aoc2026-registered`. Turning it on afterwards is an instrument change: a row in
-   `dev/benchmarks/cross-machine-results.md` and the `--trials 3` pre-run check.
 
 The problem-and-checker boundary is "Beyond AoC", step 2, shaped by the second domain rather than
 built ahead of it. Not planned: a second LLM provider (nothing measured needs one yet), and
@@ -846,8 +845,10 @@ The Milestone C deferred cleanups are done (PR #26), and so are the 2026-11-09 o
 clean on all code and runs in CI, `OllamaProvider` takes its model as a required argument (the
 stale `codellama:7b` default is gone), and autopep8 is 2.3.2 (formatter output byte-identical to
 2.0.4 on all 74 recorded and fixture programs). Generated code runs without `.env` secrets and under resource limits,
-including an 8 GB memory cap that macOS also enforces (`shared/sandbox.py`), but with network access and the user's file permissions; a macOS sandbox
-profile that denies network is the next step if less trusted code is ever run.
+including an 8 GB memory cap that macOS also enforces (`shared/sandbox.py`). A macOS sandbox profile
+can also deny it the network (`execution.deny_network`, required by the AoC 2026 nightly run) and
+confine it to its own run's files (`execution.confine_files`); both are off by default, so the
+measurement path keeps network access and the user's file permissions.
 
 ## Documentation
 
