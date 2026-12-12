@@ -389,6 +389,105 @@ def repair_share_of_solves() -> str:
     return f"{ref[0]} of {ref[1]} vs {muse[0]} of {muse[1]}"
 
 
+# -- AoC 2026 (dev/results/aoc2026/, the experiment account's runs) ---------------
+
+def _aoc2026(name: str) -> List[dict]:
+    return [r for r in _rows(f"aoc2026/{name}") if r["problem_id"].startswith("2026_")]
+
+
+TRIALS_2026 = _aoc2026("trials.csv")
+ATTEMPTS_2026 = _aoc2026("attempts.csv")
+
+
+def _arm(run: str) -> str:
+    """The nightly configuration a 2026 run belongs to: part1, cold or context."""
+    return next(arm for key, arm in (("-p1-", "part1"), ("-p2-cold_", "cold"),
+                                     ("-p2-context_", "context")) if key in run)
+
+
+def _first_draft(attempt: dict) -> bool:
+    return (attempt["stage"] == "generate" and attempt["draft_index"] in ("0", "")
+            and attempt["repair_iteration"] in ("0", ""))
+
+
+def _by_problem(arm: str, first: bool) -> Dict[str, List[int]]:
+    """Per problem, [solved, trials] for one arm: by the first draft, or by the trial."""
+    counts: Dict[str, List[int]] = defaultdict(lambda: [0, 0])
+    if first:
+        for attempt in ATTEMPTS_2026:
+            if _arm(attempt["run"]) == arm and _first_draft(attempt):
+                counts[attempt["problem_id"]][0] += attempt["outcome"] == "solved"
+                counts[attempt["problem_id"]][1] += 1
+    else:
+        for trial in TRIALS_2026:
+            if _arm(trial["run"]) == arm:
+                counts[trial["problem_id"]][0] += trial["outcome"] == "solved"
+                counts[trial["problem_id"]][1] += 1
+    return counts
+
+
+def _total(counts: Dict[str, List[int]]) -> Tuple[int, int]:
+    return sum(c[0] for c in counts.values()), sum(c[1] for c in counts.values())
+
+
+def aoc2026_context_test() -> str:
+    """The held-out context test's primary outcome (first drafts), its interval, the per-problem
+    signs, and the rates with repair beside it."""
+    cold, context = _by_problem("cold", True), _by_problem("context", True)
+    (a, n1), (b, n2) = _total(cold), _total(context)
+    ahead = sum(context[p][0] > cold[p][0] for p in cold)
+    behind = sum(context[p][0] < cold[p][0] for p in cold)
+    final = _total(_by_problem("cold", False)), _total(_by_problem("context", False))
+    return (f"first drafts {a}/{n1} -> {b}/{n2} ({round(100 * (b / n2 - a / n1)):+d} points, "
+            f"{newcombe(a, n1, b, n2)}); ahead on {ahead} of {len(cold)}, behind on {behind}; "
+            f"with repair {frac(final[0])} -> {frac(final[1])}")
+
+
+def aoc2026_parts() -> str:
+    """Part 1 trials and first drafts; parts with an accepted answer (any attempt scored solved)."""
+    first, trials = _total(_by_problem("part1", True)), _total(_by_problem("part1", False))
+    parts = {t["problem_id"] for t in TRIALS_2026}
+    accepted = {a["problem_id"] for a in ATTEMPTS_2026 if a["outcome"] == "solved"}
+    part1 = [p for p in parts if p.endswith("part1")]
+    return (f"Part 1 trials {frac(trials)}, first drafts {frac(first)}; accepted "
+            f"{len(accepted & set(part1))} of {len(part1)} Part 1s, {len(accepted)} of {len(parts)} parts")
+
+
+SCANS = ("scan2025-samp1", "scan-qwen38-samp1", "m5pro-scan-d16-25-qwen38-samp1")
+
+
+def aoc2026_against_2024_2025() -> str:
+    """First drafts on 2024-2025 (the single-draft cross-year scans, Part 2 without the Part 1
+    statement) against 2026 (Part 1, and the cold arm's Part 2): Part 2 over days Part 1 solved."""
+    runs = {name for name, run in RUNS.items() if run["config_name"] in SCANS}
+    trial = {(t["run"], t["problem_id"]): t["outcome"] for t in TRIALS if t["run"] in runs}
+    first = {(a["run"], a["problem_id"]): a["outcome"] for a in ATTEMPTS
+             if a["run"] in runs and _first_draft(a)}
+    p1, p2 = [0, 0], [0, 0]
+    for run, problem in trial:
+        if problem.endswith("part1"):
+            p1[0] += first.get((run, problem)) == "solved"
+            p1[1] += 1
+            if trial[(run, problem)] == "solved":
+                p2[0] += first.get((run, problem[:-1] + "2")) == "solved"
+                p2[1] += 1
+    now1, now2 = _total(_by_problem("part1", True)), _total(_by_problem("cold", True))
+    return (f"Part 1 {p1[0]}/{p1[1]} -> {frac(now1)} ({newcombe(p1[0], p1[1], *now1)}); "
+            f"Part 2 cold {p2[0]}/{p2[1]} -> {frac(now2)} ({newcombe(p2[0], p2[1], *now2)})")
+
+
+def aoc2026_examples() -> str:
+    """Scored attempts with a worked example: wrong ones that passed every example, solved ones
+    that failed one."""
+    scored = [a for a in ATTEMPTS_2026 if a["outcome"] in ("solved", "wrong")
+              and a["examples_total"] not in ("", "0")]
+    wrong = [a for a in scored if a["outcome"] == "wrong"]
+    right = [a for a in scored if a["outcome"] == "solved"]
+    accepts = sum(a["examples_passed"] == a["examples_total"] for a in wrong)
+    rejects = sum(a["examples_passed"] != a["examples_total"] for a in right)
+    return f"{len(scored)} scored; false accepts {accepts} of {len(wrong)}; false rejects {rejects} of {len(right)}"
+
+
 @dataclass
 class Claim:
     name: str
@@ -482,6 +581,34 @@ CLAIMS = [
                           "17 of\nits 326 solved cells were solved by repair", "solved 14 of\nits 131 by repair",
                           "contributed 17 of the reference model's 326 solves", "(17 of its 326 solves came from repair)"],
            "PLAN.md": ["repair produced 17\nof the reference model's 326 solves"]}),
+    Claim("AoC 2026 held-out context test", aoc2026_context_test,
+          "first drafts 6/33 -> 20/33 (+42 points, +18 to +60); ahead on 7 of 11, behind on 0; "
+          "with repair 4/33 -> 21/33",
+          {"README.md": ["the first draft solved 20 of 33 trials with the Part 1 context and 6 of 33 without",
+                         "95% interval for the gap +18 to +60 points"],
+           "RESULTS.md": ["| **20/33** | against cold: +42 points (+18 to +60) |",
+                          "ahead on 7 of 11 Part 2s and behind on none", "With repair, beside it: 4/33 and 21/33."],
+           "PLAN.md": ["first drafts 6/33 cold and 20/33 with the context, +42 points"],
+           "dev/progress/checkpoint.md": ["first drafts 6/33 cold, 20/33"],
+           "dev/progress/part2-context-heldout-plan.md": ["cold 6/33, with the\nPart 1 context 20/33, +42 points (95% Newcombe interval +18 to +60"],
+           "dev/progress/aoc2026-results.md": ["The context arm was ahead on 7 of the 11 Part 2s, behind on none",
+                                               "21 of 33 against 4 of 33"]}),
+    Claim("AoC 2026 parts", aoc2026_parts,
+          "Part 1 trials 26/36, first drafts 28/36; accepted 11 of 12 Part 1s, 19 of 23 parts",
+          {"README.md": ["19 of 23 parts accepted", "19 of 23 parts were accepted"],
+           "RESULTS.md": ["| parts accepted | **19 of 23** |", "| Part 1, three drafts a trial | 26/36 trials, **28/36 first drafts** |"],
+           "PLAN.md": ["Part 1 26/36 trials, 28/36 first drafts"],
+           "dev/progress/aoc2026-results.md": ["**Part 1: 26 of 36 trials solved, 28 of 36 first drafts; 11 of 12 Part 1s accepted.**",
+                                               "| **all** | **28, 26 of 36** | **6, 4 of 33** | **20, 21 of 33** | **19 of 23** |"]}),
+    Claim("AoC 2026 against 2024-2025", aoc2026_against_2024_2025,
+          "Part 1 23/30 -> 28/36 (-19 to +22); Part 2 cold 8/24 -> 6/33 (-38 to +7)",
+          {"README.md": ["(28 of 36 against 23 of 30)"],
+           "RESULTS.md": ["23/30 first drafts (95% interval for the change −19 to +22 points)", "| 6/33 | 2024–2025 scans: 8/24 (−38 to +7) |"],
+           "dev/progress/aoc2026-results.md": ["(+1 point, −19 to +22)", "(−15 points, −38 to +7)"]}),
+    Claim("AoC 2026 worked examples", aoc2026_examples,
+          "105 scored; false accepts 0 of 19; false rejects 31 of 86",
+          {"RESULTS.md": ["0 of 19 wrong passed; 31 of 86 right failed"],
+           "dev/progress/aoc2026-results.md": ["0 of 19 the accepted answer rejected passed every\n   example, and 31 of 86 it accepted failed one"]}),
     Claim("arm 3 decider", arm3, "10/10 vs 1/10, p 0.0001",
           {"RESULTS.md": ["10/10 against the reference's 1/10 in the decider (+90 points", "one-sided Fisher p = 0.0001). It also gave"],
            O: ["10 times in 10 that my reference model solved once in 10"], D: [">10 of 10<", ">1 of 10<"]}),

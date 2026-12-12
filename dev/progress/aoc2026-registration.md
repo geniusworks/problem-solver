@@ -1,10 +1,11 @@
 # AoC 2026 registration
 
-**Status (2026-11-14): registered.** The engineering below is built, tested offline, and has
-passed its end-to-end test on past puzzles from the experiment account, test night and the
-changed configurations included (below). Its decisions are made (the end) and what it freezes is
-recorded (below, "Frozen before 2026-12-01"). From now until the last 2026 trial is scored,
-nothing it names changes; the session cookie is refreshed around 2026-11-29. It covers the clean contamination test (`PLAN.md` §4b) and the run conditions for the
+**Status (2026-12-12): run and scored** (`aoc2026-results.md`). The nightly run ran
+2026-12-01 to 12-12 under everything below, unchanged, and every trial whose part has an accepted
+answer is scored; the freeze ends here. Registered 2026-11-14: the engineering below was built,
+tested offline, and passed its end-to-end test on past puzzles from the experiment account, test
+night and the changed configurations included. Its decisions are at the end and what it froze is
+under "Frozen before 2026-12-01". It covers the clean contamination test (`PLAN.md` §4b) and the run conditions for the
 held-out Part 1 context test (`part2-context-heldout-plan.md`), whose design and readings are
 registered there.
 

@@ -1,7 +1,11 @@
-# Plan: does the Part 1 context inform, or cue recall? — registered design on AoC 2026, not yet run
+# Plan: does the Part 1 context inform, or cue recall? — registered design, run on AoC 2026
 
-**Status (2026-11-09): approved design; runs during AoC 2026** (opens 2026-12-01). Runs under
-the AoC 2026 registration (`aoc2026-registration.md`), on its experiment account.
+**Status (2026-12-12): run; confirms.** First drafts on the 2026 Part 2s: cold 6/33, with the
+Part 1 context 20/33, +42 points (95% Newcombe interval +18 to +60, trials treated as
+independent), ahead on 7 of 11 problems and behind on none. By the readings below, 30 points or
+more confirms that the context effect does not need recall. With repair, beside it: 4/33 and
+21/33. Results: `aoc2026-results.md`. Designed 2026-11-09; ran under the AoC 2026 registration
+(`aoc2026-registration.md`), on its experiment account, unchanged.
 
 ## The question
 

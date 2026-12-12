@@ -16,6 +16,13 @@ writes what the published figures are computed from, without any of that, to
 measured run, in the same PR as its write-up:
 
     venv/bin/python dev/export_results.py
+
+A named account's runs are filed one folder per problem (the AoC 2026 nightly run's
+`accounts/experiment/experiments/<problem>/`); with --per-problem, a run there is named
+by its path. (Without it, subfolders such as `dev/experiments/superseded/` are left out.)
+
+    venv/bin/python dev/export_results.py --per-problem \
+        --source accounts/experiment/experiments --target dev/results/aoc2026
 """
 
 import argparse
@@ -76,14 +83,16 @@ def _environment(run: dict) -> dict:
     }
 
 
-def export(source: Path, target: Path) -> dict:
+def export(source: Path, target: Path, per_problem: bool = False) -> dict:
     runs, trials, attempts = [], [], []
-    for path in sorted(source.glob("*.json")):
+    paths = sorted(source.glob("*/*.json" if per_problem else "*.json"))
+    for path in paths:
+        name = path.relative_to(source).as_posix()
         run = json.loads(path.read_text(encoding="utf-8"))
         config = dict(run.get("config", {}))
         summary = run.get("summary", {})
         runs.append({
-            "run": path.name,
+            "run": name,
             "config_name": summary.get("config_name") or config.get("name"),
             "config_fingerprint": summary.get("config_fingerprint")
                 or (run.get("results") or [{}])[0].get("config_fingerprint"),
@@ -100,7 +109,7 @@ def export(source: Path, target: Path) -> dict:
             trial = result.get("trial", seen[pid])
             seen[pid] += 1
             trials.append({
-                "run": path.name, "problem_id": pid, "trial": trial,
+                "run": name, "problem_id": pid, "trial": trial,
                 "outcome": result.get("outcome"),
                 "winning_model": result.get("winning_model"),
                 "wall_clock_seconds": result.get("wall_clock_seconds"),
@@ -109,7 +118,7 @@ def export(source: Path, target: Path) -> dict:
             })
             for attempt in result.get("attempts", []):
                 attempts.append({
-                    "run": path.name, "problem_id": pid, "trial": trial,
+                    "run": name, "problem_id": pid, "trial": trial,
                     **{k: attempt.get(k) for k in ATTEMPT_FIELDS[3:-1]},
                     "error_kind": error_kind(attempt),
                 })
@@ -129,8 +138,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source", type=Path, default=SOURCE)
     parser.add_argument("--target", type=Path, default=TARGET)
+    parser.add_argument("--per-problem", action="store_true",
+                        help="read the runs filed one folder per problem under --source")
     args = parser.parse_args()
-    counts = export(args.source, args.target)
+    counts = export(args.source, args.target, args.per_problem)
     print(", ".join(f"{v} {k}" for k, v in counts.items()), "->", args.target)
 
 
