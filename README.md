@@ -303,7 +303,9 @@ cannot assert on example-literal reuse without an example literal, and a finding
 crashed parsing this line" is unverifiable without the line.
 
 One timing note for anyone reusing this: publishing *current-year* solutions during the December event
-cuts against community norms even where it is permitted. Everything measured here is from past years.
+cuts against community norms even where it is permitted. The AoC 2026 runs were made during the
+event and their results published after its last puzzle; everything else measured here is from
+past years.
 
 </details>
 
