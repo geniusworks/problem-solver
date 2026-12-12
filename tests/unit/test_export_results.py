@@ -68,3 +68,21 @@ def test_no_answer_error_text_or_code_reaches_the_tables(tmp_path):
         text = (tmp_path / "out" / name).read_text()
         assert SECRET_ANSWER not in text
         assert "timed out after" not in text
+
+
+
+def test_runs_filed_one_folder_per_problem_are_exported_by_path(tmp_path):
+    folder = tmp_path / "2025_day09_part2"
+    folder.mkdir()
+    write_run(folder)
+    export_results.export(tmp_path, tmp_path / "out", per_problem=True)
+    names = [r["run"] for r in rows(tmp_path / "out", "runs.csv")]
+    assert names == ["2025_day09_part2/20261111T000000Z_r_abc.json"]
+    assert {t["run"] for t in rows(tmp_path / "out", "trials.csv")} == set(names)
+
+
+def test_subfolders_are_left_out_by_default(tmp_path):
+    superseded = tmp_path / "superseded"
+    superseded.mkdir()
+    write_run(superseded)
+    assert export_results.export(tmp_path, tmp_path / "out")["runs"] == 0

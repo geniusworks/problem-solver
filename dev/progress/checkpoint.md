@@ -5,9 +5,25 @@ The **live status snapshot** — where the project actually stands right now. Th
 `dev/benchmarks/cross-machine-results.md`; git history + merged PRs are the changelog. Keep this
 file current as work lands so it never goes stale.
 
-## Current status (2026-11-14)
+## Current status (2026-12-12)
 
-**Now: the AoC 2026 registration** (registered 2026-11-14, `aoc2026-registration.md`): answers submitted
+**AoC 2026 is run and scored** (`aoc2026-results.md`). The nightly job ran unattended 2026-12-01
+to 12-12 on the experiment account, with no halt or intervention, and was removed 2026-12-12 (the
+LaunchAgent, its 01:50 wake and the Ollama pin with it). 19 of 23 parts accepted, each on its
+first post; unsolved: Day 7, 9 and 10 Part 2 and Day 12 Part 1, with 9 wrong posts on them. Part 1
+26/36 trials and 28/36 first drafts, against 23/30 first drafts on the 2024–2025 scans. **The
+held-out context test confirms** (`part2-context-heldout-plan.md`): first drafts 6/33 cold, 20/33
+with the Part 1 context, +42 points (95% Newcombe interval +18 to +60), ahead on 7 of 11
+problems, behind on none; the headline stands. The worked examples accepted none of 19 wrong
+answers and rejected 31 of 86 right ones. 102 trials, 14.3 GPU-hours, all on the registered
+code, model digest and Ollama 0.40.11; tables in `dev/results/aoc2026/`. What is next, in priority
+order, is `PLAN.md`, "Open": the submission step's two defects (code), then a portfolio test on
+the 2026 puzzles (the maintainer's decision). Draft PRs #116 (file confinement) and #117 (a PLAN
+note) were held for the freeze and can now merge. Nothing is running.
+
+### The AoC 2026 registration (2026-11-14)
+
+**The AoC 2026 registration** (registered 2026-11-14, `aoc2026-registration.md`): answers submitted
 automatically from a dedicated experiment account under a fixed budget, by an unattended nightly
 run starting five hours after each release. Its code is built and tested offline (2026-11-13):
 the submission step, workspaces per account (`AOC_ACCOUNT`), a network-denying sandbox profile

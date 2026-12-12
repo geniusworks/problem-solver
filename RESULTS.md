@@ -1,6 +1,6 @@
 # Results: measuring whether coordinating LLM attempts beats a single one
 
-*Report as of 2026-11-13. Its headline figures are recomputed from the run tables by
+*Report as of 2026-12-12. Its headline figures are recomputed from the run tables by
 `dev/recompute_results.py`, which CI runs against this file.*
 
 ## Abstract
@@ -10,11 +10,12 @@ repairing from execution feedback, mixing models) solve more problems than a sin
 at what cost?
 
 **Method.** Local models of about 30B parameters, run through Ollama, write Python solutions to
-Advent of Code 2024 and 2025 puzzles. An exact oracle runs each candidate on the real puzzle input
+Advent of Code 2024 and 2025 puzzles, and the twelve AoC 2026 puzzles, published after the
+model, run unattended as they opened. An exact oracle runs each candidate on the real puzzle input
 and compares its output with the accepted answer. Configurations are compared over repeat trials
 on the same problems; the decisive comparisons were registered (design, prediction and reading
 committed before launch). The corpus is 125 runs, 3,842 candidate attempts and about 235
-GPU-hours.
+GPU-hours. AoC 2026 added 102 trials and 14.3 GPU-hours, kept in their own tables.
 
 **Results.** (1) The largest effect was a defect in the harness: Part 2 prompts omitted the Part 1
 statement, and restoring it took single drafts on one problem from 6/20 to 19/19 with nothing else
@@ -27,10 +28,14 @@ as independent tries predict from the single-draft rate (52% predicted, 49% meas
 three-draft trials), so what extra attempts buy can be estimated in advance, and it is large only
 where one attempt succeeds part of the time. (3) One candidate model solved a problem the reference rarely solved (10/10
 against 1/10), and no problem was found the other way, so a mix of the two was not run. (4) Repair
-contributed 17 of the reference model's 326 solves.
+contributed 17 of the reference model's 326 solves. (5) On AoC 2026, unseen by any model, Part 1
+first drafts solved at the 2024–2025 rate (28/36 against 23/30), 19 of 23 parts were accepted,
+and the Part 1 context raised Part 2 first drafts from 6/33 to 20/33, so restoring it supplied
+information rather than only cueing recall.
 
-**Limits.** The puzzles and their solutions are public and predate the models, so capability
-figures describe this testbed. The headline results rest on one model family, one benchmark and
+**Limits.** The 2024–2025 puzzles and their solutions are public and predate the models, so
+capability figures on them describe this testbed; AoC 2026, published after the model, is the
+clean check ([below](#aoc-2026-unseen-problems)). The headline results rest on one model family, one benchmark and
 few problems; several comparisons are single trials; multi-draft rates are selected by the oracle.
 Each is detailed under [Scope and limits](#scope-and-limits) and
 [contamination](#training-data-contamination-the-largest-threat-to-validity).
@@ -43,8 +48,10 @@ Each is detailed under [Scope and limits](#scope-and-limits) and
   trials solved to 29 of 37; in the controlled test, 2024 d19 p2, from 6/20 to 19/19. The 13 were
   chosen because they had failed, and two smaller settings changed alongside, so the controlled
   test is the cleaner measure. What looked like a capability limit was mostly missing
-  information. The puzzles are public, so the added text may also cue recall; that is not yet
-  separated (see contamination).
+  information. The puzzles are public, so the added text might only have cued recall; the
+  registered test on the AoC 2026 Part 2s, which no model could have seen, separates the two:
+  first drafts solved 20 of 33 trials with the Part 1 context and 6 of 33 without (+42 points,
+  95% Newcombe interval +18 to +60), so the context informs.
 - **Extra attempts pay off as independent tries predict; sampling gained under the original
   harness and was not re-established under the corrected one.** Across the three registered tests,
   three drafts solved 49% of 75 trials where the single-draft rates predicted 52%, so the gain from
@@ -87,7 +94,8 @@ table) · **69 oracle-verified solutions across two AoC years, 0 wrong in the le
 > rather than clean measurements. The *orchestration* comparisons, which hold the model, prompt and
 > problems fixed and vary the strategy, are less exposed: both arms share whatever was memorized.
 > Memory can still shift the per-draft rate that sets a strategy's gain, so their effect sizes
-> may not carry over to unseen problems; AoC 2026 is the test.
+> may not carry over to unseen problems. AoC 2026, published after the model, is the clean check:
+> [AoC 2026: unseen problems](#aoc-2026-unseen-problems).
 
 This document is the consolidated result. The write-ups in [`dev/progress/`](dev/progress/) are
 the audit trail, with dated notes where a later run changed a finding. For the project itself —
@@ -527,6 +535,37 @@ rerun under the test's registered rule.
 
 ---
 
+## AoC 2026: unseen problems
+
+The twelve AoC 2026 puzzles were published after every model registered for them; the reference
+model, `qwen3.8:27b`, ran on each, unattended, from a dedicated account that posted its own
+answers under a fixed budget (registration `dev/progress/aoc2026-registration.md`, write-up
+`dev/progress/aoc2026-results.md`, tables `dev/results/aoc2026/`). 102 trials, 14.3 GPU-hours,
+the registered code, model digest and Ollama version throughout.
+
+| measure | 2026 | note |
+|---|---|---|
+| parts accepted | **19 of 23** | each on its first post; Day 7, 9, 10 Part 2 and Day 12 Part 1 unsolved |
+| Part 1, three drafts a trial | 26/36 trials, **28/36 first drafts** | 2024–2025 scans: 23/30 first drafts (95% interval for the change −19 to +22 points) |
+| Part 2 cold, first drafts | 6/33 | 2024–2025 scans: 8/24 (−38 to +7) |
+| Part 2 with the Part 1 context, first drafts | **20/33** | against cold: +42 points (+18 to +60) |
+| worked examples, scored attempts | 0 of 19 wrong passed; 31 of 86 right failed | the opposite of 2025 d9 p2 |
+
+- **The Part 1 context informs.** The registered test's primary outcome, first drafts, was 6/33
+  cold and 20/33 with the context, ahead on 7 of 11 Part 2s and behind on none. The registered
+  reading for 30 points or more is *confirms*: the headline's gain does not need recall. The
+  interval treats trials as independent; they cluster by problem, which the per-problem signs
+  show. With repair, beside it: 4/33 and 21/33.
+- **Unseen, the model did about as well on Part 1.** The comparison is with the single-draft
+  cross-year scans, Part 2 posed without the Part 1 statement as in the 2026 cold arm. They differ
+  in more than the year: they had the accepted answer cached (so only first drafts compare), drew
+  one draft a trial, covered other day positions, and ran before the 2026-10-13 prompt and example
+  changes. Cold Part 2 was 15 points lower, an interval that includes no change.
+- **The worked examples rejected correct programs.** On Day 3 Part 1 every draft produced the
+  accepted answer and failed the example, so every trial ended without an answer; posting the
+  answer most trials recorded got it accepted. The examples accepted no wrong answer.
+- **The run.** Twelve nights, no halt, no intervention, no part solved by hand.
+
 ## Training-data contamination: the largest threat to validity
 
 **Advent of Code is a contaminated benchmark for any recent model, and this work does not control for
@@ -561,8 +600,9 @@ the problems being unseen.
   show the fix works on these puzzles; they cannot show how much is information and how much is
   recall. The saved drafts do show why the old prompt failed: on 2024 d19 p2 none of the 54 first
   drafts that guessed the input format wrong was correct, which is missing information, not
-  missing capability. A test that separates information from recall is designed in
-  `dev/progress/part2-context-heldout-plan.md`.
+  missing capability. The registered test on AoC 2026 separated information from recall: on Part
+  2s no model could have seen, the context still raised first drafts from 6 of 33 to 20 of 33
+  ([AoC 2026](#aoc-2026-unseen-problems)).
 - *Model choice (arm 3).* `muse-glimmer:30b` solved 2024 d14 p2 10 of 10 times against the
   reference's 1 of 10. Two models trained on different data may have memorized different puzzles,
   so this compares capability and shares the caveat above.
@@ -575,10 +615,11 @@ Memorized solutions would be expected to reproduce reliably rather than intermit
 suggestive, not dispositive: partial or paraphrased memorization could
 plausibly produce exactly this intermittency.
 
-**What would actually settle it**, and none of it was done here:
-- Evaluate on problems published *after* the model's training cutoff — AoC 2026, in December, would
-  be genuinely unseen and is the cheapest clean test available to this project.
-- Or use a benchmark with a held-out or contamination-audited split.
+**What would settle it.** Problems published *after* the model's release: AoC 2026, run and
+scored ([AoC 2026: unseen problems](#aoc-2026-unseen-problems)). On it, Part 1 first drafts solved
+at the 2024–2025 rate, which is evidence against the capability figures being memorization; it is
+one model and twelve puzzles. Other routes, not taken:
+- A benchmark with a held-out or contamination-audited split.
 - Or compare per-problem solve rates against public solution availability, which would at least
   detect a gross correlation.
 
@@ -622,8 +663,7 @@ plausibly produce exactly this intermittency.
 - **Hardware:** arms 1 and 2 were measured on one machine, the M2 Max / 32 GB; a third, M5 Pro /
   64 GB (2026-10-12), re-measured arm 1 under the corrected harness and measured arm 3. Faster
   hardware moves the capability numbers (larger models fit, execution-timeout "speed walls" move) and arm 2's
-  wall-clock economics. Still missing: k=5 for a dose-response curve, and AoC 2026 as a clean
-  contamination check.
+  wall-clock economics. Still missing: k=5 for a dose-response curve.
 
 ## Practical recommendations
 

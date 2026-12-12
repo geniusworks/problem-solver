@@ -26,9 +26,10 @@ works, how I got here, what I learned and what's next. Both have captions.
 >   p2 with only the context changed, single drafts went from 6 of 20 to 19 of 19. On 13 other
 >   Part 2s the reference model had failed, they went from 2 of 53 trials solved to 29 of 37 (those
 >   problems were chosen because they had failed, and two smaller settings changed alongside): an
->   apparent capability cliff was mostly missing information. *Caveat:* the puzzles are public,
->   and the added Part 1 text is also their published wording, which may cue recall; a test that
->   separates the two is planned.
+>   apparent capability cliff was mostly missing information. The puzzles are public, so the added
+>   Part 1 text might only have cued recall; on the AoC 2026 Part 2s, which no model could have
+>   seen, the first draft solved 20 of 33 trials with the Part 1 context and 6 of 33 without, so
+>   the context informs (registered test, 95% interval for the gap +18 to +60 points).
 > - **Extra attempts pay off about as independent tries predict.** In three registered tests,
 >   three drafts solved 49% of 75 trials where the single-draft rates predicted 52%, so how often
 >   one attempt succeeds tells you what more attempts will buy: a lot in the middle, little near
@@ -47,7 +48,9 @@ works, how I got here, what I learned and what's next. Both have captions.
 >   solutions. That softens the *"how capable is the model?"* numbers and any comparison that
 >   changes the prompt or the model. Comparisons of one strategy against another with the same
 >   model, prompt and problems are less exposed, but their effect sizes may not carry over to
->   unseen problems; AoC 2026 is the test. "Solved" means correct on this account's puzzle input.
+>   unseen problems. On AoC 2026, published after the model, the reference model's Part 1 first
+>   drafts solved 28 of 36, against 23 of 30 on 2024–2025, and 19 of 23 parts were accepted
+>   ([results](dev/progress/aoc2026-results.md)). "Solved" means correct on this account's puzzle input.
 >   The main results rest on one reference model and one benchmark; the limits are listed in
 >   [RESULTS.md](RESULTS.md#scope-and-limits).
 > - **Where to go next** — [RESULTS.md](RESULTS.md) for the full science · [How it works](#how-it-works)
@@ -81,6 +84,8 @@ works, how I got here, what I learned and what's next. Both have captions.
   prompt or the model. A comparison of strategies with the same model, prompt and problems is less
   exposed, since both arms share whatever was memorized, but memory can still shift the per-draft
   rate that sets a strategy's gain, so effect sizes here may not carry over to unseen problems.
+  AoC 2026, published after the model, is the clean check
+  ([results](dev/progress/aoc2026-results.md)).
 
 </details>
 
@@ -381,23 +386,22 @@ configs, the correctness oracle and overfit gate, self-consistency and answer-ba
 replicated under the original harness, not re-established under the corrected one (on its one
 mid-rate problem, an inconclusive test and then a registered replication, p = 0.31); economics
 splits by whether time or tokens is the binding cost; portfolios: the one complementary pair was
-one-way, so the ensemble was not run. Open, in priority order (`PLAN.md`, "Open"):
-1. **AoC 2026, the clean contamination test.** The first problems published after the models'
-   release. Answers are submitted automatically, from a dedicated experiment account under
-   a fixed budget, by an unattended nightly run that starts five hours after each release (registration:
-   `dev/progress/aoc2026-registration.md`, registered 2026-11-14). The pre-run check
-   with the sandbox on gave 6/6, and the end-to-end test on past puzzles passed, test night
-   included, and a run under the configurations as changed after the test night passed. *Waits
-   on* the session cookie's refresh around 2026-11-29; the models, prompts and configuration are
-   frozen.
-2. **Does the Part 1 context inform, or cue recall?** The headline's caveat, tested on AoC 2026,
-   where nothing can be recalled: Part 2 with and without the Part 1 context
-   (`dev/progress/part2-context-heldout-plan.md`). *Waits on* item 1.
+one-way, so the ensemble was not run. AoC 2026 ran unattended 2026-12-01 to 12-12 and is scored
+(`dev/progress/aoc2026-results.md`): 19 of 23 parts accepted, Part 1 first drafts at the
+2024–2025 rate (28 of 36 against 23 of 30), and the registered context test confirmed that the Part 1 context informs. Open, in
+priority order (`PLAN.md`, "Open"):
+1. **Two defects in the submission step**, found on the 2026 run: the text `None` is posted as
+   an answer, and answers that failed the worked examples are posted when nothing better exists.
+   *Waits on* code, with tests.
+2. **A portfolio test on the 2026 puzzles**: whether a second model solves what the reference
+   missed, offline against the accepted answers. *Waits on* the maintainer's decision.
 
 Beyond those (`PLAN.md`, "Beyond AoC"): how far the results depend on an exact checker. Every
 attempt records the worked examples' verdict beside the oracle's from 2026-11-09; first data, 2025
 d9 p2: the example passed most of the Part 2 attempts the oracle rejected, and a selector using it
-alone took a wrong draft in 15 of 35 trials (`m5pro-d9p2-replication.md`). Then a second domain.
+alone took a wrong draft in 15 of 35 trials (`m5pro-d9p2-replication.md`). On AoC 2026 it
+failed the other way: the examples accepted none of the 19 wrong attempts and rejected 31 of the
+86 correct ones. Then a second domain.
 Not scheduled: what decorrelates draws. Temperature and reworded feedback moved nothing, and
 mixing models was one-way on the problems measured; prompt variants remain untested.
 

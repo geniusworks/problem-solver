@@ -3,7 +3,7 @@
 What is open now, then the path beyond AoC. The sections after those are the record of how the
 roadmap got here.
 
-## Open (as of 2026-11-12)
+## Open (as of 2026-12-12)
 
 Each thesis arm has a verdict (`RESULTS.md`): sampling measured and replicated under the original
 harness, not re-established under the corrected one (on 2025 d9 p2, its one mid-rate problem, a
@@ -13,31 +13,28 @@ is the binding cost; portfolios: the one complementary pair was one-way, so the 
 run. In priority order; nothing starts without the maintainer's go, and each item says what it waits
 on:
 
-1. **AoC 2026** (§4b), opening **2026-12-01**: the clean contamination test, and the only item
-   with a deadline. *Decided 2026-11-12:* answers are submitted automatically from a dedicated
-   experiment account, never the maintainer's, under a fixed submission budget, by an unattended
-   nightly run starting at 02:00 PST, five hours after release, so it races no one; the registration is `dev/progress/aoc2026-registration.md`. Its code is built and tested
-   offline (2026-11-13: the submission step, workspaces per account, a network-denying sandbox,
-   the hidden-text audit, the nightly driver). Its decisions are made and the account,
-   `problem-solver-aoc`, is logged in to AoC. The pre-run check with the sandbox on gave 6/6, and
-   the end-to-end test on past puzzles passed from the experiment account, test night included
-   (2026-11-14). The test night found the solver refusing parts with no checkable example when no
-   answer is cached, which would have biased the held-out context test; the configurations now
-   set `require_oracle=false`, and a run on 2024 d7 under them passed. Registered and its frozen
-   items recorded (2026-11-14). *Waits on* the maintainer refreshing the session cookie around
-   2026-11-29. **Frozen before
-   2026-12-01**, each item recorded in the registration: the models by digest;
-   prompts, configuration and fingerprints; each model's release date and stated training cutoff;
-   no setting tuned on a 2026 problem; results published per problem as well as in aggregate.
-   The registration also names, as secondary measures on every attempt, how often the worked
-   examples accept an answer the oracle rejects and reject one it accepts ("Beyond AoC", step 1):
-   no extra GPU time, and every 2026 problem instead of one.
-2. **Does the Part 1 context inform, or cue recall?** The headline's open caveat. Registered
-   design in `part2-context-heldout-plan.md`: Part 2 cold against Part 2 with the Part 1 context,
-   on the AoC 2026 Part 2s, about 4.6 GPU-hours over the event. *Waits on the AoC 2026 item*
-   (its decision, and the accepted answers to score against); the harness option it needs,
-   `gate_part_two=false`, is built. Arms that rewrote Part 1 on public puzzles were dropped:
-   Part 2's text depends on Part 1's, so the edits cannot separate information from recall.
+1. **Two defects in the submission step**, found on the AoC 2026 run
+   (`aoc2026-results.md`, "The misses"): `submission/policy.py` takes the text `None` as an
+   answer, and posts answers that failed the worked examples when nothing better exists. Neither
+   cost an answer that could have been right in 2026. *Waits on* code, each with the test that
+   fails without it.
+2. **A portfolio test on the AoC 2026 puzzles**: arm 3 again, on problems no model has seen,
+   offline against the experiment account's accepted answers and never posting. The reference
+   missed Day 7, 9 and 10 Part 2 and Day 12 Part 1. *Waits on* the maintainer's decision, then a
+   registered design.
+
+Done 2026-12-12:
+- **AoC 2026, run and scored** (`aoc2026-results.md`; registration `aoc2026-registration.md`).
+  Twelve unattended nights, 2026-12-01 to 12-12, no halt or intervention; 19 of 23 parts
+  accepted, each on its first post; Part 1 26/36 trials, 28/36 first drafts, against 23/30 first
+  drafts on the 2024–2025 scans. 102 trials, 14.3 GPU-hours.
+- **Does the Part 1 context inform, or cue recall? It informs** (`part2-context-heldout-plan.md`).
+  On the 2026 Part 2s, first drafts 6/33 cold and 20/33 with the context, +42 points (95%
+  Newcombe interval +18 to +60), ahead on 7 of 11 problems and behind on none: the registered
+  reading is *confirms*. The headline stands.
+- **Worked examples on unseen problems:** of the scored attempts, they accepted none of 19 wrong
+  answers and rejected 31 of 86 right ones (26 on two Part 1s whose answers the submission step's
+  pooling still got accepted).
 
 Done 2026-11-12:
 - **Speed-directed repair on 2025 d9 p2: inconclusive** (`m5pro-d9p2-speed-repair.md`).
@@ -829,6 +826,11 @@ into clean ones, and is the single highest-value experiment left.
 
 This is also the natural moment to wire Milestone F: a live year is the first time there has been an
 unsolved answer to submit.
+
+**Run 2026-12-01 to 12-12** (`aoc2026-results.md`): the `UNVERIFIED` path ran on every trial,
+scored once each answer was accepted. Part 1 first drafts solved at the 2024–2025 rate (28/36
+against 23/30), and the held-out context test confirmed the headline. The capability ladder was
+not re-run on 2026; a portfolio test there is item 2 of "Open".
 
 ### 5. Submission phase (Milestone F) — built for AoC 2026
 
