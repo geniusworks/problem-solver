@@ -295,7 +295,7 @@ Mapping that onto what this repo contains:
 |---|---|---|
 | puzzle text, inputs, scraped answers | **not committed** (`years/`, gitignored) | exactly what the guideline says to exclude |
 | generated solution code | `solutions/` | explicitly ours; AoC disclaims ownership of solutions |
-| accepted answers | `solutions/README.md` | not covered by the request, and **per-account** — these answers cannot help anyone else, since a different account gets a different input and a different answer |
+| accepted answers | `solutions/README.md`, `solutions/2026/README.md` | not covered by the request, and **per-account** — these answers cannot help anyone else, since a different account gets a different input and a different answer |
 | short worked-*example* fragments (e.g. one input line) | a few findings + regression fixtures | *referencing* a puzzle to explain a specific parser failure, which the guideline permits; no puzzle is reproduced and nothing is spoiled |
 
 The example fragments are deliberately minimal and load-bearing: the overfit-gate regression tests
@@ -303,7 +303,9 @@ cannot assert on example-literal reuse without an example literal, and a finding
 crashed parsing this line" is unverifiable without the line.
 
 One timing note for anyone reusing this: publishing *current-year* solutions during the December event
-cuts against community norms even where it is permitted. Everything measured here is from past years.
+cuts against community norms even where it is permitted. The AoC 2026 runs were made during the
+event, and their results and programs (`solutions/2026/`) published after its last puzzle,
+2026-12-12; everything else measured here is from past years.
 
 </details>
 
@@ -361,7 +363,7 @@ learning/                One SQLite DB: model + strategy performance
 submission/              The AoC 2026 submission step: ranked candidates, a budget, AoC's waits
 nightly.py               The AoC 2026 nightly run (plan: config/nightly.yaml)
 accounts/                Another AoC account's workspace (AOC_ACCOUNT; gitignored)
-solutions/               Verified solutions + the ledger (README.md)
+solutions/               Verified solutions + the ledger (README.md); 2026/: the AoC 2026 programs
 dev/progress/            The measured findings (baselines, A/Bs, the capability frontier)
 dev/results/             Run outcomes as tables; recompute_results.py checks the docs against them
 dev/benchmarks/          Cross-machine results, keyed by hardware (solve rate by model/config)
