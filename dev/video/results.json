@@ -1,0 +1,103 @@
+[
+  {
+    "id": "title",
+    "chapter": "Problem Solver: the 2026 test",
+    "scene": "Title card: 'Problem Solver: the 2026 test'; small line 'Narrated by a synthesized voice'. The two earlier thumbnails ('in brief', 'in detail') slide aside.",
+    "caption": "This is the third Problem Solver video. The first two asked whether AI models can solve programming puzzles on their own, with no human help, and ended with a plan: test one on this December's Advent of Code puzzles, which no model could have seen. That test is done, and this is what happened.",
+    "say": "This is the third Problem Solver video. The first two asked whether artificial intelligence models can solve programming puzzles on their own, with no human help, and ended with a plan: test one on this December's Advent of Code puzzles, which no model could have seen. That test is done, and this is what happened."
+  },
+  {
+    "id": "why",
+    "chapter": "Why a clean test",
+    "scene": "Timeline: 2024 and 2025 puzzles tagged 'public'; the model's release; Dec 1 2026 beyond it, 'newer than the model'. A thought bubble over the 2024-2025 block: 'solved it, or remembered it?'",
+    "caption": "Every earlier result used puzzles from 2024 and 2025. Those are public and older than the models, so a model might have seen their solutions while it was trained. A good score could mean it solved a puzzle, or that it remembered one. The 2026 puzzles came out after the model I tested, so there was nothing to remember.",
+    "say": "Every earlier result used puzzles from twenty twenty-four and twenty twenty-five. Those are public and older than the models, so a model might have seen their solutions while it was trained. A good score could mean it solved a puzzle, or that it remembered one. The twenty twenty-six puzzles came out after the model I tested, so there was nothing to remember."
+  },
+  {
+    "id": "rules",
+    "scene": "A sealed envelope stamped 'registered Nov 14': model, prompts, settings, readings. Then a Mac at night, 02:00; the steps light up in turn: fetch, hidden-text check, sandbox (no network), submit from a separate account, budget '3 wrong per part'.",
+    "caption": "Before December 1st, I wrote down the plan and froze everything: the model, its prompts, its settings, and how each result would be judged. Then my Mac ran on its own. Each night at 2 a.m. it fetched the new puzzle, checked the page for hidden text, let the model write and test programs in a sandbox with no internet, and submitted answers from a separate account, with at most three wrong guesses per part.",
+    "say": "Before December first, I wrote down the plan and froze everything: the model, its prompts, its settings, and how each result would be judged. Then my Mac ran on its own. Each night at two in the morning it fetched the new puzzle, checked the page for hidden text, let the model write and test programs in a sandbox with no internet, and submitted answers from a separate account, with at most three wrong guesses per part."
+  },
+  {
+    "id": "run",
+    "scene": "Twelve night tiles fill in, each with a green check. Counters: 102 trials, 14.3 GPU-hours, 0 interventions.",
+    "caption": "Twelve nights, twelve puzzles, 102 trials, about fourteen hours of computing. No night needed me: no day was held, nothing halted, and no part was solved by hand.",
+    "say": "Twelve nights, twelve puzzles, a hundred and two trials, about fourteen hours of computing. No night needed me: no day was held, nothing halted, and no part was solved by hand."
+  },
+  {
+    "id": "results",
+    "chapter": "The results",
+    "scene": "The 12-day grid, two stars per day. Part 1 stars fill: 11 of 12. Part 2 stars fill: 8 of 11 (Day 12's second star greyed, 'needs every other star'). Total 19 of 23; a stamp 'each on its first submission'.",
+    "caption": "Each puzzle has two parts, and the second opens only when the first is solved. The model solved 11 of the 12 first parts, and 19 of the 23 parts it could reach. Each of those 19 was accepted on its first submission.",
+    "say": "Each puzzle has two parts, and the second opens only when the first is solved. The model solved eleven of the twelve first parts, and nineteen of the twenty-three parts it could reach. Each of those nineteen was accepted on its first submission."
+  },
+  {
+    "id": "memory",
+    "hold": 2.5,
+    "scene": "Two bars per part, 'older public puzzles' vs '2026, unseen'. Part 1 first attempts: 23 of 30 vs 28 of 36, nearly equal. Part 2 (no Part 1 story): 8 of 24 vs 6 of 33, with a wide error band overlapping. Footnote: 'comparable runs, not identical conditions'.",
+    "caption": "So did the older puzzles flatter the model? On first parts, its first attempts solved 28 out of 36 trials this year, against 23 out of 30 on the older puzzles: about the same, with no sign that memory was doing the work. On second parts posed without extra help, it did somewhat worse this year, but by too little to tell apart from chance.",
+    "say": "So did the older puzzles flatter the model? On first parts, its first attempts solved twenty-eight out of thirty-six trials this year, against twenty-three out of thirty on the older puzzles: about the same, with no sign that memory was doing the work. On second parts posed without extra help, it did somewhat worse this year, but by too little to tell apart from chance."
+  },
+  {
+    "id": "question",
+    "chapter": "The big question",
+    "scene": "Recap card from the earlier videos: 'Part 2 without its Part 1 story' -> 'with it': 6 of 20 -> 19 of 19. A question mark: 'informs, or reminds?' Then each 2026 Part 2 splits into two lanes, 'without the story' and 'with the story', three trials each.",
+    "caption": "The biggest finding of the earlier videos was about my own setup. I had been giving the model Part 2 without the Part 1 story it builds on, and restoring it made a dramatic difference. But on public puzzles, that story might only have reminded the model of a solution it had memorized. On the 2026 puzzles it couldn't. So every second part was tried both ways, three times each.",
+    "say": "The biggest finding of the earlier videos was about my own setup. I had been giving the model Part 2 without the Part 1 story it builds on, and restoring it made a dramatic difference. But on public puzzles, that story might only have reminded the model of a solution it had memorized. On the twenty twenty-six puzzles it couldn't. So every second part was tried both ways, three times each."
+  },
+  {
+    "id": "answer",
+    "hold": 2.5,
+    "scene": "Two bars: without the story 6 of 33, with it 20 of 33. Per-puzzle dots: ahead on 7, tied on 4, behind on 0. A grey dashed line at '+30 points: confirms (written in advance)'; the measured gap, +42, as a point above it, with its range +18 to +60 drawn as a bar.",
+    "caption": "Without the story, first attempts solved 6 out of 33. With it, 20 out of 33. The story was ahead on 7 of the 11 puzzles and behind on none. I had written down in advance that a gap of 30 points or more would confirm it, and the gap was 42. With so few puzzles the uncertainty is wide, but even its low end is a gain of 18 points. The story doesn't just jog the model's memory. It gives it information it needs.",
+    "say": "Without the story, first attempts solved six out of thirty-three. With it, twenty out of thirty-three. The story was ahead on seven of the eleven puzzles and behind on none. I had written down in advance that a gap of thirty points or more would confirm it, and the gap was forty-two. With so few puzzles the uncertainty is wide, but even its low end is a gain of eighteen points. The story doesn't just jog the model's memory. It gives it information it needs."
+  },
+  {
+    "id": "examples",
+    "chapter": "When the check is wrong",
+    "scene": "A program meets a small 'worked example' gate before the real input. Tallies: wrong answers let through 0 of 19; right answers turned away 31 of 86. Then Day 3: nine programs, nine correct answers, nine red crosses at the gate; below, a pooled box across trials picks the shared answer, accepted.",
+    "caption": "Each puzzle comes with a small worked example, and the model's programs are tested on it before they're trusted. This year the examples never let a wrong answer through, but they turned away 31 out of 86 right ones. On one day, all nine programs found the right answer, and all nine failed the example. The run still got it, because the submission step weighed every answer across trials.",
+    "say": "Each puzzle comes with a small worked example, and the model's programs are tested on it before they're trusted. This year the examples never let a wrong answer through, but they turned away thirty-one out of eighty-six right ones. On one day, all nine programs found the right answer, and all nine failed the example. The run still got it, because the submission step weighed every answer across trials."
+  },
+  {
+    "id": "examples-why",
+    "scene": "Two panels: '2025: let wrong programs through' and '2026: turned right ones away'. Beneath: 'most real problems have no answer key'.",
+    "caption": "That matters beyond puzzles. Most real problems have no answer key, only partial checks like these, and a partial check can fail either way. On a 2025 puzzle the example let wrong programs through. This year it turned right ones away.",
+    "say": "That matters beyond puzzles. Most real problems have no answer key, only partial checks like these, and a partial check can fail either way. On a twenty twenty-five puzzle the example let wrong programs through. This year it turned right ones away."
+  },
+  {
+    "id": "misses",
+    "chapter": "What it missed",
+    "scene": "The four empty stars: Day 7, 9 and 10 Part 2, Day 12 Part 1. Day 7 zooms: the question 'where is the X?', an input list with no 'X'; three identical error lines. A grey, labelled sketch: 'my guess, not checked: plotted, the locations draw an X'.",
+    "caption": "It missed four parts. On one, the question asks where an X is, and no location in the input is called X. All three trials given the Part 1 story looked for one and stopped with the same error. My guess, which I haven't checked yet, is that the locations, plotted, draw an X.",
+    "say": "It missed four parts. On one, the question asks where an X is, and no location in the input is called X. All three trials given the Part 1 story looked for one and stopped with the same error. My guess, which I haven't checked yet, is that the locations, plotted, draw an X."
+  },
+  {
+    "id": "bugs",
+    "scene": "Two cards on the submission step: a bug card 'submitted the word None, twice' (stamped 'fixed') and a trade-off card 'submits answers that failed the example, when nothing better exists'. Note: '9 wrong submissions, all on the 4 missed parts; no right answer lost'.",
+    "caption": "The misses also exposed a bug and a trade-off in my submission code: twice it submitted the word None as an answer, and when nothing better exists it submits answers that failed the example. All nine wrong submissions were on the four missed parts, and neither cost an answer that could have been right. The None bug is now fixed, with a test. I kept the trade-off, since that is how one of the parts was won.",
+    "say": "The misses also exposed a bug and a trade-off in my submission code: twice it submitted the word none as an answer, and when nothing better exists it submits answers that failed the example. All nine wrong submissions were on the four missed parts, and neither cost an answer that could have been right. The none bug is now fixed, with a test. I kept the trade-off, since that is how one of the parts was won."
+  },
+  {
+    "id": "lessons",
+    "chapter": "What I've learned so far",
+    "hold": 2.5,
+    "scene": "Three cards build in turn: '1. Information beat everything' (2 of 53 -> 29 of 37; 6 of 33 -> 20 of 33); '2. Extra tries: predictable' (predicted 52% grey, measured 49% as a point, dashed gap); '3. Choose a model, don't blend' (10 of 10 vs 1 of 10; repair: 17 of 326 solves).",
+    "caption": "Across both years, three lessons hold. First, missing information mattered more than anything else I measured: giving the model the context it needed did more than extra tries, repairs, or a second model. Second, extra tries help about as much as you can predict from how often one try succeeds. In three tests, the prediction was 52% and the measurement 49%. They pay off on problems a model solves only sometimes. Third, a second model is worth choosing for a problem, not blending in, and repairing a failed program rarely saved it: only 17 of 326 solves came from repair.",
+    "say": "Across both years, three lessons hold. First, missing information mattered more than anything else I measured: giving the model the context it needed did more than extra tries, repairs, or a second model. Second, extra tries help about as much as you can predict from how often one try succeeds. In three tests, the prediction was fifty-two percent and the measurement forty-nine. They pay off on problems a model solves only sometimes. Third, a second model is worth choosing for a problem, not blending in, and repairing a failed program rarely saved it: only seventeen of three hundred twenty-six solves came from repair."
+  },
+  {
+    "id": "next",
+    "chapter": "What's next",
+    "scene": "Two question cards: 'Would another model solve the 4 missed parts?' (offline, against accepted answers, nothing submitted) and 'No answer key: how far do partial checks get?' An arrow from 'puzzles' to 'real problems'.",
+    "caption": "Two questions come next. Would a different model have solved the four parts this one missed? That can be tested offline against the accepted answers, without submitting anything. And the larger one: how well do these strategies work with no answer key, only checks like those examples? That's the step from puzzles toward real problems.",
+    "say": "Two questions come next. Would a different model have solved the four parts this one missed? That can be tested offline against the accepted answers, without submitting anything. And the larger one: how well do these strategies work with no answer key, only checks like those examples? That's the step from puzzles toward real problems."
+  },
+  {
+    "id": "outro",
+    "scene": "Repository card: the plan, the code, the measurements, the 2026 programs. The three thumbnails side by side.",
+    "caption": "The plan, the code, the measurements behind every result, and the programs the model wrote this year are all in the repository. Thanks for watching.",
+    "say": "The plan, the code, the measurements behind every result, and the programs the model wrote this year are all in the repository. Thanks for watching."
+  }
+]
