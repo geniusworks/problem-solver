@@ -1,0 +1,24 @@
+name: Dependency audit
+
+# Checks dependencies against the advisory databases: weekly, on pull requests that change
+# a manifest or lockfile, and by hand. Each job calls a reusable workflow from
+# geniusworks/.github, where its inputs are listed.
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays, 06:00 UTC
+  pull_request:
+    paths:
+      - .github/workflows/dependency-audit.yml
+      - requirements-dev.txt
+      - requirements.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pip:
+    uses: geniusworks/.github/.github/workflows/pip-audit.yml@v1
+    with:
+      requirements: requirements.txt requirements-dev.txt
