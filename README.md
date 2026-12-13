@@ -388,15 +388,12 @@ mid-rate problem, an inconclusive test and then a registered replication, p = 0.
 splits by whether time or tokens is the binding cost; portfolios: the one complementary pair was
 one-way, so the ensemble was not run. AoC 2026 ran unattended 2026-12-01 to 12-12 and is scored
 (`dev/progress/aoc2026-results.md`): 19 of 23 parts accepted, Part 1 first drafts at the
-2024–2025 rate (28 of 36 against 23 of 30), and the registered context test confirmed that the Part 1 context informs. Open, in
-priority order (`PLAN.md`, "Open"):
-1. **Whether to post answers that failed the worked examples**, as the submission step does
-   when nothing better exists: on the 2026 run that spent budget on wrong answers but also won
-   Day 3 Part 1. *Waits on* the maintainer's decision.
-2. **A portfolio test on the 2026 puzzles**: whether a second model solves what the reference
+2024–2025 rate (28 of 36 against 23 of 30), and the registered context test confirmed that the Part 1 context informs. Open
+(`PLAN.md`, "Open"):
+1. **A portfolio test on the 2026 puzzles**: whether a second model solves what the reference
    missed, offline against the accepted answers. *Waits on* the maintainer's decision.
 
-Beyond those (`PLAN.md`, "Beyond AoC"): how far the results depend on an exact checker. Every
+Beyond that (`PLAN.md`, "Beyond AoC"): how far the results depend on an exact checker. Every
 attempt records the worked examples' verdict beside the oracle's from 2026-11-09; first data, 2025
 d9 p2: the example passed most of the Part 2 attempts the oracle rejected, and a selector using it
 alone took a wrong draft in 15 of 35 trials (`m5pro-d9p2-replication.md`). On AoC 2026 it

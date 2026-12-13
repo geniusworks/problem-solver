@@ -13,12 +13,7 @@ is the binding cost; portfolios: the one complementary pair was one-way, so the 
 run. In priority order; nothing starts without the maintainer's go, and each item says what it waits
 on:
 
-1. **Whether to post answers that failed the worked examples**, found on the AoC 2026 run
-   (`aoc2026-results.md`, "The misses"): the submission step posts them when nothing better
-   exists. That spent budget on `0`, `0,0` and `1`, but it also got Day 3 Part 1 accepted, where
-   every correct draft failed the example. *Waits on* the maintainer's decision, then code with
-   the test that fails without it.
-2. **A portfolio test on the AoC 2026 puzzles**: arm 3 again, on problems no model has seen,
+1. **A portfolio test on the AoC 2026 puzzles**: arm 3 again, on problems no model has seen,
    offline against the experiment account's accepted answers and never posting. The reference
    missed Day 7, 9 and 10 Part 2 and Day 12 Part 1. *Waits on* the maintainer's decision, then a
    registered design.
@@ -35,6 +30,10 @@ Done 2026-12-12:
 - **Worked examples on unseen problems:** of the scored attempts, they accepted none of 19 wrong
   answers and rejected 31 of 86 right ones (26 on two Part 1s whose answers the submission step's
   pooling still got accepted).
+- **Answers that failed the worked examples are still posted** when nothing better exists
+  (maintainer's decision). On the 2026 run that spent wrong posts on `0`, `0,0` and `1`, within
+  the cap of 3 per part, and got Day 3 Part 1 accepted, where every correct draft failed the
+  example; the examples reject too many right answers to act as a veto.
 - **File confinement for generated code restored** (#110, reverted by #115 for the freeze).
   `execution.confine_files` extends the no-network sandbox profile: no reading under the home
   directory, the repository or the temp directory beyond the run's own files, and no writes
@@ -833,7 +832,7 @@ unsolved answer to submit.
 **Run 2026-12-01 to 12-12** (`aoc2026-results.md`): the `UNVERIFIED` path ran on every trial,
 scored once each answer was accepted. Part 1 first drafts solved at the 2024–2025 rate (28/36
 against 23/30), and the held-out context test confirmed the headline. The capability ladder was
-not re-run on 2026; a portfolio test there is item 2 of "Open".
+not re-run on 2026; a portfolio test there is item 1 of "Open".
 
 ### 5. Submission phase (Milestone F) — built for AoC 2026
 
