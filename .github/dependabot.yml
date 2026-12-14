@@ -1,0 +1,24 @@
+# Dependabot, security updates only.
+#
+# Security updates are turned on in the repository's security settings; this file routes
+# them. `open-pull-requests-limit: 0` turns off scheduled version updates, and security
+# updates are exempt from that limit, so the result is security PRs only.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: chore(ci)
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: chore(deps)
+      prefix-development: chore(deps-dev)
