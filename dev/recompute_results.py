@@ -483,16 +483,23 @@ def aoc2026_against_2024_2025() -> str:
             f"Part 2 cold {p2[0]}/{p2[1]} -> {frac(now2)} ({newcombe(p2[0], p2[1], *now2)})")
 
 
+# Parts whose worked examples the harness paired with the wrong stated result: the program's
+# input was one example and its expected output another's (dev/progress/aoc2026-results.md).
+MISPAIRED_2026 = {"2026_day03_part1", "2026_day03_part2", "2026_day09_part1"}
+
+
 def aoc2026_examples() -> str:
     """Scored attempts with a worked example: wrong ones that passed every example, solved ones
-    that failed one."""
+    that failed one, and how many of those were on a mispaired part."""
     scored = [a for a in ATTEMPTS_2026 if a["outcome"] in ("solved", "wrong")
               and a["examples_total"] not in ("", "0")]
     wrong = [a for a in scored if a["outcome"] == "wrong"]
     right = [a for a in scored if a["outcome"] == "solved"]
     accepts = sum(a["examples_passed"] == a["examples_total"] for a in wrong)
-    rejects = sum(a["examples_passed"] != a["examples_total"] for a in right)
-    return f"{len(scored)} scored; false accepts {accepts} of {len(wrong)}; false rejects {rejects} of {len(right)}"
+    failed = [a for a in right if a["examples_passed"] != a["examples_total"]]
+    mispaired = sum(a["problem_id"] in MISPAIRED_2026 for a in failed)
+    return (f"{len(scored)} scored; false accepts {accepts} of {len(wrong)}; false rejects "
+            f"{len(failed)} of {len(right)}, {mispaired} of them mispaired")
 
 
 @dataclass
@@ -536,8 +543,7 @@ CLAIMS = [
            "README.md": ["took one problem from 6/20 to 19/19"],
            I: ["from 6 out of 20 to 19 out of 19"], O: ["from 6 out of 20 to 19 out of 19"],
            H: [">6 of 20<", ">19 of 19<", "(6 / 20)", "(19 / 19)"],
-           D: [">6 of 20<", ">19 of 19<", "(6 / 20)", "(19 / 19)"],
-           R: ["6 of 20 -> 19 of 19"], RH: [">6 of 20<", ">19 of 19<"]}),
+           D: [">6 of 20<", ">19 of 19<", "(6 / 20)", "(19 / 19)"]}),
     Claim("arm 1, original harness", arm1_original,
           "10/24 -> 9/12 (blind 7/12), p 0.061; 2025 2/8 -> 6/6, p 0.009; combined 0.005",
           {"RESULTS.md": ["| 2024 alone | 10/24 → 9/12 (+33 points, 95% interval −1 to +57) | **p ≈ 0.061 — marginal** |",
@@ -569,9 +575,7 @@ CLAIMS = [
            "assets/social-preview.html": ['class="predicted">52%<', 'class="to">49%<'],
            O: ["three tries solved 49% where single-try rates predicted 52%"],
            D: ['<span style="color:var(--muted)">52%</span>', '<span style="color:var(--green)">49%</span>', "75 trials in three tests",
-              "[[16, 80, 10, 20], [20, 75, 13, 20], [28, 140, 14, 35]]", "[39, 37, 75]"],
-           R: ["In three tests, the prediction was 52% and the measurement 49%."],
-           RH: ['<span style="color:var(--muted)">52%</span>', '<span style="color:var(--green)">49%</span>', "75 trials in three tests"]}),
+              "[[16, 80, 10, 20], [20, 75, 13, 20], [28, 140, 14, 35]]", "[39, 37, 75]"]}),
     Claim("arm 1, registered replication on 2025 d9 p2", arm1_replication, "13/35 -> 16/35, p 0.31",
           {"RESULTS.md": ["| solved | 13/35 (37%) | 16/35 (46%) | **p = 0.31 — not re-established** |",
                           "replication at 13/35 against 16/35 (one-sided p = 0.31;"],
@@ -592,8 +596,7 @@ CLAIMS = [
           {"RESULTS.md": ["17 of the reference's 326 solves came\n  from repair, against 14 of 131",
                           "17 of\nits 326 solved cells were solved by repair", "solved 14 of\nits 131 by repair",
                           "contributed 17 of the reference model's 326 solves", "(17 of its 326 solves came from repair)"],
-           "PLAN.md": ["repair produced 17\nof the reference model's 326 solves"],
-           R: ["only 17 of 326 solves came from repair"], RH: [">17 of 326<"]}),
+           "PLAN.md": ["repair produced 17\nof the reference model's 326 solves"]}),
     Claim("AoC 2026 held-out context test", aoc2026_context_test,
           "first drafts 6/33 -> 20/33 (+42 points, +18 to +60); ahead on 7 of 11, behind on 0; "
           "with repair 4/33 -> 21/33",
@@ -605,16 +608,13 @@ CLAIMS = [
            "dev/progress/checkpoint.md": ["first drafts 6/33 cold, 20/33"],
            "dev/progress/part2-context-heldout-plan.md": ["cold 6/33, with the\nPart 1 context 20/33, +42 points (95% Newcombe interval +18 to +60"],
            "dev/progress/aoc2026-results.md": ["The context arm was ahead on 7 of the 11 Part 2s, behind on none",
-                                               "21 of 33 against 4 of 33"],
-           R: ["Without the story, first attempts solved 6 out of 33. With it, 20 out of 33.",
-               "ahead on 7 of the 11 puzzles and behind on none", "the gap was 42", "a gain of 18 points"],
-           RH: [">6 of 33<", ">20 of 33<", ">ahead on 7<", ">behind on 0<", ">+42<", "likely range +18 to +60"]}),
+                                               "21 of 33 against 4 of 33"]}),
     Claim("AoC 2026 run size", aoc2026_run, "102 trials, 14.3 GPU-hours",
           {"RESULTS.md": ["AoC 2026 added 102 trials and 14.3 GPU-hours"],
            "PLAN.md": ["102 trials, 14.3 GPU-hours."],
            "dev/progress/checkpoint.md": ["102 trials, 14.3 GPU-hours"],
            "dev/progress/aoc2026-results.md": ["102 trials, 14.3 GPU-hours."],
-           R: ["102 trials, about fourteen hours of computing"], RH: [">102<", ">14.3<"]}),
+           R: ["twelve puzzles, 102 trials", "about fourteen hours of computing"], RH: [">102<", ">14.3<"]}),
     Claim("AoC 2026 parts", aoc2026_parts,
           "Part 1 trials 26/36, first drafts 28/36; accepted 11 of 12 Part 1s, 19 of 23 parts",
           {"README.md": ["19 of 23 parts accepted", "19 of 23 parts were accepted"],
@@ -629,18 +629,24 @@ CLAIMS = [
           {"README.md": ["(28 of 36 against 23 of 30)"],
            "RESULTS.md": ["23/30 first drafts (95% interval for the change −19 to +22 points)", "| 6/33 | 2024–2025 scans: 8/24 (−38 to +7) |"],
            "dev/progress/aoc2026-results.md": ["(+1 point, −19 to +22)", "(−15 points, −38 to +7)"],
-           R: ["its first attempts solved 28 out of 36 trials this year, against 23 out of 30 on the older puzzles",
-               "Part 1 first attempts: 23 of 30 vs 28 of 36", "8 of 24 vs 6 of 33"],
+           R: ["its first attempts solved 28 of 36 this year, against 23 of 30 on the older puzzles",
+               "Part 1 first attempts: 23 of 30 vs 28 of 36"],
            RH: [">23 of 30<", ">28 of 36<", ">8 of 24<", ">6 of 33<", "change −19 to +22 points", "change −38 to +7 points"]}),
     Claim("AoC 2026 worked examples", aoc2026_examples,
-          "105 scored; false accepts 0 of 19; false rejects 31 of 86",
-          {"RESULTS.md": ["0 of 19 wrong passed; 31 of 86 right failed"],
-           "dev/progress/aoc2026-results.md": ["0 of 19 the accepted answer rejected passed every\n   example, and 31 of 86 it accepted failed one"],
-           R: ["the examples never let a wrong answer through, but they turned away 31 out of 86 right ones"],
-           RH: [">0 of 19<", ">31 of 86<"]}),
+          "105 scored; false accepts 0 of 19; false rejects 31 of 86, 30 of them mispaired",
+          {"RESULTS.md": ["0 of 19 wrong passed; 31 of 86 right failed | 30 of the 31 from mispaired examples",
+                          "30 of the 31 correct answers that failed an\n  example"],
+           "dev/progress/aoc2026-results.md": ["0 of 19 the accepted answer rejected passed every example, and 31 of 86 it\n   accepted failed one. 30 of the 31"],
+           "PLAN.md": ["rejected 31 of 86 right ones, 30 of them because", "30 of the 31 through a\n   pairing defect"],
+           "README.md": ["rejected 31 of the 86 correct ones, but 30 of those"],
+           "dev/progress/checkpoint.md": ["rejected 31 of 86 right ones, 30 of them through"],
+           R: ["That mix-up caused 30 of the 31 times a right answer failed its test this year."],
+           RH: [">30 of 31<"]}),
     Claim("arm 3 decider", arm3, "10/10 vs 1/10, p 0.0001",
           {"RESULTS.md": ["10/10 against the reference's 1/10 in the decider (+90 points", "one-sided Fisher p = 0.0001). It also gave"],
-           O: ["10 times in 10 that my reference model solved once in 10"], D: [">10 of 10<", ">1 of 10<"]}),
+           O: ["10 times in 10 that my reference model solved once in 10"], D: [">10 of 10<", ">1 of 10<"],
+           R: ["solved a puzzle 10 times out of 10 that my main model solved just once"],
+           RH: [">10 of 10<", ">1 of 10<"]}),
 ]
 
 

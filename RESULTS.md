@@ -549,7 +549,7 @@ the registered code, model digest and Ollama version throughout.
 | Part 1, three drafts a trial | 26/36 trials, **28/36 first drafts** | 2024–2025 scans: 23/30 first drafts (95% interval for the change −19 to +22 points) |
 | Part 2 cold, first drafts | 6/33 | 2024–2025 scans: 8/24 (−38 to +7) |
 | Part 2 with the Part 1 context, first drafts | **20/33** | against cold: +42 points (+18 to +60) |
-| worked examples, scored attempts | 0 of 19 wrong passed; 31 of 86 right failed | the opposite of 2025 d9 p2 |
+| worked examples, scored attempts | 0 of 19 wrong passed; 31 of 86 right failed | 30 of the 31 from mispaired examples |
 
 - **The Part 1 context informs.** The registered test's primary outcome, first drafts, was 6/33
   cold and 20/33 with the context, ahead on 7 of 11 Part 2s and behind on none. The registered
@@ -561,9 +561,11 @@ the registered code, model digest and Ollama version throughout.
   in more than the year: they had the accepted answer cached (so only first drafts compare), drew
   one draft a trial, covered other day positions, and ran before the 2026-10-13 prompt and example
   changes. Cold Part 2 was 15 points lower, an interval that includes no change.
-- **The worked examples rejected correct programs.** On Day 3 Part 1 every draft produced the
-  accepted answer and failed the example, so every trial ended without an answer; posting the
-  answer most trials recorded got it accepted. The examples accepted no wrong answer.
+- **Correct programs failed mispaired examples.** 30 of the 31 correct answers that failed an
+  example did so because the harness paired an example with the wrong result (Day 3 both parts,
+  Day 9 Part 1). On Day 3 Part 1 every draft produced the accepted answer and failed, so every
+  trial ended without an answer; posting the answer most trials recorded got it accepted. The
+  examples accepted no wrong answer.
 - **The run.** Twelve nights, no halt, no intervention, no part solved by hand.
 
 ## Training-data contamination: the largest threat to validity

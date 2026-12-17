@@ -3,7 +3,7 @@
 What is open now, then the path beyond AoC. The sections after those are the record of how the
 roadmap got here.
 
-## Open (as of 2026-12-12)
+## Open (as of 2026-12-17)
 
 Each thesis arm has a verdict (`RESULTS.md`): sampling measured and replicated under the original
 harness, not re-established under the corrected one (on 2025 d9 p2, its one mid-rate problem, a
@@ -13,10 +13,21 @@ is the binding cost; portfolios: the one complementary pair was one-way, so the 
 run. In priority order; nothing starts without the maintainer's go, and each item says what it waits
 on:
 
-1. **A portfolio test on the AoC 2026 puzzles**: arm 3 again, on problems no model has seen,
-   offline against the experiment account's accepted answers and never posting. The reference
-   missed Day 7, 9 and 10 Part 2 and Day 12 Part 1. *Waits on* the maintainer's decision, then a
-   registered design.
+1. **Fix the worked-example pairing.** On the AoC 2026 pages `statement_examples`
+   (`shared/problem_context.py`) attached a stated result to the wrong example on Day 3 (both
+   parts) and Day 9 Part 1: 30 of the 31 times a correct program failed its example
+   (`aoc2026-results.md`). On Day 3 maps of the same size were taken for later states of the first
+   (`_redraws`). A fix with those pages as tests (skipped when the cached pages are absent), then
+   the pairing audit (`dev/audit_example_pairing.py`) re-run on every cached page. *Waits on* code;
+   no GPU time. An instrument change for any later run.
+
+Done 2026-12-17:
+- **No more AoC experiments to refine the thesis** (maintainer's decision). On these puzzles and
+  this model the arms have their verdicts; the portfolio test on the AoC 2026 puzzles is dropped.
+  What follows is "Beyond AoC".
+- **Day 7 Part 2's X, checked offline:** no instruction gives its position, but solving all the
+  instructions as one system places it exactly; the programs resolved names forwards only. Not
+  posted, so whether it is the accepted answer is unknown (`aoc2026-results.md`).
 
 Done 2026-12-12:
 - **AoC 2026, run and scored** (`aoc2026-results.md`; registration `aoc2026-registration.md`).
@@ -28,12 +39,14 @@ Done 2026-12-12:
   Newcombe interval +18 to +60), ahead on 7 of 11 problems and behind on none: the registered
   reading is *confirms*. The headline stands.
 - **Worked examples on unseen problems:** of the scored attempts, they accepted none of 19 wrong
-  answers and rejected 31 of 86 right ones (26 on two Part 1s whose answers the submission step's
-  pooling still got accepted).
+  answers and rejected 31 of 86 right ones, 30 of them because the harness paired an example with
+  the wrong result (Open, item 1); 26 were on two Part 1s whose answers the submission step's
+  pooling still got accepted.
 - **Answers that failed the worked examples are still posted** when nothing better exists
   (maintainer's decision). On the 2026 run that spent wrong posts on `0`, `0,0` and `1`, within
   the cap of 3 per part, and got Day 3 Part 1 accepted, where every correct draft failed the
-  example; the examples reject too many right answers to act as a veto.
+  example. On that day the example was mispaired, so the decision rests on one case of a harness
+  defect, not on examples that reject right answers.
 - **File confinement for generated code restored** (#110, reverted by #115 for the freeze).
   `execution.confine_files` extends the no-network sandbox profile: no reading under the home
   directory, the repository or the temp directory beyond the run's own files, and no writes
@@ -89,7 +102,8 @@ of the reference model's 326 solves).
    draft in 15 and finds nothing in 8; the oracle, choosing among the same drafts, solves 14. On
    this problem one worked example lets through more wrong drafts than right ones. **On unseen
    problems 2026-12-12** (`aoc2026-results.md`, every scored AoC 2026 attempt): the examples
-   accepted none of 19 wrong answers and rejected 31 of 86 right ones. What remains: the same
+   accepted none of 19 wrong answers and rejected 31 of 86 right ones, 30 of the 31 through a
+   pairing defect in the harness (Open, item 1), not the examples themselves. What remains: the same
    with more than one example where the page has them. This stands in for the partial checkers
    of other domains (unit tests, static analysis). Small, no new GPU work beyond that set.
 2. **Where is AoC hard-wired?** Audit the seams (verification is keyed on year/day/part,
@@ -832,7 +846,7 @@ unsolved answer to submit.
 **Run 2026-12-01 to 12-12** (`aoc2026-results.md`): the `UNVERIFIED` path ran on every trial,
 scored once each answer was accepted. Part 1 first drafts solved at the 2024–2025 rate (28/36
 against 23/30), and the held-out context test confirmed the headline. The capability ladder was
-not re-run on 2026; a portfolio test there is item 1 of "Open".
+not re-run on 2026, and no portfolio test was run there (maintainer's decision, 2026-12-17).
 
 ### 5. Submission phase (Milestone F) — built for AoC 2026
 

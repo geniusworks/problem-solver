@@ -3,27 +3,27 @@
     "id": "title",
     "chapter": "Problem Solver: the 2026 test",
     "scene": "Title card: 'Problem Solver: the 2026 test'; small line 'Narrated by a synthesized voice'. The two earlier thumbnails ('in brief', 'in detail') slide aside.",
-    "caption": "This is the third Problem Solver video. The first two asked whether AI models can solve programming puzzles on their own, with no human help, and ended with a plan: test one on this December's Advent of Code puzzles, which no model could have seen. That test is done, and this is what happened.",
-    "say": "This is the third Problem Solver video. The first two asked whether artificial intelligence models can solve programming puzzles on their own, with no human help, and ended with a plan: test one on this December's Advent of Code puzzles, which no model could have seen. That test is done, and this is what happened."
+    "caption": "The first two Problem Solver videos asked whether AI models can solve programming puzzles on their own, and ended with a plan: test one on this December's Advent of Code, with puzzles no model could have seen. Here's what happened.",
+    "say": "The first two Problem Solver videos asked whether artificial intelligence models can solve programming puzzles on their own, and ended with a plan: test one on this December's Advent of Code, with puzzles no model could have seen. Here's what happened."
   },
   {
     "id": "why",
     "chapter": "Why a clean test",
     "scene": "Timeline: 2024 and 2025 puzzles tagged 'public'; the model's release; Dec 1 2026 beyond it, 'newer than the model'. A thought bubble over the 2024-2025 block: 'solved it, or remembered it?'",
-    "caption": "Every earlier result used puzzles from 2024 and 2025. Those are public and older than the models, so a model might have seen their solutions while it was trained. A good score could mean it solved a puzzle, or that it remembered one. The 2026 puzzles came out after the model I tested, so there was nothing to remember.",
-    "say": "Every earlier result used puzzles from twenty twenty-four and twenty twenty-five. Those are public and older than the models, so a model might have seen their solutions while it was trained. A good score could mean it solved a puzzle, or that it remembered one. The twenty twenty-six puzzles came out after the model I tested, so there was nothing to remember."
+    "caption": "Every earlier result used puzzles from 2024 and 2025. Those are public and older than the models, so a good score could mean the model solved a puzzle, or that it remembered one. The 2026 puzzles came out after the model I tested, so there was nothing to remember.",
+    "say": "Every earlier result used puzzles from twenty twenty-four and twenty twenty-five. Those are public and older than the models, so a good score could mean the model solved a puzzle, or that it remembered one. The twenty twenty-six puzzles came out after the model I tested, so there was nothing to remember."
   },
   {
     "id": "rules",
-    "scene": "A sealed envelope stamped 'registered Nov 14': model, prompts, settings, readings. Then a Mac at night, 02:00; the steps light up in turn: fetch, hidden-text check, sandbox (no network), submit from a separate account, budget '3 wrong per part'.",
-    "caption": "Before December 1st, I wrote down the plan and froze everything: the model, its prompts, its settings, and how each result would be judged. Then my Mac ran on its own. Each night at 2 a.m. it fetched the new puzzle, checked the page for hidden text, let the model write and test programs in a sandbox with no internet, and submitted answers from a separate account, with at most three wrong guesses per part.",
-    "say": "Before December first, I wrote down the plan and froze everything: the model, its prompts, its settings, and how each result would be judged. Then my Mac ran on its own. Each night at two in the morning it fetched the new puzzle, checked the page for hidden text, let the model write and test programs in a sandbox with no internet, and submitted answers from a separate account, with at most three wrong guesses per part."
+    "scene": "A sealed envelope stamped 'registered Nov 14': model, prompts, settings, readings. Then a Mac at night, 02:00; the steps light up in turn: fetch, sandbox (no network), submit from a separate account, budget '3 wrong per part'.",
+    "caption": "Before December 1st, I froze everything: the model, its instructions, its settings, and how I'd judge the results. Then my Mac ran on its own. Each night at 2 a.m. it fetched the new puzzle, had the model write programs to solve it, ran them with no internet access, and submitted the answers, with at most three wrong guesses per part.",
+    "say": "Before December first, I froze everything: the model, its instructions, its settings, and how I'd judge the results. Then my Mac ran on its own. Each night at two in the morning it fetched the new puzzle, had the model write programs to solve it, ran them with no internet access, and submitted the answers, with at most three wrong guesses per part."
   },
   {
     "id": "run",
-    "scene": "Twelve night tiles fill in, each with a green check. Counters: 102 trials, 14.3 GPU-hours, 0 interventions.",
-    "caption": "Twelve nights, twelve puzzles, 102 trials, about fourteen hours of computing. No night needed me: no day was held, nothing halted, and no part was solved by hand.",
-    "say": "Twelve nights, twelve puzzles, a hundred and two trials, about fourteen hours of computing. No night needed me: no day was held, nothing halted, and no part was solved by hand."
+    "scene": "Twelve night tiles fill in, each with a green check. A machine card: 'Apple M5 Pro · 64 GB · 27B model, local'. Counters: 102 trials, 14.3 GPU-hours, 0 interventions.",
+    "caption": "Twelve nights, twelve puzzles, 102 trials. It all ran on one Mac, an Apple M5 Pro with 64 GB of memory, using a 27-billion-parameter model and no cloud service: about fourteen hours of computing. No human intervention was needed.",
+    "say": "Twelve nights, twelve puzzles, a hundred and two trials. It all ran on one Mac, an Apple M5 Pro with sixty-four gigabytes of memory, using a twenty-seven-billion-parameter model and no cloud service: about fourteen hours of computing. No human intervention was needed."
   },
   {
     "id": "results",
@@ -35,69 +35,69 @@
   {
     "id": "memory",
     "hold": 2.5,
-    "scene": "Two bars per part, 'older public puzzles' vs '2026, unseen'. Part 1 first attempts: 23 of 30 vs 28 of 36, nearly equal. Part 2 (no Part 1 story): 8 of 24 vs 6 of 33, with a wide error band overlapping. Footnote: 'comparable runs, not identical conditions'.",
-    "caption": "So did the older puzzles flatter the model? On first parts, its first attempts solved 28 out of 36 trials this year, against 23 out of 30 on the older puzzles: about the same, with no sign that memory was doing the work. On second parts posed without extra help, it did somewhat worse this year, but by too little to tell apart from chance.",
-    "say": "So did the older puzzles flatter the model? On first parts, its first attempts solved twenty-eight out of thirty-six trials this year, against twenty-three out of thirty on the older puzzles: about the same, with no sign that memory was doing the work. On second parts posed without extra help, it did somewhat worse this year, but by too little to tell apart from chance."
-  },
-  {
-    "id": "question",
-    "chapter": "The big question",
-    "scene": "Recap card from the earlier videos: 'Part 2 without its Part 1 story' -> 'with it': 6 of 20 -> 19 of 19. A question mark: 'informs, or reminds?' Then each 2026 Part 2 splits into two lanes, 'without the story' and 'with the story', three trials each.",
-    "caption": "The biggest finding of the earlier videos was about my own setup. I had been giving the model Part 2 without the Part 1 story it builds on, and restoring it made a dramatic difference. But on public puzzles, that story might only have reminded the model of a solution it had memorized. On the 2026 puzzles it couldn't. So every second part was tried both ways, three times each.",
-    "say": "The biggest finding of the earlier videos was about my own setup. I had been giving the model Part 2 without the Part 1 story it builds on, and restoring it made a dramatic difference. But on public puzzles, that story might only have reminded the model of a solution it had memorized. On the twenty twenty-six puzzles it couldn't. So every second part was tried both ways, three times each."
-  },
-  {
-    "id": "answer",
-    "hold": 2.5,
-    "scene": "Two bars: without the story 6 of 33, with it 20 of 33. Per-puzzle dots: ahead on 7, tied on 4, behind on 0. A grey dashed line at '+30 points: confirms (written in advance)'; the measured gap, +42, as a point above it, with its range +18 to +60 drawn as a bar.",
-    "caption": "Without the story, first attempts solved 6 out of 33. With it, 20 out of 33. The story was ahead on 7 of the 11 puzzles and behind on none. I had written down in advance that a gap of 30 points or more would confirm it, and the gap was 42. With so few puzzles the uncertainty is wide, but even its low end is a gain of 18 points. The story doesn't just jog the model's memory. It gives it information it needs.",
-    "say": "Without the story, first attempts solved six out of thirty-three. With it, twenty out of thirty-three. The story was ahead on seven of the eleven puzzles and behind on none. I had written down in advance that a gap of thirty points or more would confirm it, and the gap was forty-two. With so few puzzles the uncertainty is wide, but even its low end is a gain of eighteen points. The story doesn't just jog the model's memory. It gives it information it needs."
+    "scene": "A question card: 'did the older puzzles make it look better?' Two bars, 'older public puzzles' vs '2026, unseen'. Part 1 first attempts: 23 of 30 vs 28 of 36, nearly equal. A small Part 2 note: 'somewhat lower in 2026; setups differ; not separable from chance'.",
+    "caption": "Did the older puzzles make the model look better than it really is? On first parts, its first attempts solved 28 of 36 this year, against 23 of 30 on the older puzzles: no sign that memory was doing the work. Second parts came out somewhat lower this year, but the setups differed, and the gap could be chance.",
+    "say": "Did the older puzzles make the model look better than it really is? On first parts, its first attempts solved twenty-eight of thirty-six this year, against twenty-three of thirty on the older puzzles: no sign that memory was doing the work. Second parts came out somewhat lower this year, but the setups differed, and the gap could be chance."
   },
   {
     "id": "examples",
-    "chapter": "When the check is wrong",
-    "scene": "A program meets a small 'worked example' gate before the real input. Tallies: wrong answers let through 0 of 19; right answers turned away 31 of 86. Then Day 3: nine programs, nine correct answers, nine red crosses at the gate; below, a pooled box across trials picks the shared answer, accepted.",
-    "caption": "Each puzzle comes with a small worked example, and the model's programs are tested on it before they're trusted. This year the examples never let a wrong answer through, but they turned away 31 out of 86 right ones. On one day, all nine programs found the right answer, and all nine failed the example. The run still got it, because the submission step weighed every answer across trials.",
-    "say": "Each puzzle comes with a small worked example, and the model's programs are tested on it before they're trusted. This year the examples never let a wrong answer through, but they turned away thirty-one out of eighty-six right ones. On one day, all nine programs found the right answer, and all nine failed the example. The run still got it, because the submission step weighed every answer across trials."
+    "chapter": "When the test is wrong",
+    "scene": "The Day 3 example map (drawn generically, two squares outlined). 'Programs say: 2' against 'my test expected: 30'; a line shows the 30 belonging to a different, full map. Nine red crosses at the gate; then nine identical answers funnel into one, stamped 'accepted'.",
+    "caption": "Before submitting anything, my system runs a quick test. Each puzzle page prints a small example with its answer. My system copies that example, runs each of the model's programs on it, and compares the results. On day three, all nine programs failed the test. But the programs were right. My system had copied the wrong answer: the example map contained two squares, and it expected thirty, the answer for a different map. What saved the day was agreement: all nine programs gave the same answer to the real puzzle, so the system submitted it, and Advent of Code accepted it.",
+    "say": "Before submitting anything, my system runs a quick test. Each puzzle page prints a small example with its answer. My system copies that example, runs each of the model's programs on it, and compares the results. On day three, all nine programs failed the test. But the programs were right. My system had copied the wrong answer: the example map contained two squares, and it expected thirty, the answer for a different map. What saved the day was agreement: all nine programs gave the same answer to the real puzzle, so the system submitted it, and Advent of Code accepted it."
   },
   {
     "id": "examples-why",
-    "scene": "Two panels: '2025: let wrong programs through' and '2026: turned right ones away'. Beneath: 'most real problems have no answer key'.",
-    "caption": "That matters beyond puzzles. Most real problems have no answer key, only partial checks like these, and a partial check can fail either way. On a 2025 puzzle the example let wrong programs through. This year it turned right ones away.",
-    "say": "That matters beyond puzzles. Most real problems have no answer key, only partial checks like these, and a partial check can fail either way. On a twenty twenty-five puzzle the example let wrong programs through. This year it turned right ones away."
+    "scene": "Two panels: 'failed right answers' (31 this year; 30 were my system's mix-up) and 'passed wrong answers' (a 2025 puzzle).",
+    "caption": "That mix-up caused 30 of the 31 times a right answer failed its test this year. Tests can be wrong the other way, too: on one 2025 puzzle, my system copied the example correctly, but programs that passed it still got the real puzzle wrong.",
+    "say": "That mix-up caused thirty of the thirty-one times a right answer failed its test this year. Tests can be wrong the other way, too: on one twenty twenty-five puzzle, my system copied the example correctly, but programs that passed it still got the real puzzle wrong."
   },
   {
     "id": "misses",
     "chapter": "What it missed",
-    "scene": "The four empty stars: Day 7, 9 and 10 Part 2, Day 12 Part 1. Day 7 zooms: the question 'where is the X?', an input list with no 'X'; three identical error lines. A grey, labelled sketch: 'my guess, not checked: plotted, the locations draw an X'.",
-    "caption": "It missed four parts. On one, the question asks where an X is, and no location in the input is called X. All three trials given the Part 1 story looked for one and stopped with the same error. My guess, which I haven't checked yet, is that the locations, plotted, draw an X.",
-    "say": "It missed four parts. On one, the question asks where an X is, and no location in the input is called X. All three trials given the Part 1 story looked for one and stopped with the same error. My guess, which I haven't checked yet, is that the locations, plotted, draw an X."
+    "scene": "The four empty stars: Day 7, 9 and 10 Part 2, Day 12 Part 1. Day 7 zooms: a generic chain of points with arrows; forwards stops at 'X?', backwards reaches X. The other three: 'wrong answer or out of time'.",
+    "caption": "It missed four parts. One asked for the location of a point called X. The instructions never give it directly; you have to work backwards from other points. The model's programs only worked forwards, so they never found it. On the other three, its programs gave wrong answers, crashed, or ran out of time.",
+    "say": "It missed four parts. One asked for the location of a point called X. The instructions never give it directly; you have to work backwards from other points. The model's programs only worked forwards, so they never found it. On the other three, its programs gave wrong answers, crashed, or ran out of time."
   },
   {
     "id": "bugs",
-    "scene": "Two cards on the submission step: a bug card 'submitted the word None, twice' (stamped 'fixed') and a trade-off card 'submits answers that failed the example, when nothing better exists'. Note: '9 wrong submissions, all on the 4 missed parts; no right answer lost'.",
-    "caption": "The misses also exposed a bug and a trade-off in my submission code: twice it submitted the word None as an answer, and when nothing better exists it submits answers that failed the example. All nine wrong submissions were on the four missed parts, and neither cost an answer that could have been right. The None bug is now fixed, with a test. I kept the trade-off, since that is how one of the parts was won.",
-    "say": "The misses also exposed a bug and a trade-off in my submission code: twice it submitted the word none as an answer, and when nothing better exists it submits answers that failed the example. All nine wrong submissions were on the four missed parts, and neither cost an answer that could have been right. The none bug is now fixed, with a test. I kept the trade-off, since that is how one of the parts was won."
+    "scene": "Nine red crosses grouped under the four missed parts. Two of them read 'None'; a card 'what a program prints when it produces nothing', stamped 'fixed'.",
+    "caption": "It submitted nine wrong answers, all on those four parts. Two were just the word None, which a program prints when it has no answer. That was a bug in my system, and it's fixed.",
+    "say": "It submitted nine wrong answers, all on those four parts. Two were just the word none, which a program prints when it has no answer. That was a bug in my system, and it's fixed."
   },
   {
     "id": "lessons",
     "chapter": "What I've learned so far",
     "hold": 2.5,
-    "scene": "Three cards build in turn: '1. Information beat everything' (2 of 53 -> 29 of 37; 6 of 33 -> 20 of 33); '2. Extra tries: predictable' (predicted 52% grey, measured 49% as a point, dashed gap); '3. Choose a model, don't blend' (10 of 10 vs 1 of 10; repair: 17 of 326 solves).",
-    "caption": "Across both years, three lessons hold. First, missing information mattered more than anything else I measured: giving the model the context it needed did more than extra tries, repairs, or a second model. Second, extra tries help about as much as you can predict from how often one try succeeds. In three tests, the prediction was 52% and the measurement 49%. They pay off on problems a model solves only sometimes. Third, a second model is worth choosing for a problem, not blending in, and repairing a failed program rarely saved it: only 17 of 326 solves came from repair.",
-    "say": "Across both years, three lessons hold. First, missing information mattered more than anything else I measured: giving the model the context it needed did more than extra tries, repairs, or a second model. Second, extra tries help about as much as you can predict from how often one try succeeds. In three tests, the prediction was fifty-two percent and the measurement forty-nine. They pay off on problems a model solves only sometimes. Third, a second model is worth choosing for a problem, not blending in, and repairing a failed program rarely saved it: only seventeen of three hundred twenty-six solves came from repair."
+    "scene": "Each lesson is a card: its evidence first, then its maxim in bold, appearing as it is spoken. Card 1: 2 of 53 -> 29 of 37; bold 'If an AI gets something wrong, first ask what it wasn't told.' Card 2: three coin flips, at least one heads; a row of crosses; bold 'Mixed results: ask again. Wrong every time: change what you ask.'",
+    "caption": "Four lessons reach beyond puzzles. One: my biggest improvement came from noticing that my system was leaving out part of the puzzle. With the missing part restored, puzzles the model had been failing went from 2 tries out of 53 solved to 29 out of 37. If an AI gets something wrong, first ask what it wasn't told. Two: an AI model can answer differently each time you ask. If it's right about half the time, three tries will very likely include a right answer, the way three coin flips will very likely include heads. If several tries all fail, a few more probably won't help. Mixed results: ask again. Wrong every time: change what you ask.",
+    "say": "Four lessons reach beyond puzzles. One: my biggest improvement came from noticing that my system was leaving out part of the puzzle. With the missing part restored, puzzles the model had been failing went from two tries out of fifty-three solved to twenty-nine out of thirty-seven. If an AI gets something wrong, first ask what it wasn't told. Two: an AI model can answer differently each time you ask. If it's right about half the time, three tries will very likely include a right answer, the way three coin flips will very likely include heads. If several tries all fail, a few more probably won't help. Mixed results: ask again. Wrong every time: change what you ask."
+  },
+  {
+    "id": "lessons-2",
+    "hold": 2.5,
+    "scene": "Card 3: nine ticks against one red gate, the gate turns out broken; bold 'When everything fails the same test, test the test.' Card 4: one puzzle, main model 1 of 10, other model 10 of 10; the reverse: 'none found'; bold 'Two models help only if each wins somewhere. Otherwise, use the better one.'",
+    "caption": "Three: on day three, nine correct programs failed because my test had the wrong answer in it. When everything fails the same test, test the test. Four: would two models beat one? Only if each can solve puzzles the other can't. One model I tried solved a puzzle 10 times out of 10 that my main model solved just once. But I found no puzzle where my main model clearly beat that one, so a mix had nothing to add. Two models help only if each wins somewhere. Otherwise, use the better one.",
+    "say": "Three: on day three, nine correct programs failed because my test had the wrong answer in it. When everything fails the same test, test the test. Four: would two models beat one? Only if each can solve puzzles the other cannot. One model I tried solved a puzzle ten times out of ten that my main model solved just once. But I found no puzzle where my main model clearly beat that one, so a mix had nothing to add. Two models help only if each wins somewhere. Otherwise, use the better one."
+  },
+  {
+    "id": "answered",
+    "chapter": "Where the project stands",
+    "scene": "The question on a card: 'Does organizing an AI's work beat asking once?' Three answers tick in: 'the full problem: most', 'extra tries: when results are mixed', 'repairs, mixing models: little'. A stamp: 'answered on these puzzles, for this model'.",
+    "caption": "This project asked whether organizing an AI model's work, with several tries, repairs, or a second model, beats simply asking once. On these puzzles, for this model, I have my answer. Giving it the full problem mattered most. Extra tries help when results are mixed. Repairs and mixing models had little to add. So I'm done running puzzle experiments to refine that.",
+    "say": "This project asked whether organizing an AI model's work, with several tries, repairs, or a second model, beats simply asking once. On these puzzles, for this model, I have my answer. Giving it the full problem mattered most. Extra tries help when results are mixed. Repairs and mixing models had little to add. So I'm done running puzzle experiments to refine that."
   },
   {
     "id": "next",
-    "chapter": "What's next",
-    "scene": "Two question cards: 'Would another model solve the 4 missed parts?' (offline, against accepted answers, nothing submitted) and 'No answer key: how far do partial checks get?' An arrow from 'puzzles' to 'real problems'.",
-    "caption": "Two questions come next. Would a different model have solved the four parts this one missed? That can be tested offline against the accepted answers, without submitting anything. And the larger one: how well do these strategies work with no answer key, only checks like those examples? That's the step from puzzles toward real problems.",
-    "say": "Two questions come next. Would a different model have solved the four parts this one missed? That can be tested offline against the accepted answers, without submitting anything. And the larger one: how well do these strategies work with no answer key, only checks like those examples? That's the step from puzzles toward real problems."
+    "chapter": "From puzzles to real problems",
+    "scene": "Left: a puzzle, one answer, a green check. Right: a real task with a few examples to check against, some ticks and a question mark. Then three short cards: '1. How far can imperfect checks be trusted?' '2. Beyond Advent of Code' '3. A new kind of problem: which lessons survive?'",
+    "caption": "The open question is whether these lessons hold on real problems. A puzzle tells you right or wrong immediately. Real work often gives you only a few examples to check against, and as day three showed, even those checks can be wrong. So here's where this project could go next. One: measure how far imperfect checks can be trusted. Two: open the system to problems beyond Advent of Code. Three: try it on a new kind of problem, and see which lessons survive.",
+    "say": "The open question is whether these lessons hold on real problems. A puzzle tells you right or wrong immediately. Real work often gives you only a few examples to check against, and as day three showed, even those checks can be wrong. So here's where this project could go next. One: measure how far imperfect checks can be trusted. Two: open the system to problems beyond Advent of Code. Three: try it on a new kind of problem, and see which lessons survive."
   },
   {
     "id": "outro",
     "scene": "Repository card: the plan, the code, the measurements, the 2026 programs. The three thumbnails side by side.",
-    "caption": "The plan, the code, the measurements behind every result, and the programs the model wrote this year are all in the repository. Thanks for watching.",
-    "say": "The plan, the code, the measurements behind every result, and the programs the model wrote this year are all in the repository. Thanks for watching."
+    "caption": "The plan, the code, the measurements, and the programs the model wrote are all in the repository. Thanks for watching.",
+    "say": "The plan, the code, the measurements, and the programs the model wrote are all in the repository. Thanks for watching."
   }
 ]
