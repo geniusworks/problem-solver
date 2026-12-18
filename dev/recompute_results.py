@@ -645,7 +645,7 @@ CLAIMS = [
     Claim("arm 3 decider", arm3, "10/10 vs 1/10, p 0.0001",
           {"RESULTS.md": ["10/10 against the reference's 1/10 in the decider (+90 points", "one-sided Fisher p = 0.0001). It also gave"],
            O: ["10 times in 10 that my reference model solved once in 10"], D: [">10 of 10<", ">1 of 10<"],
-           R: ["solved it 10 times out of 10, and my main model only once"],
+           R: ["solved a puzzle every time that mine solved once in ten tries"],
            RH: [">10 of 10<", ">1 of 10<"]}),
 ]
 

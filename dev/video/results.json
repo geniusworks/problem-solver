@@ -89,9 +89,9 @@
   {
     "id": "lesson-4",
     "hold": 3,
-    "scene": "Lesson 4 of 4: two columns. 'Second model clearly better': one puzzle, 10 of 10 against 1 of 10. 'Main model clearly better': none found. The maxim in bold.",
-    "caption": "Four: would two different AI models do better than one? They could, if each solved puzzles the other couldn't. One puzzle looked promising: a second model solved it 10 times out of 10, and my main model only once. But I never found the reverse, a puzzle where my main model was clearly the better one. So switching to the second model would gain as much as using both. Two models help only if each is better than the other somewhere. Otherwise, use the one that solves more.",
-    "say": "Four: would two different AI models do better than one? They could, if each solved puzzles the other could not. One puzzle looked promising: a second model solved it ten times out of ten, and my main model only once. But I never found the reverse, a puzzle where my main model was clearly the better one. So switching to the second model would gain as much as using both. Two models help only if each is better than the other somewhere. Otherwise, use the one that solves more."
+    "scene": "Lesson 4 of 4: first a quiz team, two overlapping circles of what each player knows, the part only the second knows marked 'what the second adds'. Then two panels. 'What the other model could do that mine couldn't': one puzzle, 10 of 10 against 1 of 10. 'What mine could do that the other couldn't': nothing found. The maxim in bold.",
+    "caption": "Four: would two AI models together beat one? Think of a quiz team. A second player only helps if they know answers the first one doesn't. I compared my model with another one. The other model solved a puzzle every time that mine solved once in ten tries. But I found no puzzle that mine solved clearly more often. So teaming them up would add nothing; I'd simply use the other model. A second AI only helps if it can do something the first can't.",
+    "say": "Four: would two AI models together beat one? Think of a quiz team. A second player only helps if they know answers the first one does not. I compared my model with another one. The other model solved a puzzle every time that mine solved once in ten tries. But I found no puzzle that mine solved clearly more often. So teaming them up would add nothing; I'd simply use the other model. A second AI only helps if it can do something the first cannot."
   },
   {
     "id": "answered",

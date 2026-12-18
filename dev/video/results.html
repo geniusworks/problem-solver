@@ -265,18 +265,27 @@
 <section class="scene" id="lesson-4">
   <div class="h2">What I've learned so far</div>
   <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 4 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span></div>
+  <div class="panel abs" id="l4-quiz" style="left:160px; top:210px; width:1600px; height:400px; box-sizing:border-box">
+    <div class="display abs" style="left:40px; top:34px; font-size:36px">A quiz team</div>
+    <svg class="abs" style="left:0; top:0" width="1600" height="400" viewBox="0 0 1600 400">
+      <circle cx="640" cy="215" r="150" fill="rgba(148,163,184,.14)" stroke="#94a3b8" stroke-width="3"/>
+      <circle id="l4-c2" cx="800" cy="215" r="150" fill="rgba(52,211,153,.16)" stroke="#34d399" stroke-width="3"/>
+    </svg>
+    <div class="abs label" style="left:250px; top:190px; width:220px; text-align:right; font-size:30px">what the first<br>player knows</div>
+    <div class="abs" id="l4-adds" style="left:980px; top:180px; font-size:34px; font-weight:700; color:var(--green); line-height:1.25">← what the second adds:<br>answers only they know</div>
+  </div>
   <div class="panel abs" id="l4-a" style="left:160px; top:210px; width:780px; height:400px; padding:34px 40px; box-sizing:border-box">
-    <div class="display" style="font-size:36px">Second model clearly better</div>
+    <div class="display" style="font-size:36px; line-height:1.2">What the other model could do that mine couldn't</div>
     <div class="label" style="margin-top:8px">one puzzle, ten tries each</div>
-    <div class="row" style="margin-top:34px"><div style="font-size:30px; width:220px">second model</div><div class="track" style="width:250px"><div class="fill" style="width:100%; background:var(--green)"></div></div><div class="num" style="color:var(--green)">10 of 10</div></div>
-    <div class="row" style="margin-top:24px"><div style="font-size:30px; width:220px">main model</div><div class="track" style="width:250px"><div class="fill" style="width:10%; background:var(--soft)"></div></div><div class="num" style="color:var(--soft)">1 of 10</div></div>
+    <div class="row" style="margin-top:34px"><div style="font-size:30px; width:220px">other model</div><div class="track" style="width:250px"><div class="fill" style="width:100%; background:var(--green)"></div></div><div class="num" style="color:var(--green)">10 of 10</div></div>
+    <div class="row" style="margin-top:24px"><div style="font-size:30px; width:220px">my model</div><div class="track" style="width:250px"><div class="fill" style="width:10%; background:var(--soft)"></div></div><div class="num" style="color:var(--soft)">1 of 10</div></div>
   </div>
   <div class="panel abs" id="l4-b" style="left:980px; top:210px; width:780px; height:400px; padding:34px 40px; box-sizing:border-box">
-    <div class="display" style="font-size:36px">Main model clearly better</div>
-    <div class="label" style="margin-top:8px">on the puzzles I compared</div>
-    <div class="display" id="l4-none" style="font-size:72px; color:var(--amber); margin-top:54px">none found</div>
+    <div class="display" style="font-size:36px; line-height:1.2">What mine could do that the other couldn't</div>
+    <div class="label" style="margin-top:8px">puzzles mine solved clearly more often</div>
+    <div class="display" id="l4-none" style="font-size:72px; color:var(--amber); margin-top:44px">nothing found</div>
   </div>
-  <div class="maxim" id="lesson-4-m">Two models help only if each is better than the other somewhere. Otherwise, use the one that solves more.</div>
+  <div class="maxim" id="lesson-4-m">A second AI only helps if it can do something the first can't.</div>
 </section>
 
 <!-- ======================= answered ======================= -->
@@ -566,10 +575,14 @@ const scenes = {
     show($('lesson-3-m'), prog(t, cue(s, 'when everything fails') - 0.2), 16)
   },
   'lesson-4'(t, s) {
-    show($('l4-a'), prog(t, cue(s, 'one puzzle looked') - 0.2))
-    show($('l4-b'), prog(t, cue(s, 'but i never found') - 0.2))
-    $('l4-none').style.opacity = prog(t, cue(s, 'clearly the better one'))
-    show($('lesson-4-m'), prog(t, cue(s, 'two models help only') - 0.2), 16)
+    const gone = 1 - prog(t, cue(s, 'i compared my model') - 0.3, 0.4)
+    $('l4-quiz').style.opacity = prog(t, cue(s, 'think of a quiz team') - 0.2) * gone
+    $('l4-c2').style.opacity = prog(t, cue(s, 'a second player') - 0.1)
+    $('l4-adds').style.opacity = prog(t, cue(s, 'if they know answers') - 0.1)
+    show($('l4-a'), prog(t, cue(s, 'the other model solved') - 0.2))
+    show($('l4-b'), prog(t, cue(s, 'but i found no puzzle') - 0.2))
+    $('l4-none').style.opacity = prog(t, cue(s, 'clearly more often'))
+    show($('lesson-4-m'), prog(t, cue(s, 'a second ai only helps') - 0.2), 16)
   },
   answered(t, s) {
     const cards = document.querySelectorAll('.an-card')
