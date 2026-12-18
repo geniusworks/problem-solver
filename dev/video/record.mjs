@@ -15,7 +15,8 @@ const here = dirname(fileURLToPath(import.meta.url))
 const segments = JSON.parse(readFileSync(SCRIPT, 'utf8'))
 const { durations } = JSON.parse(readFileSync(DURATIONS, 'utf8'))
 const FPS = 30
-const GAP = 1.6 // a pause after each segment's narration, so what it showed last can be read
+const GAP = 1.6 // a pause after each segment's narration, so what it showed last can be read;
+// a segment's "hold" (seconds) replaces it where the viewer needs longer
 const TAIL = 2.5 // the last scene holds after the narration ends
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -23,7 +24,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 // ---- the timeline: each segment lasts its narration plus a pause ----
 let at = 0
 const timeline = segments.map((s, i) => {
-  const length = durations[s.id] + (i + 1 === segments.length ? TAIL : GAP)
+  const length = durations[s.id] + (i + 1 === segments.length ? TAIL : s.hold ?? GAP)
   const t = { id: s.id, start: at, end: at + length, spoken: durations[s.id] }
   at += length
   return t

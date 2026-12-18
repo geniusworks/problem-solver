@@ -727,9 +727,29 @@ bounds on what such selectors reach; the example-only selector measured on 2025 
 filter-on-examples case, and one worked example let through more wrong drafts than right ones.
 Under the original harness three fresh drafts beat one draft with repair (58% against 42%), and
 repair produced few of the reference model's solves; that is in line with Olausson et al. (2024),
-who find self-repair gains modest once the cost of repair is counted. Contamination of code
-benchmarks by public solutions is a known threat; the planned AoC
-2026 run follows the usual remedy of evaluating on problems released after the models.
+who find self-repair gains modest once the cost of repair is counted.
+
+That extra samples keep solving more problems is established at far larger budgets than three:
+Brown et al. (2024) report coverage rising over four orders of magnitude of samples (15.9% to 56%
+of SWE-bench Lite issues at 250 samples). Schaeffer et al. (2025) note that one problem's failure
+rate falls exponentially in the number of independent attempts; the independence check here is
+that statement measured at three drafts. "Solved by nearly every draft or by nearly none"
+therefore describes a few drafts, not hundreds. The harness finding has a controlled counterpart
+in Larbi et al. (2025), who remove information from benchmark task descriptions and report
+Pass@1 falling by 20 to 40 points across kinds of flaw; the registered AoC 2026 test adds that the
+effect holds on problems the model cannot have seen.
+
+On mixing models the literature disagrees. Li et al. (2025) find that aggregating several outputs
+of the single best model usually beats mixing different models, most of all when the models
+differ in quality. Vallecillos-Ruiz et al. (2025) find an oracle-selected ensemble's upper bound
+up to 83% above the best single model, and that selecting by consensus amplifies common wrong
+outputs. Arm 3 here compared candidates on a few problems and ran no mix, so it adds one case
+of no complementarity found and settles nothing between them.
+
+Contamination of code benchmarks by public solutions is a known threat. Jain et al. (2024) report
+lower scores on problems released after models' cutoffs; the AoC 2026 run follows that remedy,
+and on it Part 1 first drafts solved at the 2024–2025 rate (28/36 against 23/30), which on 36
+trials of one model does not rule out a drop.
 
 The contribution here is not a new method. It is a set of repeated, partly registered
 measurements of these levers on one model's own frontier, an account of the harness defects that
@@ -741,7 +761,7 @@ had to be removed before the measurements meant anything, and the negative resul
   its exact command, and every result file records the commit, Ollama version, model digest and
   package versions it ran with (since 2026-11-09). Packages are pinned in `requirements.lock`.
 - **Data:** per-run, per-trial and per-attempt outcomes, timings, token counts, example verdicts
-  and execution-error kinds for all 124 runs are in `dev/results/`, with each run's commit, Ollama
+  and execution-error kinds for all 125 runs are in `dev/results/`, with each run's commit, Ollama
   version, model digests and machine where recorded (since 2026-11-09).
   `venv/bin/python dev/recompute_results.py` recomputes this document's headline figures from
   those tables, and CI fails when the two disagree.
@@ -761,18 +781,33 @@ behavior changes to be config-gated so they could be A/B'd at all.
 
 ## References
 
+- Brown, B., Juravsky, J., Ehrlich, R., Clark, R., Le, Q. V., Ré, C., & Mirhoseini, A. (2024).
+  Large language monkeys: Scaling inference compute with repeated sampling. arXiv:2407.21787.
 - Chen, B., Zhang, F., Nguyen, A., Zan, D., Lin, Z., Lou, J.-G., & Chen, W. (2023). CodeT: Code
   generation with generated tests. *ICLR 2023*. arXiv:2207.10397.
 - Chen, M., Tworek, J., Jun, H., et al. (2021). Evaluating large language models trained on code.
   arXiv:2107.03374.
 - Fisher, R. A. (1925). *Statistical Methods for Research Workers*. Oliver and Boyd. (Exact test;
   combination of probabilities.)
+- Jain, N., Han, K., Gu, A., Li, W.-D., Yan, F., Zhang, T., Wang, S., Solar-Lezama, A., Sen, K.,
+  & Stoica, I. (2024). LiveCodeBench: Holistic and contamination free evaluation of large
+  language models for code. arXiv:2403.07974.
+- Larbi, M., Akli, A., Papadakis, M., Bouyousfi, R., Cordy, M., Sarro, F., & Le Traon, Y. (2025).
+  When prompts go wrong: Evaluating code model robustness to ambiguous, contradictory, and
+  incomplete task descriptions. arXiv:2507.20439.
+- Li, W., Lin, Y., Xia, M., & Jin, C. (2025). Rethinking mixture-of-agents: Is mixing different
+  large language models beneficial? arXiv:2502.00674.
 - Li, Y., Choi, D., Chung, J., et al. (2022). Competition-level code generation with AlphaCode.
   *Science*, 378(6624), 1092–1097.
 - Newcombe, R. G. (1998). Interval estimation for the difference between independent proportions:
   comparison of eleven methods. *Statistics in Medicine*, 17(8), 873–890.
 - Olausson, T. X., Inala, J. P., Wang, C., Gao, J., & Solar-Lezama, A. (2024). Is self-repair a
   silver bullet for code generation? *ICLR 2024*. arXiv:2306.09896.
+- Schaeffer, R., Kazdan, J., Hughes, J., Juravsky, J., Price, S., Lynch, A., Jones, E., Kirk, R.,
+  Mirhoseini, A., & Koyejo, S. (2025). How do large language monkeys get their power (laws)?
+  arXiv:2502.17578.
+- Vallecillos-Ruiz, F., Hort, M., & Moonen, L. (2025). Wisdom and delusion of LLM ensembles for
+  code generation and repair. arXiv:2510.21513.
 - Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E. H., Narang, S., Chowdhery, A., & Zhou, D.
   (2023). Self-consistency improves chain of thought reasoning in language models. *ICLR 2023*.
   arXiv:2203.11171.

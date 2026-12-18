@@ -34,7 +34,6 @@
   },
   {
     "id": "memory",
-    "hold": 2.5,
     "scene": "A question card: 'did the older puzzles make it look better?' Two bars, 'older public puzzles' vs '2026, unseen'. Part 1 first attempts: 23 of 30 vs 28 of 36, nearly equal. A small Part 2 note: 'somewhat lower in 2026; setups differ; not separable from chance'.",
     "caption": "Did the older puzzles make the model look better than it really is? On first parts, its first attempts solved 28 of 36 this year, against 23 of 30 on the older puzzles: no sign that memory was doing the work. Second parts came out somewhat lower this year, but the setups differed, and the gap could be chance.",
     "say": "Did the older puzzles make the model look better than it really is? On first parts, its first attempts solved twenty-eight of thirty-six this year, against twenty-three of thirty on the older puzzles: no sign that memory was doing the work. Second parts came out somewhat lower this year, but the setups differed, and the gap could be chance."
@@ -68,31 +67,53 @@
   {
     "id": "lessons",
     "chapter": "What I've learned so far",
-    "hold": 2.5,
-    "scene": "Each lesson is a card: its evidence first, then its maxim in bold, appearing as it is spoken. Card 1: 2 of 53 -> 29 of 37; bold 'If an AI gets something wrong, first ask what it wasn't told.' Card 2: three coin flips, at least one heads; a row of crosses; bold 'Mixed results: ask again. Wrong every time: change what you ask.'",
-    "caption": "Four lessons reach beyond puzzles. One: my biggest improvement came from noticing that my system was leaving out part of the puzzle. With the missing part restored, puzzles the model had been failing went from 2 tries out of 53 solved to 29 out of 37. If an AI gets something wrong, first ask what it wasn't told. Two: an AI model can answer differently each time you ask. If it's right about half the time, three tries will very likely include a right answer, the way three coin flips will very likely include heads. If several tries all fail, a few more probably won't help. Mixed results: ask again. Wrong every time: change what you ask.",
-    "say": "Four lessons reach beyond puzzles. One: my biggest improvement came from noticing that my system was leaving out part of the puzzle. With the missing part restored, puzzles the model had been failing went from two tries out of fifty-three solved to twenty-nine out of thirty-seven. If an AI gets something wrong, first ask what it wasn't told. Two: an AI model can answer differently each time you ask. If it's right about half the time, three tries will very likely include a right answer, the way three coin flips will very likely include heads. If several tries all fail, a few more probably won't help. Mixed results: ask again. Wrong every time: change what you ask."
+    "hold": 3,
+    "scene": "Lesson 1 of 4, alone on screen: 2 of 53 -> 29 of 37; then the maxim in bold, 'If an AI gets something wrong, first ask what it wasn't told.'",
+    "caption": "Four lessons reach beyond puzzles. One: my biggest improvement came from noticing that my system was leaving out part of the puzzle. With the missing part restored, puzzles the model had been failing went from 2 tries out of 53 solved to 29 out of 37. If an AI gets something wrong, first ask what it wasn't told.",
+    "say": "Four lessons reach beyond puzzles. One: my biggest improvement came from noticing that my system was leaving out part of the puzzle. With the missing part restored, puzzles the model had been failing went from two tries out of fifty-three solved to twenty-nine out of thirty-seven. If an AI gets something wrong, first ask what it wasn't told."
   },
   {
-    "id": "lessons-2",
-    "hold": 2.5,
-    "scene": "Card 3: nine ticks against one red gate, the gate turns out broken; bold 'When everything fails the same test, test the test.' Card 4: one puzzle, main model 1 of 10, other model 10 of 10; the reverse: 'none found'; bold 'Two models help only if each wins somewhere. Otherwise, use the better one.'",
-    "caption": "Three: on day three, nine correct programs failed because my test had the wrong answer in it. When everything fails the same test, test the test. Four: would two models beat one? Only if each can solve puzzles the other can't. One model I tried solved a puzzle 10 times out of 10 that my main model solved just once. But I found no puzzle where my main model clearly beat that one, so a mix had nothing to add. Two models help only if each wins somewhere. Otherwise, use the better one.",
-    "say": "Three: on day three, nine correct programs failed because my test had the wrong answer in it. When everything fails the same test, test the test. Four: would two models beat one? Only if each can solve puzzles the other cannot. One model I tried solved a puzzle ten times out of ten that my main model solved just once. But I found no puzzle where my main model clearly beat that one, so a mix had nothing to add. Two models help only if each wins somewhere. Otherwise, use the better one."
+    "id": "lesson-2",
+    "hold": 3,
+    "scene": "Lesson 2 of 4: two rows. 'Right about half the time': wrong, right, wrong -> 'ask again'. 'Wrong every time': three wrong, then three more wrong, faded -> 'change what you ask'. The maxim in bold.",
+    "caption": "Two: an AI model can answer differently each time you ask. Say it's right about half the time. Ask three times, and you'll very likely get a right answer at least once. But if it has been wrong on every try, three more will probably be wrong too, unless you change something, like giving it information it was missing. Mixed results: ask again. Wrong every time: change what you ask.",
+    "say": "Two: an AI model can answer differently each time you ask. Say it's right about half the time. Ask three times, and you'll very likely get a right answer at least once. But if it has been wrong on every try, three more will probably be wrong too, unless you change something, like giving it information it was missing. Mixed results: ask again. Wrong every time: change what you ask."
+  },
+  {
+    "id": "lesson-3",
+    "hold": 3,
+    "scene": "Lesson 3 of 4: nine ticks, nine red crosses from the test, then the test itself marked wrong; the maxim in bold, 'When everything fails the same test, test the test.'",
+    "caption": "Three: on day three, nine correct programs failed because my test had the wrong answer in it. When everything fails the same test, test the test.",
+    "say": "Three: on day three, nine correct programs failed because my test had the wrong answer in it. When everything fails the same test, test the test."
+  },
+  {
+    "id": "lesson-4",
+    "hold": 3,
+    "scene": "Lesson 4 of 4: two columns. 'Second model clearly better': one puzzle, 10 of 10 against 1 of 10. 'Main model clearly better': none found. The maxim in bold.",
+    "caption": "Four: would two different AI models do better than one? They could, if each solved puzzles the other couldn't. One puzzle looked promising: a second model solved it 10 times out of 10, and my main model only once. But I never found the reverse, a puzzle where my main model was clearly the better one. So switching to the second model would gain as much as using both. Two models help only if each is better than the other somewhere. Otherwise, use the one that solves more.",
+    "say": "Four: would two different AI models do better than one? They could, if each solved puzzles the other could not. One puzzle looked promising: a second model solved it ten times out of ten, and my main model only once. But I never found the reverse, a puzzle where my main model was clearly the better one. So switching to the second model would gain as much as using both. Two models help only if each is better than the other somewhere. Otherwise, use the one that solves more."
   },
   {
     "id": "answered",
     "chapter": "Where the project stands",
-    "scene": "The question on a card: 'Does organizing an AI's work beat asking once?' Three answers tick in: 'the full problem: most', 'extra tries: when results are mixed', 'repairs, mixing models: little'. A stamp: 'answered on these puzzles, for this model'.",
-    "caption": "This project asked whether organizing an AI model's work, with several tries, repairs, or a second model, beats simply asking once. On these puzzles, for this model, I have my answer. Giving it the full problem mattered most. Extra tries help when results are mixed. Repairs and mixing models had little to add. So I'm done running puzzle experiments to refine that.",
-    "say": "This project asked whether organizing an AI model's work, with several tries, repairs, or a second model, beats simply asking once. On these puzzles, for this model, I have my answer. Giving it the full problem mattered most. Extra tries help when results are mixed. Repairs and mixing models had little to add. So I'm done running puzzle experiments to refine that."
+    "scene": "The question across the top. Three large cards, one per finding: 'Give it the full problem / mattered most' (2 of 53 -> 29 of 37), 'Ask more than once / helps sometimes', 'Self-repair / little to add' (17 of 326), with 'two models together: not tested' under it.",
+    "caption": "This project asked whether organizing an AI model's work, with several tries, repairs, or a second model, beats simply asking once. On these puzzles, for this model, I have my answer. Giving it the full problem mattered most. Extra tries help when results are mixed. Having it repair its own programs added little, and I found no reason to pair it with a second model.",
+    "say": "This project asked whether organizing an AI model's work, with several tries, repairs, or a second model, beats simply asking once. On these puzzles, for this model, I have my answer. Giving it the full problem mattered most. Extra tries help when results are mixed. Having it repair its own programs added little, and I found no reason to pair it with a second model.",
+    "hold": 2
+  },
+  {
+    "id": "research",
+    "hold": 2.5,
+    "scene": "Title 'How this compares with published research'. Three rows marked 'matches': missing information hurts; retries help when results are mixed; self-repair often adds little. One row marked 'studies disagree': combining models. A panel: 'What I add: a small, careful test on puzzles published after the model'. A stamp: 'done with puzzle experiments'.",
+    "caption": "Most of this matches published research: missing information hurts, extra tries help when results are mixed, and self-repair often adds little. On combining models, studies disagree. What I add is a small, careful test on puzzles published after the model was. So I'm done running puzzle experiments.",
+    "say": "Most of this matches published research: missing information hurts, extra tries help when results are mixed, and self-repair often adds little. On combining models, studies disagree. What I add is a small, careful test on puzzles published after the model was. So I'm done running puzzle experiments."
   },
   {
     "id": "next",
     "chapter": "From puzzles to real problems",
-    "scene": "Left: a puzzle, one answer, a green check. Right: a real task with a few examples to check against, some ticks and a question mark. Then three short cards: '1. How far can imperfect checks be trusted?' '2. Beyond Advent of Code' '3. A new kind of problem: which lessons survive?'",
-    "caption": "The open question is whether these lessons hold on real problems. A puzzle tells you right or wrong immediately. Real work often gives you only a few examples to check against, and as day three showed, even those checks can be wrong. So here's where this project could go next. One: measure how far imperfect checks can be trusted. Two: open the system to problems beyond Advent of Code. Three: try it on a new kind of problem, and see which lessons survive.",
-    "say": "The open question is whether these lessons hold on real problems. A puzzle tells you right or wrong immediately. Real work often gives you only a few examples to check against, and as day three showed, even those checks can be wrong. So here's where this project could go next. One: measure how far imperfect checks can be trusted. Two: open the system to problems beyond Advent of Code. Three: try it on a new kind of problem, and see which lessons survive."
+    "scene": "Left: a puzzle, 'is it right? you find out right away'. Right: real work, three sample cases passed, 'is it right? not sure'. Then three cards: '1. When an answer passes a few sample cases, how often is it right?' '2. Beyond Advent of Code' '3. A new kind of problem: which lessons survive?'",
+    "caption": "The open question is whether these lessons hold on real problems. With a puzzle, you find out right away whether an answer is right. In real work, you often can't. You might have a few sample cases to test against, but an answer can pass them all and still be wrong. So here's where this project could go next. One: find out how often an answer that passes a few sample cases is actually right. Two: open the system to problems beyond Advent of Code. Three: try it on a new kind of problem, and see which lessons survive.",
+    "say": "The open question is whether these lessons hold on real problems. With a puzzle, you find out right away whether an answer is right. In real work, you often cannot. You might have a few sample cases to test against, but an answer can pass them all and still be wrong. So here's where this project could go next. One: find out how often an answer that passes a few sample cases is actually right. Two: open the system to problems beyond Advent of Code. Three: try it on a new kind of problem, and see which lessons survive."
   },
   {
     "id": "outro",

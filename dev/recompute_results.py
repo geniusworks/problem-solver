@@ -596,7 +596,7 @@ CLAIMS = [
           {"RESULTS.md": ["17 of the reference's 326 solves came\n  from repair, against 14 of 131",
                           "17 of\nits 326 solved cells were solved by repair", "solved 14 of\nits 131 by repair",
                           "contributed 17 of the reference model's 326 solves", "(17 of its 326 solves came from repair)"],
-           "PLAN.md": ["repair produced 17\nof the reference model's 326 solves"]}),
+           "PLAN.md": ["repair produced 17\nof the reference model's 326 solves"], RH: [">17 of 326<"]}),
     Claim("AoC 2026 held-out context test", aoc2026_context_test,
           "first drafts 6/33 -> 20/33 (+42 points, +18 to +60); ahead on 7 of 11, behind on 0; "
           "with repair 4/33 -> 21/33",
@@ -645,7 +645,7 @@ CLAIMS = [
     Claim("arm 3 decider", arm3, "10/10 vs 1/10, p 0.0001",
           {"RESULTS.md": ["10/10 against the reference's 1/10 in the decider (+90 points", "one-sided Fisher p = 0.0001). It also gave"],
            O: ["10 times in 10 that my reference model solved once in 10"], D: [">10 of 10<", ">1 of 10<"],
-           R: ["solved a puzzle 10 times out of 10 that my main model solved just once"],
+           R: ["solved it 10 times out of 10, and my main model only once"],
            RH: [">10 of 10<", ">1 of 10<"]}),
 ]
 

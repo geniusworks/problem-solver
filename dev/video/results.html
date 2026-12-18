@@ -34,12 +34,16 @@
   .bugcard { position: absolute; width: 760px; height: 290px; box-sizing: border-box; padding: 30px 34px; border-radius: 20px; background: #1e2440; }
   .bugcard b { display: block; font: 700 22px "JetBrains Mono", monospace; margin-bottom: 12px; letter-spacing: .08em; }
   .bugcard .t { font: 700 36px Poppins, sans-serif; line-height: 1.2; }
-  .lesson { position: absolute; top: 200px; width: 780px; height: 620px; box-sizing: border-box; padding: 34px 40px; }
-  .lesson .n { font: 700 26px "JetBrains Mono", monospace; color: var(--green); letter-spacing: .1em; }
-  .lesson .f { font: 700 34px "JetBrains Mono", monospace; margin-top: 14px; }
-  .lesson .l { font-size: 27px; color: var(--muted); margin-top: 10px; line-height: 1.3; }
-  .maxim { position: absolute; left: 40px; right: 40px; bottom: 34px; padding: 22px 26px; border-radius: 16px;
-           background: rgba(52,211,153,.12); border: 2px solid rgba(52,211,153,.55); font: 700 34px Poppins, sans-serif; line-height: 1.25; }
+  .maxim { position: absolute; left: 160px; width: 1600px; top: 650px; box-sizing: border-box; padding: 28px 36px; border-radius: 18px; text-align: center;
+           background: rgba(52,211,153,.12); border: 2px solid rgba(52,211,153,.55); font: 700 42px Poppins, sans-serif; line-height: 1.25; }
+  .tries { gap: 18px; }
+  .try { width: 84px; height: 84px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; flex-shrink: 0; }
+  .try.yes { background: rgba(52,211,153,.18); border: 3px solid var(--green); color: var(--green); }
+  .try.no { background: rgba(248,113,113,.12); border: 3px solid var(--red); color: var(--red); }
+  .an-card { top: 210px; width: 506px; height: 490px; padding: 38px 36px; box-sizing: border-box; }
+  .an-v { font: 700 30px "JetBrains Mono", monospace; }
+  .an-t { font: 700 46px Poppins, sans-serif; line-height: 1.18; margin-top: 22px; }
+  .an-e { position: absolute; left: 36px; right: 30px; bottom: 36px; }
   .x { color: var(--red); font: 700 30px "JetBrains Mono", monospace; }
 </style>
 </head>
@@ -226,67 +230,101 @@
 <!-- ======================= lessons ======================= -->
 <section class="scene" id="lessons">
   <div class="h2">What I've learned so far</div>
-  <div class="panel lesson" id="le-1" style="left:160px">
-    <div class="n">LESSON 1</div>
-    <div class="l">My system was leaving out part of the puzzle. Restored, on puzzles the model had been failing:</div>
-    <div class="f" id="le-1n"><span style="color:var(--muted)">2 of 53</span> → <span style="color:var(--green)">29 of 37</span></div>
-    <div class="maxim" id="le-1m">If an AI gets something wrong, first ask what it wasn't told.</div>
-  </div>
-  <div class="panel lesson" id="le-2" style="left:980px">
-    <div class="n">LESSON 2</div>
-    <div class="l">Right about half the time? Three tries, like three coin flips:</div>
-    <div id="le-coins" style="display:flex; gap:18px; margin-top:16px"></div>
-    <div class="l" id="le-fail" style="margin-top:18px">Several tries, all wrong: <span class="x">✕ ✕ ✕</span></div>
-    <div class="maxim" id="le-2m">Mixed results: ask again.<br>Wrong every time: change what you ask.</div>
-  </div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 1 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span></div>
+  <div class="abs" id="l1-a" style="left:160px; top:230px; width:1600px; font-size:38px; color:var(--soft)">Puzzles the model had been failing, tries that solved them</div>
+  <div class="panel abs" id="l1-b" style="left:160px; top:320px; width:720px; height:250px; padding:34px 40px; box-sizing:border-box"><div class="label">part of the puzzle left out</div><div class="num" style="font-size:88px; color:var(--muted); margin-top:18px">2 of 53</div></div>
+  <div class="abs label" id="l1-c" style="left:925px; top:410px; font-size:60px">→</div>
+  <div class="panel abs" id="l1-d" style="left:1040px; top:320px; width:720px; height:250px; padding:34px 40px; box-sizing:border-box; border-color:rgba(52,211,153,.6)"><div class="label">the missing part restored</div><div class="num" style="font-size:88px; color:var(--green); margin-top:18px">29 of 37</div></div>
+  <div class="maxim" id="lessons-m">If an AI gets something wrong, first ask what it wasn't told.</div>
 </section>
 
-<!-- ======================= lessons-2 ======================= -->
-<section class="scene" id="lessons-2">
+<!-- ======================= lesson-2 ======================= -->
+<section class="scene" id="lesson-2">
   <div class="h2">What I've learned so far</div>
-  <div class="panel lesson" id="le-3" style="left:160px">
-    <div class="n">LESSON 3</div>
-    <div class="l">Day 3: nine correct programs, one test with the wrong answer in it</div>
-    <div id="le-nine" style="display:flex; gap:10px; margin-top:20px"></div>
-    <div class="maxim" id="le-3m">When everything fails the same test, test the test.</div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 2 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span></div>
+  <div class="panel abs" id="l2-a" style="left:160px; top:210px; width:1600px; height:190px; padding:0 40px; box-sizing:border-box; display:flex; align-items:center">
+    <div class="display" style="font-size:36px; width:470px">Right about half the time</div><div class="row tries" id="l2-mix" style="width:625px; flex-shrink:0"></div>
+    <div class="display" id="l2-again" style="white-space:nowrap; font-size:34px; color:var(--green)">→ ask again</div></div>
+  <div class="panel abs" id="l2-b" style="left:160px; top:425px; width:1600px; height:190px; padding:0 40px; box-sizing:border-box; display:flex; align-items:center">
+    <div class="display" style="font-size:36px; width:470px">Wrong on every try</div><div class="row tries" id="l2-bad" style="width:625px; flex-shrink:0"></div>
+    <div class="display" id="l2-change" style="white-space:nowrap; font-size:34px; color:var(--amber)">→ change what you ask</div></div>
+  <div class="maxim" id="lesson-2-m">Mixed results: ask again. Wrong every time: change what you ask.</div>
+</section>
+
+<!-- ======================= lesson-3 ======================= -->
+<section class="scene" id="lesson-3">
+  <div class="h2">What I've learned so far</div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 3 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span></div>
+  <div class="abs" id="l3-a" style="left:160px; top:230px; width:1600px; font-size:38px; color:var(--soft)">Day 3: nine correct programs, all failing one test</div>
+  <div class="abs" id="l3-nine" style="left:160px; top:330px; display:flex; gap:20px"></div>
+  <div class="panel abs" id="l3-test" style="left:1220px; top:310px; width:540px; height:250px; padding:34px 40px; box-sizing:border-box; border-color:rgba(248,113,113,.6)"><div class="label">the test</div><div class="display" style="font-size:40px; color:var(--red); margin-top:20px; line-height:1.2">had the wrong answer in it</div></div>
+  <div class="maxim" id="lesson-3-m">When everything fails the same test, test the test.</div>
+</section>
+
+<!-- ======================= lesson-4 ======================= -->
+<section class="scene" id="lesson-4">
+  <div class="h2">What I've learned so far</div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 4 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span></div>
+  <div class="panel abs" id="l4-a" style="left:160px; top:210px; width:780px; height:400px; padding:34px 40px; box-sizing:border-box">
+    <div class="display" style="font-size:36px">Second model clearly better</div>
+    <div class="label" style="margin-top:8px">one puzzle, ten tries each</div>
+    <div class="row" style="margin-top:34px"><div style="font-size:30px; width:220px">second model</div><div class="track" style="width:250px"><div class="fill" style="width:100%; background:var(--green)"></div></div><div class="num" style="color:var(--green)">10 of 10</div></div>
+    <div class="row" style="margin-top:24px"><div style="font-size:30px; width:220px">main model</div><div class="track" style="width:250px"><div class="fill" style="width:10%; background:var(--soft)"></div></div><div class="num" style="color:var(--soft)">1 of 10</div></div>
   </div>
-  <div class="panel lesson" id="le-4" style="left:980px">
-    <div class="n">LESSON 4</div>
-    <div class="l">One puzzle, ten tries each:</div>
-    <div class="f" id="le-4a" style="font-size:30px">another model <span style="color:var(--green)">10 of 10</span></div>
-    <div class="f" id="le-4b" style="font-size:30px">my main model <span style="color:var(--muted)">1 of 10</span></div>
-    <div class="l" id="le-4c" style="margin-top:18px">Puzzles where my main model clearly won: <span style="color:var(--soft); font-weight:700">none found</span></div>
-    <div class="maxim" id="le-4m">Two models help only if each wins somewhere. Otherwise, use the better one.</div>
+  <div class="panel abs" id="l4-b" style="left:980px; top:210px; width:780px; height:400px; padding:34px 40px; box-sizing:border-box">
+    <div class="display" style="font-size:36px">Main model clearly better</div>
+    <div class="label" style="margin-top:8px">on the puzzles I compared</div>
+    <div class="display" id="l4-none" style="font-size:72px; color:var(--amber); margin-top:54px">none found</div>
   </div>
+  <div class="maxim" id="lesson-4-m">Two models help only if each is better than the other somewhere. Otherwise, use the one that solves more.</div>
 </section>
 
 <!-- ======================= answered ======================= -->
 <section class="scene" id="answered">
-  <div class="h2">Where the project stands</div>
-  <div class="panel abs" id="an-q" style="left:160px; top:200px; width:1600px; padding:30px 40px; box-sizing:border-box">
-    <div class="display" style="font-size:40px">Does organizing an AI's work beat asking once?</div>
-    <div class="label" style="margin-top:8px">several tries · repairs · a second model</div>
+  <div class="h2" id="an-q">Does organizing an AI's work beat asking once?</div>
+  <div class="panel abs an-card" style="left:160px; border-color:rgba(52,211,153,.7); background:rgba(52,211,153,.10)">
+    <div class="an-v" style="color:var(--green)">Mattered most</div>
+    <div class="an-t">Give it the full problem</div>
+    <div class="an-e"><span class="num" style="font-size:40px"><span style="color:var(--muted)">2 of 53</span> → <span style="color:var(--green)">29 of 37</span></span><div class="label" style="font-size:26px; margin-top:8px">tries solved, on puzzles it had been failing</div></div>
   </div>
-  <div class="abs" style="left:160px; top:400px; width:1600px">
-    <div class="row an-row" style="margin-bottom:26px"><div class="num" style="width:120px; color:var(--green)">most</div><div style="font-size:36px">giving it the full problem</div></div>
-    <div class="row an-row" style="margin-bottom:26px"><div class="num" style="width:120px; color:var(--green)">some</div><div style="font-size:36px">extra tries, when results are mixed</div></div>
-    <div class="row an-row"><div class="num" style="width:120px; color:var(--muted)">little</div><div style="font-size:36px">repairs, mixing models</div></div>
+  <div class="panel abs an-card" style="left:707px; border-color:rgba(251,191,36,.6)">
+    <div class="an-v" style="color:var(--amber)">Helps sometimes</div>
+    <div class="an-t">Ask more than once</div>
+    <div class="an-e"><div class="row tries" id="an-tries" style="gap:14px"></div><div class="label" style="font-size:26px; margin-top:14px">when results are mixed</div></div>
   </div>
-  <div class="abs" id="an-stamp" style="left:1120px; top:640px; padding:16px 28px; border-radius:14px; border:3px solid var(--green); color:var(--green); font:700 30px Poppins, sans-serif; transform:rotate(-3deg)">done with puzzle experiments</div>
+  <div class="panel abs an-card" style="left:1254px">
+    <div class="an-v" style="color:var(--muted)">Little to add</div>
+    <div class="an-t">Self-repair</div>
+    <div class="label" style="font-size:26px; margin-top:16px">two models together: not tested</div>
+    <div class="an-e"><span class="num" style="font-size:40px; color:var(--soft)">17 of 326</span><div class="label" style="font-size:26px; margin-top:8px">successes came from a repair</div></div>
+  </div>
+</section>
+
+<!-- ======================= research ======================= -->
+<section class="scene" id="research">
+  <div class="h2">How this compares with published research</div>
+  <div class="panel abs rs-row" style="left:160px; top:205px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Missing information hurts</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
+  <div class="panel abs rs-row" style="left:160px; top:305px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Extra tries help when results are mixed</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
+  <div class="panel abs rs-row" style="left:160px; top:405px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Self-repair often adds little</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
+  <div class="panel abs rs-row" style="left:160px; top:505px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Combining models</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--amber)">studies disagree</div></div>
+  <div class="panel abs" id="rs-add" style="left:160px; top:620px; width:1600px; height:110px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; border-color:rgba(52,211,153,.6); background:rgba(52,211,153,.10)"><div class="label" style="width:230px">What I add</div><div class="display" style="font-size:36px">A small, careful test on puzzles published after the model</div></div>
+  <div class="abs" id="rs-stamp" style="left:690px; top:770px; width:540px; text-align:center; box-sizing:border-box; padding:16px 28px; border-radius:14px; border:3px solid var(--green); color:var(--green); font:700 30px Poppins, sans-serif">done with puzzle experiments</div>
 </section>
 
 <!-- ======================= next ======================= -->
 <section class="scene" id="next">
   <div class="h2">From puzzles to real problems</div>
-  <div class="panel abs" id="nx-puz" style="left:160px; top:200px; width:760px; height:220px; padding:30px 36px; box-sizing:border-box">
-    <div class="display" style="font-size:34px">A puzzle</div>
-    <div style="font-size:30px; margin-top:16px">right or wrong, <span style="color:var(--green)">immediately</span></div>
+  <div class="panel abs" id="nx-puz" style="left:160px; top:200px; width:760px; height:250px; padding:30px 36px; box-sizing:border-box">
+    <div class="display" style="font-size:36px">A puzzle</div>
+    <div class="label" style="margin-top:14px">submit the answer</div>
+    <div style="font-size:36px; margin-top:26px">Is it right? <span style="color:var(--green); font-weight:700">You find out right away</span></div>
   </div>
-  <div class="panel abs" id="nx-real" style="left:1000px; top:200px; width:760px; height:220px; padding:30px 36px; box-sizing:border-box">
-    <div class="display" style="font-size:34px">Real work</div>
-    <div style="font-size:30px; margin-top:16px">a few examples to check against, <span style="color:var(--amber)">and checks can be wrong</span></div>
+  <div class="panel abs" id="nx-real" style="left:1000px; top:200px; width:760px; height:250px; padding:30px 36px; box-sizing:border-box">
+    <div class="display" style="font-size:36px">Real work</div>
+    <div class="label" id="nx-samples" style="margin-top:14px">a few sample cases: <span style="color:var(--green); font-weight:700">✓ ✓ ✓ all passed</span></div>
+    <div id="nx-unsure" style="font-size:36px; margin-top:26px">Is it right? <span style="color:var(--amber); font-weight:700">Maybe not</span></div>
   </div>
-  <div class="abs label" id="nx-head" style="left:160px; top:470px">Where this project could go next:</div>
+  <div class="abs label" id="nx-head" style="left:160px; top:490px">Where this project could go next</div>
   <div id="nx-steps"></div>
 </section>
 
@@ -370,7 +408,7 @@ FLOW.forEach(([t, s], i) => {
 const PROG = (cls) => el('div', cls, 'position:relative; width:60px; height:76px; border-radius:12px; background:#1e2440; border:2px solid rgba(52,211,153,.6); display:flex; align-items:center; justify-content:center; font:700 22px "JetBrains Mono", monospace; color:var(--green)',
   '✓<div class="stamp no px" style="width:34px; height:34px; font-size:20px; right:-12px; top:-12px">✕</div>')
 for (let i = 0; i < 9; i++) $('ex-nine').appendChild(PROG('ex-prog'))
-for (let i = 0; i < 9; i++) $('le-nine').appendChild(PROG('le-prog'))
+for (let i = 0; i < 9; i++) $('l3-nine').appendChild(PROG('l3-prog'))
 
 const MISSED = [['Day 7', 'Part 2'], ['Day 9', 'Part 2'], ['Day 10', 'Part 2'], ['Day 12', 'Part 1']]
 for (const [d, p] of MISSED) {
@@ -389,15 +427,16 @@ for (const [d, n, none] of WRONG) {
   $('bu-groups').appendChild(el('div', 'panel', 'padding:22px 30px', `<div class="display" style="font-size:28px; margin-bottom:14px">${d}</div><div style="display:flex; gap:16px; align-items:center; height:60px">${marks}</div>`))
 }
 
-for (let i = 0; i < 3; i++) {
-  $('le-coins').appendChild(el('div', 'le-coin', 'width:96px; height:96px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:700 26px "JetBrains Mono", monospace; border:3px solid #fbbf24; color:#fbbf24',
-    i === 1 ? 'heads' : 'tails'))
-}
+// tries of one question, as a string: y right, n wrong
+const tries = (id, marks, css = '') => [...marks].forEach((m) => $(id).appendChild(el('div', `try ${m === 'y' ? 'yes' : 'no'}`, css, m === 'y' ? '✓' : '✕')))
+tries('l2-mix', 'nyn')
+tries('l2-bad', 'nnnnnn')
+tries('an-tries', 'nyn', 'width:66px; height:66px; font-size:34px')
 
-const NEXT = [['1', 'How far can imperfect checks be trusted?', 'one: measure'], ['2', 'Open it to problems beyond Advent of Code', 'two: open'],
+const NEXT = [['1', 'When an answer passes a few sample cases, how often is it right?', 'one: find out'], ['2', 'Open it to problems beyond Advent of Code', 'two: open'],
               ['3', 'A new kind of problem: which lessons survive?', 'three: try']]
 NEXT.forEach(([n, t], i) => {
-  $('nx-steps').appendChild(el('div', 'panel abs nx-step', `left:${160 + i * 547}px; top:540px; width:507px; height:240px; padding:30px; box-sizing:border-box`,
+  $('nx-steps').appendChild(el('div', 'panel abs nx-step', `left:${160 + i * 547}px; top:550px; width:507px; height:260px; padding:30px; box-sizing:border-box`,
     `<div class="mono" style="font-size:40px; color:var(--green); font-weight:700">${n}</div><div class="display" style="font-size:32px; margin-top:12px; line-height:1.2">${t}</div>`))
 })
 
@@ -502,38 +541,54 @@ const scenes = {
     stamp($('bu-fixed'), prog(t, cue(s, "it's fixed") - 0.1, 0.4), -4)
   },
   lessons(t, s) {
-    show($('le-1'), prog(t, cue(s, 'one: my biggest') - 0.4), 40)
-    $('le-1n').style.opacity = prog(t, cue(s, 'two tries out of'))
-    show($('le-1m'), prog(t, cue(s, 'if an ai gets') - 0.2), 16)
-    show($('le-2'), prog(t, cue(s, 'two: an ai model') - 0.4), 40)
-    document.querySelectorAll('.le-coin').forEach((c, i) => { c.style.opacity = prog(t, cue(s, 'coin flips') - 0.6 + i * 0.25, 0.3) })
-    const heads = document.querySelectorAll('.le-coin')[1], h = prog(t, cue(s, 'include heads'), 0.4)
-    heads.style.background = `rgba(251,191,36,${0.3 * h})`; heads.style.transform = `scale(${1 + 0.12 * h})`
-    $('le-fail').style.opacity = prog(t, cue(s, 'if several tries') - 0.2)
-    show($('le-2m'), prog(t, cue(s, 'mixed results') - 0.2), 16)
+    show($('l1-a'), prog(t, cue(s, 'my biggest improvement') - 0.2))
+    show($('l1-b'), prog(t, cue(s, 'two tries out of') - 0.3))
+    $('l1-c').style.opacity = prog(t, cue(s, 'twenty-nine out of') - 0.4)
+    show($('l1-d'), prog(t, cue(s, 'twenty-nine out of') - 0.2))
+    show($('lessons-m'), prog(t, cue(s, 'if an ai gets') - 0.2), 16)
   },
-  'lessons-2'(t, s) {
-    show($('le-3'), prog(t, cue(s, 'three: on day three') - 0.4), 40)
-    document.querySelectorAll('.le-prog').forEach((e, i) => { e.style.opacity = prog(t, cue(s, 'nine correct programs') + i * 0.05, 0.3) })
-    document.querySelectorAll('.le-prog .px').forEach((x, i) => { x.style.opacity = prog(t, cue(s, 'failed because') + i * 0.05, 0.25) })
-    show($('le-3m'), prog(t, cue(s, 'when everything fails') - 0.2), 16)
-    show($('le-4'), prog(t, cue(s, 'four: would two') - 0.4), 40)
-    $('le-4a').style.opacity = prog(t, cue(s, 'ten times out of ten') - 0.2)
-    $('le-4b').style.opacity = prog(t, cue(s, 'solved just once') - 0.2)
-    $('le-4c').style.opacity = prog(t, cue(s, 'i found no puzzle') - 0.1)
-    show($('le-4m'), prog(t, cue(s, 'two models help only') - 0.2), 16)
+  'lesson-2'(t, s) {
+    show($('l2-a'), prog(t, cue(s, "say it's right") - 0.3))
+    const mix = cue(s, 'ask three times')
+    document.querySelectorAll('#l2-mix .try').forEach((e, i) => { e.style.opacity = prog(t, mix + i * 0.45, 0.3) })
+    $('l2-again').style.opacity = prog(t, cue(s, 'at least once') - 0.1)
+    const bad = cue(s, 'wrong on every try'), more = cue(s, 'three more')
+    show($('l2-b'), prog(t, bad - 0.5))
+    document.querySelectorAll('#l2-bad .try').forEach((e, i) => { e.style.opacity = i < 3 ? prog(t, bad - 0.1 + i * 0.25, 0.3) : 0.45 * prog(t, more + (i - 3) * 0.25, 0.3) })
+    $('l2-change').style.opacity = prog(t, cue(s, 'unless you change') - 0.1)
+    show($('lesson-2-m'), prog(t, cue(s, 'mixed results') - 0.2), 16)
+  },
+  'lesson-3'(t, s) {
+    show($('l3-a'), prog(t, cue(s, 'on day three') - 0.2))
+    document.querySelectorAll('.l3-prog').forEach((e, i) => { e.style.opacity = prog(t, cue(s, 'nine correct programs') + i * 0.05, 0.3); e.style.zoom = 1.45 })
+    document.querySelectorAll('.l3-prog .px').forEach((x, i) => { x.style.opacity = prog(t, cue(s, 'failed because') + i * 0.05, 0.25) })
+    show($('l3-test'), prog(t, cue(s, 'my test had') - 0.2))
+    show($('lesson-3-m'), prog(t, cue(s, 'when everything fails') - 0.2), 16)
+  },
+  'lesson-4'(t, s) {
+    show($('l4-a'), prog(t, cue(s, 'one puzzle looked') - 0.2))
+    show($('l4-b'), prog(t, cue(s, 'but i never found') - 0.2))
+    $('l4-none').style.opacity = prog(t, cue(s, 'clearly the better one'))
+    show($('lesson-4-m'), prog(t, cue(s, 'two models help only') - 0.2), 16)
   },
   answered(t, s) {
-    show($('an-q'), prog(t, cue(s, 'this project asked') - 0.2))
-    const rows = document.querySelectorAll('.an-row')
-    show(rows[0], prog(t, cue(s, 'giving it the full problem') - 0.2))
-    show(rows[1], prog(t, cue(s, 'extra tries help') - 0.2))
-    show(rows[2], prog(t, cue(s, 'repairs and mixing') - 0.2))
-    stamp($('an-stamp'), prog(t, cue(s, "so i'm done") - 0.1, 0.4), -3)
+    const cards = document.querySelectorAll('.an-card')
+    show(cards[0], prog(t, cue(s, 'giving it the full problem') - 0.2), 40)
+    show(cards[1], prog(t, cue(s, 'extra tries help') - 0.2), 40)
+    show(cards[2], prog(t, cue(s, 'having it repair') - 0.2), 40)
+  },
+  research(t, s) {
+    const rows = document.querySelectorAll('.rs-row')
+    const at = ['missing information hurts', 'extra tries help', 'self-repair often', 'on combining models']
+    rows.forEach((e, i) => show(e, prog(t, cue(s, at[i]) - 0.2), 30))
+    show($('rs-add'), prog(t, cue(s, 'what i add') - 0.2), 30)
+    stamp($('rs-stamp'), prog(t, cue(s, "so i'm done") - 0.1, 0.4), -2)
   },
   next(t, s) {
-    show($('nx-puz'), prog(t, cue(s, 'a puzzle tells you') - 0.3), 30)
-    show($('nx-real'), prog(t, cue(s, 'real work often') - 0.3), 30)
+    show($('nx-puz'), prog(t, cue(s, 'with a puzzle') - 0.3), 30)
+    show($('nx-real'), prog(t, cue(s, 'in real work') - 0.3), 30)
+    $('nx-samples').style.opacity = prog(t, cue(s, 'a few sample cases') - 0.2)
+    $('nx-unsure').style.opacity = prog(t, cue(s, 'still be wrong') - 0.3)
     show($('nx-head'), prog(t, cue(s, "so here's where") - 0.2))
     document.querySelectorAll('.nx-step').forEach((e, i) => show(e, prog(t, cue(s, NEXT[i][2]) - 0.3), 30))
   },
