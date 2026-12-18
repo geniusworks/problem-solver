@@ -89,9 +89,16 @@
   {
     "id": "lesson-4",
     "hold": 3,
-    "scene": "Lesson 4 of 4: first a quiz team, two overlapping circles of what each player knows, the part only the second knows marked 'what the second adds'. Then two panels. 'What the other model could do that mine couldn't': one puzzle, 10 of 10 against 1 of 10. 'What mine could do that the other couldn't': nothing found. The maxim in bold.",
-    "caption": "Four: would two AI models together beat one? Think of a quiz team. A second player only helps if they know answers the first one doesn't. I compared my model with another one. The other model solved a puzzle every time that mine solved once in ten tries. But I found no puzzle that mine solved clearly more often. So teaming them up would add nothing; I'd simply use the other model. A second AI only helps if it can do something the first can't.",
-    "say": "Four: would two AI models together beat one? Think of a quiz team. A second player only helps if they know answers the first one does not. I compared my model with another one. The other model solved a puzzle every time that mine solved once in ten tries. But I found no puzzle that mine solved clearly more often. So teaming them up would add nothing; I'd simply use the other model. A second AI only helps if it can do something the first cannot."
+    "scene": "Lesson 4 of 4: a quiz team, two overlapping circles of what each player knows, the part only the second knows marked 'what the second adds'. It stays up through a pause.",
+    "caption": "Four: would two AI models together beat one? Think of a quiz team. A second player only helps if they know answers the first one doesn't.",
+    "say": "Four: would two AI models together beat one? Think of a quiz team. A second player only helps if they know answers the first one does not."
+  },
+  {
+    "id": "lesson-4-models",
+    "hold": 3,
+    "scene": "Lesson 4 of 4, continued: two panels. 'What the other model could do that mine couldn't': one puzzle, 10 of 10 against 1 of 10. 'What mine could do that the other couldn't': nothing found. The maxim in bold.",
+    "caption": "I compared my model with another one. The other model solved a puzzle every time that mine solved once in ten tries. But I found no puzzle that mine solved clearly more often. So teaming them up would add nothing; I'd simply use the other model. A second AI only helps if it can do something the first can't.",
+    "say": "I compared my model with another one. The other model solved a puzzle every time that mine solved once in ten tries. But I found no puzzle that mine solved clearly more often. So teaming them up would add nothing; I'd simply use the other model. A second AI only helps if it can do something the first cannot."
   },
   {
     "id": "answered",
@@ -104,9 +111,9 @@
   {
     "id": "research",
     "hold": 2.5,
-    "scene": "Title 'How this compares with published research'. Three rows marked 'matches': missing information hurts; retries help when results are mixed; self-repair often adds little. One row marked 'studies disagree': combining models. A panel: 'What I add: a small, careful test on puzzles published after the model'. A stamp: 'done with puzzle experiments'.",
-    "caption": "Most of this matches published research: missing information hurts, extra tries help when results are mixed, and self-repair often adds little. On combining models, studies disagree. What I add is a small, careful test on puzzles published after the model was. So I'm done running puzzle experiments.",
-    "say": "Most of this matches published research: missing information hurts, extra tries help when results are mixed, and self-repair often adds little. On combining models, studies disagree. What I add is a small, careful test on puzzles published after the model was. So I'm done running puzzle experiments."
+    "scene": "Title 'How this compares with published research'. Three rows marked 'matches': missing information hurts; extra tries help when results are mixed; self-repair often adds little. A fourth row, combining models, in amber: 'Some studies: a mix does worse than the best model asked several times' / 'Others: a mix could solve more, if the right answer can be picked out'. A green panel 'What my research adds': a test on puzzles published after the model, so it couldn't have remembered them; small: most studies used well-known problems the model may have seen, one model, 12 puzzles. A stamp: 'done with puzzle experiments'.",
+    "caption": "Most of this matches published research: missing information hurts, extra tries help when results are mixed, and self-repair often adds little. On combining models, studies disagree. Some find that mixing models does worse than asking the best one several times. Others find that a mix could solve more problems than the best one alone, but only if something can pick out the right answer. What my research adds: most of those studies used well-known test problems that AI models may have seen during training. I tested on puzzles published after my model was made, so it couldn't have remembered them. But that's one model and 12 puzzles. So I'm done running puzzle experiments.",
+    "say": "Most of this matches published research: missing information hurts, extra tries help when results are mixed, and self-repair often adds little. On combining models, studies disagree. Some find that mixing models does worse than asking the best one several times. Others find that a mix could solve more problems than the best one alone, but only if something can pick out the right answer. What my research adds: most of those studies used well-known test problems that AI models may have seen during training. I tested on puzzles published after my model was made, so it could not have remembered them. But that is one model and twelve puzzles. So I'm done running puzzle experiments."
   },
   {
     "id": "next",

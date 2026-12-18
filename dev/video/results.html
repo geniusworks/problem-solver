@@ -274,6 +274,12 @@
     <div class="abs label" style="left:250px; top:190px; width:220px; text-align:right; font-size:30px">what the first<br>player knows</div>
     <div class="abs" id="l4-adds" style="left:980px; top:180px; font-size:34px; font-weight:700; color:var(--green); line-height:1.25">← what the second adds:<br>answers only they know</div>
   </div>
+</section>
+
+<!-- ======================= lesson-4-models ======================= -->
+<section class="scene" id="lesson-4-models">
+  <div class="h2">What I've learned so far</div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 4 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span></div>
   <div class="panel abs" id="l4-a" style="left:160px; top:210px; width:780px; height:400px; padding:34px 40px; box-sizing:border-box">
     <div class="display" style="font-size:36px; line-height:1.2">What the other model could do that mine couldn't</div>
     <div class="label" style="margin-top:8px">one puzzle, ten tries each</div>
@@ -315,9 +321,9 @@
   <div class="panel abs rs-row" style="left:160px; top:205px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Missing information hurts</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
   <div class="panel abs rs-row" style="left:160px; top:305px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Extra tries help when results are mixed</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
   <div class="panel abs rs-row" style="left:160px; top:405px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Self-repair often adds little</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
-  <div class="panel abs rs-row" style="left:160px; top:505px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Combining models</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--amber)">studies disagree</div></div>
-  <div class="panel abs" id="rs-add" style="left:160px; top:620px; width:1600px; height:110px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; border-color:rgba(52,211,153,.6); background:rgba(52,211,153,.10)"><div class="label" style="width:230px">What I add</div><div class="display" style="font-size:36px">A small, careful test on puzzles published after the model</div></div>
-  <div class="abs" id="rs-stamp" style="left:690px; top:770px; width:540px; text-align:center; box-sizing:border-box; padding:16px 28px; border-radius:14px; border:3px solid var(--green); color:var(--green); font:700 30px Poppins, sans-serif">done with puzzle experiments</div>
+  <div class="panel abs rs-row" style="left:160px; top:505px; width:1600px; height:120px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Combining models</div><div style="font-size:28px; font-weight:700; color:var(--amber); text-align:right; line-height:1.45">Some studies: a mix does worse than the best model asked several times<br>Others: a mix could solve more, if the right answer can be picked out</div></div>
+  <div class="panel abs" id="rs-add" style="left:160px; top:645px; width:1600px; height:180px; padding:22px 36px; box-sizing:border-box; border-color:rgba(52,211,153,.6); background:rgba(52,211,153,.10)"><div class="label" style="font-size:28px; color:var(--green); font-weight:700">What my research adds</div><div class="display" style="font-size:36px; margin-top:8px">A test on puzzles published after the model, so it couldn't have remembered them</div><div class="label" style="font-size:26px; margin-top:8px">Most studies used well-known problems the model may have seen · this is one model, 12 puzzles</div></div>
+  <div class="abs" id="rs-stamp" style="left:690px; top:850px; width:540px; text-align:center; box-sizing:border-box; padding:16px 28px; border-radius:14px; border:3px solid var(--green); color:var(--green); font:700 30px Poppins, sans-serif">done with puzzle experiments</div>
 </section>
 
 <!-- ======================= next ======================= -->
@@ -575,11 +581,12 @@ const scenes = {
     show($('lesson-3-m'), prog(t, cue(s, 'when everything fails') - 0.2), 16)
   },
   'lesson-4'(t, s) {
-    const gone = 1 - prog(t, cue(s, 'i compared my model') - 0.3, 0.4)
-    $('l4-quiz').style.opacity = prog(t, cue(s, 'think of a quiz team') - 0.2) * gone
+    $('l4-quiz').style.opacity = prog(t, cue(s, 'think of a quiz team') - 0.2)
     $('l4-c2').style.opacity = prog(t, cue(s, 'a second player') - 0.1)
     $('l4-adds').style.opacity = prog(t, cue(s, 'if they know answers') - 0.1)
-    show($('l4-a'), prog(t, cue(s, 'the other model solved') - 0.2))
+  },
+  'lesson-4-models'(t, s) {
+    show($('l4-a'), prog(t, cue(s, 'i compared my model') - 0.2))
     show($('l4-b'), prog(t, cue(s, 'but i found no puzzle') - 0.2))
     $('l4-none').style.opacity = prog(t, cue(s, 'clearly more often'))
     show($('lesson-4-m'), prog(t, cue(s, 'a second ai only helps') - 0.2), 16)
@@ -594,7 +601,7 @@ const scenes = {
     const rows = document.querySelectorAll('.rs-row')
     const at = ['missing information hurts', 'extra tries help', 'self-repair often', 'on combining models']
     rows.forEach((e, i) => show(e, prog(t, cue(s, at[i]) - 0.2), 30))
-    show($('rs-add'), prog(t, cue(s, 'what i add') - 0.2), 30)
+    show($('rs-add'), prog(t, cue(s, 'what my research adds') - 0.2), 30)
     stamp($('rs-stamp'), prog(t, cue(s, "so i'm done") - 0.1, 0.4), -2)
   },
   next(t, s) {
