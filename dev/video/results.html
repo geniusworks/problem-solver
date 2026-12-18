@@ -45,6 +45,14 @@
   .an-t { font: 700 46px Poppins, sans-serif; line-height: 1.18; margin-top: 22px; }
   .an-e { position: absolute; left: 36px; right: 30px; bottom: 36px; }
   .x { color: var(--red); font: 700 30px "JetBrains Mono", monospace; }
+  .sm-q { position: absolute; left: 160px; width: 820px; height: 96px; box-sizing: border-box; padding: 0 32px; display: flex; align-items: center;
+          font: 700 34px Poppins, sans-serif; }
+  .sm-a { position: absolute; left: 1100px; width: 660px; height: 96px; box-sizing: border-box; padding: 10px 30px; border-radius: 18px;
+          background: rgba(52,211,153,.12); border: 2px solid rgba(52,211,153,.6); }
+  .sm-a .t { font: 700 32px Poppins, sans-serif; color: var(--green); }
+  .sm-a .s { font-size: 23px; color: var(--muted); margin-top: 2px; }
+  .sm-x { flex: 1; font-size: 27px; line-height: 1.3; }
+  .sm-x b { color: var(--red); }
 </style>
 </head>
 <body>
@@ -323,14 +331,14 @@
   <div class="panel abs rs-row" style="left:160px; top:405px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Self-repair often adds little</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
   <div class="panel abs rs-row" style="left:160px; top:505px; width:1600px; height:120px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Combining models</div><div style="font-size:28px; font-weight:700; color:var(--amber); text-align:right; line-height:1.45">Some studies: a mix does worse than the best model asked several times<br>Others: a mix could solve more, if the right answer can be picked out</div></div>
   <div class="panel abs" id="rs-add" style="left:160px; top:645px; width:1600px; height:180px; padding:22px 36px; box-sizing:border-box; border-color:rgba(52,211,153,.6); background:rgba(52,211,153,.10)"><div class="label" style="font-size:28px; color:var(--green); font-weight:700">What my research adds</div><div class="display" style="font-size:36px; margin-top:8px">A test on puzzles published after the model, so it couldn't have remembered them</div><div class="label" style="font-size:26px; margin-top:8px">Most studies used well-known problems the model may have seen · this is one model, 12 puzzles</div></div>
-  <div class="abs" id="rs-stamp" style="left:690px; top:850px; width:540px; text-align:center; box-sizing:border-box; padding:16px 28px; border-radius:14px; border:3px solid var(--green); color:var(--green); font:700 30px Poppins, sans-serif">done with puzzle experiments</div>
+  <div class="abs" id="rs-stamp" style="left:690px; top:850px; width:540px; text-align:center; box-sizing:border-box; padding:16px 28px; border-radius:14px; border:3px solid var(--green); color:var(--green); font:700 30px Poppins, sans-serif">next: real-world problems</div>
 </section>
 
 <!-- ======================= next ======================= -->
 <section class="scene" id="next">
   <div class="h2">From puzzles to real problems</div>
   <div class="panel abs" id="nx-puz" style="left:160px; top:200px; width:760px; height:250px; padding:30px 36px; box-sizing:border-box">
-    <div class="display" style="font-size:36px">A puzzle</div>
+    <div class="display" style="font-size:36px">A contest puzzle</div>
     <div class="label" style="margin-top:14px">submit the answer</div>
     <div style="font-size:36px; margin-top:26px">Is it right? <span style="color:var(--green); font-weight:700">You find out right away</span></div>
   </div>
@@ -341,6 +349,45 @@
   </div>
   <div class="abs label" id="nx-head" style="left:160px; top:490px">Where this project could go next</div>
   <div id="nx-steps"></div>
+</section>
+
+<!-- ======================= summary ======================= -->
+<section class="scene" id="summary">
+  <div class="h2">When an AI's answer fails</div>
+  <svg class="abs" id="sm-lines" style="left:0; top:0" width="1920" height="1080" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <marker id="sm-hg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker>
+      <marker id="sm-hm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+    </defs>
+    <path class="sm-r0" d="M988 248 L1088 248" stroke="#34d399" marker-end="url(#sm-hg)"/>
+    <path class="sm-d0" d="M570 300 L570 336" stroke="#94a3b8" marker-end="url(#sm-hm)"/>
+    <path class="sm-r1" d="M988 388 L1088 388" stroke="#34d399" marker-end="url(#sm-hg)"/>
+    <path class="sm-d1" d="M570 440 L570 476" stroke="#94a3b8" marker-end="url(#sm-hm)"/>
+    <path class="sm-r2" d="M988 528 L1088 528" stroke="#34d399" marker-end="url(#sm-hg)"/>
+    <path class="sm-d2" d="M570 580 L570 616" stroke="#94a3b8" marker-end="url(#sm-hm)"/>
+    <path class="sm-loop" d="M156 666 L120 666 L120 248 L148 248" stroke="#94a3b8" stroke-dasharray="2 10" marker-end="url(#sm-hm)"/>
+  </svg>
+  <div class="panel sm-q sm-s0" style="top:200px">Does everything fail the same test?</div>
+  <div class="abs mono sm-r0" style="left:1000px; top:202px; font-size:24px; font-weight:700; color:var(--green)">yes</div>
+  <div class="sm-a sm-r0" style="top:200px"><div class="t">Test the test</div><div class="s">9 correct programs failed a test with the wrong answer</div></div>
+  <div class="abs mono sm-d0" style="left:590px; top:300px; font-size:22px; font-weight:700; color:var(--muted)">no</div>
+  <div class="panel sm-q sm-s1" style="top:340px">Did it get the full problem?</div>
+  <div class="abs mono sm-r1" style="left:1000px; top:342px; font-size:24px; font-weight:700; color:var(--green)">no</div>
+  <div class="sm-a sm-r1" style="top:340px"><div class="t">Give it what's missing</div><div class="s">2 of 53 → 29 of 37 tries solved</div></div>
+  <div class="abs mono sm-d1" style="left:590px; top:440px; font-size:22px; font-weight:700; color:var(--muted)">yes</div>
+  <div class="panel sm-q sm-s2" style="top:480px">Across tries: mixed, or always wrong?</div>
+  <div class="abs mono sm-r2" style="left:1000px; top:482px; font-size:24px; font-weight:700; color:var(--green)">mixed</div>
+  <div class="sm-a sm-r2" style="top:480px"><div class="t">Ask again</div><div class="s">some tries right, some wrong: more tries can find it</div></div>
+  <div class="abs mono sm-d2" style="left:590px; top:580px; font-size:22px; font-weight:700; color:var(--muted)">always wrong</div>
+  <div class="panel sm-q sm-s3" style="top:620px; height:92px; border-color:rgba(251,191,36,.6)">Change what you ask, then start again</div>
+  <div class="panel abs" id="sm-dead" style="left:160px; top:740px; width:1600px; height:160px; padding:18px 36px; box-sizing:border-box; border:3px dashed rgba(248,113,113,.7); background:rgba(248,113,113,.06)">
+    <div class="mono" style="font-size:26px; font-weight:700; color:var(--red)">Dead ends</div>
+    <div class="row" style="margin-top:12px; gap:60px; align-items:flex-start">
+      <div class="sm-x"><b>✕</b> Asking again when it's<br>wrong every time</div>
+      <div class="sm-x"><b>✕</b> Self-repair: only 17 of 326<br>successes came from a repair</div>
+      <div class="sm-x"><b>✕</b> A second AI that adds nothing:<br>use the better one instead</div>
+    </div>
+  </div>
 </section>
 
 <!-- ======================= outro ======================= -->
@@ -602,15 +649,28 @@ const scenes = {
     const at = ['missing information hurts', 'extra tries help', 'self-repair often', 'on combining models']
     rows.forEach((e, i) => show(e, prog(t, cue(s, at[i]) - 0.2), 30))
     show($('rs-add'), prog(t, cue(s, 'what my research adds') - 0.2), 30)
-    stamp($('rs-stamp'), prog(t, cue(s, "so i'm done") - 0.1, 0.4), -2)
+    stamp($('rs-stamp'), prog(t, cue(s, 'the open question') - 0.1, 0.4), -2)
   },
   next(t, s) {
-    show($('nx-puz'), prog(t, cue(s, 'with a puzzle') - 0.3), 30)
+    show($('nx-puz'), prog(t, cue(s, 'with a contest puzzle') - 0.3), 30)
     show($('nx-real'), prog(t, cue(s, 'in real work') - 0.3), 30)
     $('nx-samples').style.opacity = prog(t, cue(s, 'a few sample cases') - 0.2)
     $('nx-unsure').style.opacity = prog(t, cue(s, 'still be wrong') - 0.3)
     show($('nx-head'), prog(t, cue(s, "so here's where") - 0.2))
     document.querySelectorAll('.nx-step').forEach((e, i) => show(e, prog(t, cue(s, NEXT[i][2]) - 0.3), 30))
+  },
+  summary(t, s) {
+    // one spoken line, then the chart builds in the silent hold and stays up
+    const b = s.spoken + 0.3
+    const fade = (cls, at) => document.querySelectorAll('.' + cls).forEach((e) => { e.style.opacity = prog(t, at, 0.5) })
+    for (let i = 0; i < 3; i++) {
+      fade('sm-s' + i, cue(s, 'here') + i * 1.3)
+      fade('sm-r' + i, b + i * 1.6)
+      fade('sm-d' + i, b + i * 1.6 + 0.6)
+    }
+    fade('sm-s3', b + 4.4)
+    fade('sm-loop', b + 4.8)
+    show($('sm-dead'), prog(t, b + 6), 30)
   },
   outro(t, s) {
     show($('ou-list'), prog(t, cue(s, 'the plan, the code') + 0.2))
