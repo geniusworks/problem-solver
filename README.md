@@ -403,17 +403,17 @@ splits by whether time or tokens is the binding cost; portfolios: the one comple
 one-way, so the ensemble was not run. AoC 2026 ran unattended 2026-12-01 to 12-12 and is scored
 (`dev/progress/aoc2026-results.md`): 19 of 23 parts accepted, Part 1 first drafts at the
 2024–2025 rate (28 of 36 against 23 of 30), and the registered context test confirmed that the Part 1 context informs. No more AoC
-experiments are planned to refine these verdicts. Open (`PLAN.md`, "Open"):
-1. **Fix the worked-example pairing**: on three AoC 2026 parts the harness paired an example with
-   the wrong result, which caused 30 of the 31 times a correct program failed its example.
-   *Waits on* code.
+experiments are planned to refine these verdicts, and nothing on AoC is open: the worked-example
+pairing that caused 30 of the 31 times a correct 2026 program failed its example is fixed
+(`dev/progress/example-tests-mispaired.md`).
 
-Beyond that (`PLAN.md`, "Beyond AoC"): how far the results depend on an exact checker. Every
+Next (`PLAN.md`, "Beyond AoC"): how far the results depend on an exact checker. Every
 attempt records the worked examples' verdict beside the oracle's from 2026-11-09; first data, 2025
 d9 p2: the example passed most of the Part 2 attempts the oracle rejected, and a selector using it
 alone took a wrong draft in 15 of 35 trials (`m5pro-d9p2-replication.md`). On AoC 2026 it
 accepted none of the 19 wrong attempts and rejected 31 of the 86 correct ones, but 30 of those
-rejections came from the harness pairing an example with the wrong result. Then a second domain.
+rejections came from the harness pairing an example with the wrong result (since fixed). Then a
+second domain.
 Not scheduled: what decorrelates draws. Temperature and reworded feedback moved nothing, and
 mixing models was one-way on the problems measured; prompt variants remain untested.
 
@@ -423,7 +423,8 @@ mixing models was one-way on the problems measured; prompt variants remain untes
 Runs recorded before 2026-10-13 posed Part 2 without the Part 1 statement and reproduce with
 `problem_context=legacy,analysis_temperature=model_default,example_tests=parser`
 (`dev/progress/part2-prompt-omits-part1.md`); runs of 2026-10-13 itself need only
-`example_tests=parser` (`dev/progress/example-tests-mispaired.md`).
+`example_tests=parser` (`dev/progress/example-tests-mispaired.md`), and so does the AoC 2026
+context test's cold arm, which recorded `example_tests=page` but ran with the parser's pairs.
 
 **The submitter** (`submission/`) is kept out of the solve loop by design: it is a separate step
 after the trials, posts only from a named experiment account (`AOC_ACCOUNT`), never the

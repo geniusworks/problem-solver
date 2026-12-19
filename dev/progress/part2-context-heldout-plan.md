@@ -4,7 +4,8 @@
 Part 1 context 20/33, +42 points (95% Newcombe interval +18 to +60, trials treated as
 independent), ahead on 7 of 11 problems and behind on none. By the readings below, 30 points or
 more confirms that the context effect does not need recall. With repair, beside it: 4/33 and
-21/33. Results: `aoc2026-results.md`. Designed 2026-11-09; ran under the AoC 2026 registration
+21/33; the cold 4 is 2 lower than it should be, because the cold arm was tested against
+mispaired examples (`aoc2026-results.md`, item 4). Results: `aoc2026-results.md`. Designed 2026-11-09; ran under the AoC 2026 registration
 (`aoc2026-registration.md`), on its experiment account, unchanged.
 
 ## The question

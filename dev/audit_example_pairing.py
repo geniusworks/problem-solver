@@ -1,11 +1,12 @@
 """Audit the example tests against verified solutions.
 
-For every solution in years/ that prints the accepted answer, run it on each example the harness
+For every solution in the active account's years/ (`AOC_ACCOUNT`) that prints the accepted answer, run it on each example the harness
 would test it with and count how many it reproduces. A verified program that
 fails its example test means the test is wrong (or the statement's example
 uses different parameters from the real input).
 
     PYTHONPATH=. venv/bin/python dev/audit_example_pairing.py [--legacy]
+    AOC_ACCOUNT=experiment PYTHONPATH=. venv/bin/python dev/audit_example_pairing.py
 """
 
 import asyncio
@@ -14,6 +15,7 @@ import re
 import sys
 
 from shared import problem_context
+from shared.paths import years_dir
 from shared.aoc import fetch_problem_text
 from shared.ground_truth import get_known_answer
 from shared.parser import parse_problem_text
@@ -22,12 +24,12 @@ from shared.parser import parse_problem_text
 def main() -> None:
     legacy = "--legacy" in sys.argv
     reproduced, failed, untested, skipped = [], [], [], []
-    for path in sorted(glob.glob("years/*/day*/*_day*_part[12].py")):
+    for path in sorted(glob.glob(str(years_dir() / "*" / "day*" / "*_day*_part[12].py"))):
         year, day, part = map(int, re.search(r"(\d{4})_day(\d+)_part(\d)\.py", path).groups())
         name = f"{year} d{day} p{part}"
         with open(path, encoding="utf-8") as handle:
             code = handle.read()
-        with open(f"years/{year}/day{day:02d}/input.txt", encoding="utf-8") as handle:
+        with open(years_dir() / str(year) / f"day{day:02d}" / "input.txt", encoding="utf-8") as handle:
             puzzle_input = handle.read()
         accepted = get_known_answer(year, day, part)
         if accepted is None or problem_context._run_on_example(

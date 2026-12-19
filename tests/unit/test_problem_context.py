@@ -6,6 +6,8 @@ the format (dev/progress/part2-prompt-omits-part1.md). These tests pin what the
 model is shown, and that it is never shown the answer to the part it is solving.
 """
 
+from pathlib import Path
+
 import pytest
 
 from shared import problem_context
@@ -262,6 +264,94 @@ OXOXO
         )
         assert problem_context.statement_examples(2024, 15, 1) == [("#.#\n#@#\n\n<^", "2028")]
 
+    def test_a_result_ending_in_a_colon_belongs_to_the_block_after_it(self, page):
+        # AoC 2026 d3 p1: maps of one size, each introduced by its count. Read
+        # as later states of the first map, the last count went to another map
+        # and every correct program failed the example.
+        (page / "input.txt").write_text("#..#.\n.#..#\n#.#..\n", encoding="utf-8")
+        (page / "problem.html").write_text(
+            """<article class="day-desc"><p>Each of these maps has one square:</p>
+<pre><code>##.
+##.
+</code></pre><pre><code>.##
+.##
+</code></pre><p>A map of another size:</p><pre><code>##..
+##..
+</code></pre><p>This map contains <code><em>2</em></code> squares:</p>
+<pre><code>###
+###
+</code></pre><p>This map contains <code><em>4</em></code> squares:</p>
+<pre><code>####
+####
+</code></pre></article>""",
+            encoding="utf-8",
+        )
+        pairs = problem_context.statement_examples(2026, 3, 1)
+        assert ("###\n###", "2") in pairs
+        assert ("####\n####", "4") in pairs
+        assert all(block not in ("##.\n##.", "##..\n##..") for block, _ in pairs)
+
+    def test_a_result_ending_in_a_full_stop_stays_with_the_block_above(self, page):
+        # AoC 2026 d9 p1: the first board's total ends its sentence; the tiny
+        # board's is introduced by its own.
+        (page / "input.txt").write_text("..#..\n.#...\n#....\n", encoding="utf-8")
+        (page / "problem.html").write_text(
+            """<article class="day-desc"><p>For example:</p>
+<pre><code>..#
+.#.
+#..
+</code></pre><p>It would take <code><em>17</em></code> seconds.</p>
+<p>This tiny board would take <code><em>3</em></code> seconds:</p>
+<pre><code>#.
+.#
+</code></pre></article>""",
+            encoding="utf-8",
+        )
+        assert problem_context.statement_examples(2026, 9, 1) == [
+            ("..#\n.#.\n#..", "17"), ("#.\n.#", "3"),
+        ]
+
+    def test_a_colon_before_one_line_of_the_example_keeps_the_examples_total(self, page):
+        # 2025 d10 p1: "The second machine ... 3 button presses:" then that
+        # machine's line, copied from the example list; the total is stated last.
+        (page / "input.txt").write_text("[.#] (0) (1)\n[##] (0,1)\n", encoding="utf-8")
+        (page / "problem.html").write_text(
+            """<article class="day-desc"><pre><code>[.#] (1) (0)
+[#.] (0,1) (1)
+</code></pre><p>The first needs <code><em>1</em></code>.</p>
+<p>The second machine needs <code><em>2</em></code> presses:</p>
+<pre><code>[#.] (0,1) (1)
+</code></pre><p>In all, <code><em>3</em></code>.</p></article>""",
+            encoding="utf-8",
+        )
+        assert problem_context.statement_examples(2025, 10, 1) == [
+            ("[.#] (1) (0)\n[#.] (0,1) (1)", "3"),
+        ]
+
+    def test_a_colon_after_the_above_example_lists_its_answer_not_a_new_example(self, page):
+        # 2026 d11 p2: "In the above example, there are exactly 40 IDs ...:" and
+        # then the IDs, which resemble the input but are not an example.
+        (page / "input.txt").write_text("x = 4, 7\ny = 9, 2\n", encoding="utf-8")
+        (page / "problem.html").write_text(
+            """<article class="day-desc"><pre><code>x = 1, 2
+y = 3, 4
+</code></pre><p>In the above example, there are exactly <code><em>3</em></code> IDs:</p>
+<pre><code>1, 2, 4
+</code></pre></article>""",
+            encoding="utf-8",
+        )
+        assert problem_context.statement_examples(2026, 11, 1) == [("x = 1, 2\ny = 3, 4", "3")]
+
+    def test_a_colon_before_a_drawing_keeps_the_result_with_the_example(self, page):
+        assert problem_context.statement_examples(2025, 9, 1) == [("7,1\n11,1\n2,5", "50")]
+        (page / "problem.html").write_text(
+            self.PAGE.replace("Drawn out, with a rectangle of area <code>24</code>:",
+                              "The largest has area <code><em>50</em></code>:")
+            .replace("<p>The largest has area <code><em>50</em></code>.</p>", ""),
+            encoding="utf-8",
+        )
+        assert problem_context.statement_examples(2025, 9, 1) == [("7,1\n11,1\n2,5", "50")]
+
     def test_none_without_a_cached_input(self, page):
         (page / "input.txt").unlink()
         assert problem_context.statement_examples(2025, 9, 1) is None
@@ -271,3 +361,21 @@ OXOXO
         (page / "2024_day01_part1.py").write_text("# someone else's\n")
         text = problem_context.supplement(2024, 1, 2, part_one_code="# mine\n")
         assert "# mine" in text and "someone else" not in text
+
+
+AOC2026 = Path(__file__).resolve().parents[2] / "accounts" / "experiment" / "years" / "2026"
+
+
+@pytest.mark.skipif(not AOC2026.exists(), reason="needs the cached AoC 2026 pages")
+@pytest.mark.parametrize("day,part,stated", [(3, 1, ["5", "30"]), (9, 1, ["290521", "50104", "1853455"])])
+def test_the_aoc_2026_pages_pair_each_result_with_the_example_that_gives_it(
+    day, part, stated, monkeypatch
+):
+    # The two parts the AoC 2026 run paired wrongly (dev/progress/aoc2026-results.md):
+    # the accepted program must reproduce every pair read off the page.
+    problem = AOC2026 / f"day{day:02d}"
+    monkeypatch.setattr(problem_context, "get_problem_dir", lambda y, d: problem)
+    pairs = problem_context.statement_examples(2026, day, part)
+    assert [result for _, result in pairs] == stated
+    code = (problem / f"2026_day{day:02d}_part{part}.py").read_text(encoding="utf-8")
+    assert [problem_context._run_on_example(code, block) for block, _ in pairs] == stated

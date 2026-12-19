@@ -19,7 +19,11 @@ registration's end-to-end test on the same account.
    **confirms**) this confirms that the context effect does not need recall, and the headline
    (2 of 53 to 29 of 37 on public puzzles) stands. The interval's lower end, +18, is below the
    30-point line and above the 15-point "undercuts" line. With repair, beside it and not tested:
-   21 of 33 against 4 of 33.
+   21 of 33 against 4 of 33. The cold arm's 4 is lower than it should be: that arm ran with
+   `problem_context=legacy`, under which the solver ignored `example_tests=page` and tested drafts
+   against the parser's pairs, and on Day 3 Part 2 two trials discarded a correct first draft that
+   failed a mispaired example (item 4). Without that it would have counted 6 of 33, its
+   first-draft figure.
 2. **Part 1: 26 of 36 trials solved, 28 of 36 first drafts; 11 of 12 Part 1s accepted.** With
    Part 2, 19 of the 23 parts that could be reached were accepted (Day 12's Part 2 needs every
    other star), each on its first post; 9 posts were wrong, all on the four unsolved parts. Unsolved: Day 7, 9 and 10
@@ -40,17 +44,21 @@ registration's end-to-end test on the same account.
 4. **Correct programs failed the example tests, almost always because the harness paired an
    example with the wrong answer; no wrong answer passed.** Of the 105 scored attempts with an
    example to check, 0 of 19 the accepted answer rejected passed every example, and 31 of 86 it
-   accepted failed one. 30 of the 31 are on three parts where the harness's pairing of example
-   inputs with their stated results (`statement_examples`, `shared/problem_context.py`) attached
-   a result to the wrong example: on Day 3 Part 1 it expected 30 squares on a map that has 2 (30 is
-   the count for the page's last map; maps of the same size were taken for later states of the
-   first, `_redraws`), and Day 3 Part 2 and Day 9 Part 1 were also paired wrongly. The other
-   one, on Day 6 Part 1, is a correct pair that a correct program failed. On Day 3 and Day 9
+   accepted failed one. 30 of the 31 are on three parts where the harness paired an example with
+   the wrong result, in two ways. On Day 3 Part 1 and Day 9 Part 1 the page pairing
+   (`statement_examples`, `shared/problem_context.py`) attached a result to the wrong example (26):
+   those pages state a result in the sentence that introduces its map ("This map contains 30
+   squares:"), and the pairing gave each result to the block above it; on Day 3 Part 1 it
+   expected 30 squares on a map that has 2, and maps of the same size were taken for later states
+   of the first. On Day 3 Part 2 the cold arm used the parser's pairs (4): under
+   `problem_context=legacy` the solver read the page pairs only under the site context, whatever
+   `example_tests` said. Both fixed 2026-12-19 (`example-tests-mispaired.md`). The other one, on
+   Day 6 Part 1, is a correct pair that a correct program failed. On Day 3 and Day 9
    Part 1 every trial ended with no answer: on Day 3 all 9 drafts produced the accepted answer
    and all failed the example, and the solve loop takes no answer from a draft that fails it. The
    submission step pools every recorded answer across trials and posted the accepted one both
    times. So this run does not show unseen examples rejecting right answers; it shows a pairing
-   defect, open in `PLAN.md`. On 2025 d9 p2, correctly paired, the example passed most of the
+   defect, fixed 2026-12-19. On 2025 d9 p2, correctly paired, the example passed most of the
    answers the oracle rejected (`m5pro-d9p2-replication.md`).
 5. **The run itself.** Twelve unattended nights, 2026-12-01 to 12-12, each completed: cookie
    check, one fetch, the hidden-text audit (no day held), sandboxed trials with the network denied,
@@ -77,8 +85,9 @@ Trials solved (first draft, final). Part 2's arms are cold and with context.
 | 12 | 0, 0 | — | — | neither |
 | **all** | **28, 26 of 36** | **6, 4 of 33** | **20, 21 of 33** | **19 of 23** |
 
-A first draft that solved can end a trial unsolved (Days 3 and 9 Part 1): the trial's answer is
-taken after the examples and consensus, and on those days no draft passed the examples.
+A first draft that solved can end a trial unsolved (Days 3 and 9 Part 1, Day 3 Part 2 cold): the
+trial's answer is taken after the examples and consensus, and there no correct draft passed a
+mispaired example (item 4).
 
 ## The misses
 

@@ -5,7 +5,7 @@ The **live status snapshot** — where the project actually stands right now. Th
 `dev/benchmarks/cross-machine-results.md`; git history + merged PRs are the changelog. Keep this
 file current as work lands so it never goes stale.
 
-## Current status (2026-12-17)
+## Current status (2026-12-19)
 
 **AoC 2026 is run and scored** (`aoc2026-results.md`). The nightly job ran unattended 2026-12-01
 to 12-12 on the experiment account, with no halt or intervention, and was removed 2026-12-12 (the
@@ -16,10 +16,11 @@ held-out context test confirms** (`part2-context-heldout-plan.md`): first drafts
 with the Part 1 context, +42 points (95% Newcombe interval +18 to +60), ahead on 7 of 11
 problems, behind on none; the headline stands. The worked examples accepted none of 19 wrong
 answers and rejected 31 of 86 right ones, 30 of them through a harness defect that paired an
-example with the wrong result. 102 trials, 14.3 GPU-hours, all on the registered
-code, model digest and Ollama 0.40.11; tables in `dev/results/aoc2026/`. What is next, in priority
-order, is `PLAN.md`, "Open": fix that example pairing (code). No more AoC experiments are planned
-to refine the thesis (the maintainer's decision, 2026-12-17); the path after is "Beyond AoC".
+example with the wrong result, fixed 2026-12-19 (`example-tests-mispaired.md`); it also cost the
+cold arm two Day 3 Part 2 answers, so its with-repair 4/33 would otherwise have been 6/33.
+102 trials, 14.3 GPU-hours, all on the registered code, model digest and Ollama 0.40.11; tables in
+`dev/results/aoc2026/`. Nothing on AoC is open: no more AoC experiments are planned to refine
+the thesis (the maintainer's decision, 2026-12-17); the path after is `PLAN.md`, "Beyond AoC".
 An answer that is the text `None` is no longer a candidate; answers that failed the worked
 examples are still posted when nothing better exists (the maintainer's decision). File confinement for generated code (#110), held for the freeze,
 is restored, off by default. Nothing is running.

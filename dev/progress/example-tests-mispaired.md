@@ -91,13 +91,29 @@ the same list → 24; 2024 d15 p1 the smaller example → 2028; 2024 d15 p2 no t
 - **Not used here:** the Part 2 pairing added in `part2-prompt-omits-part1.md` only runs when the
   parser found no paired example, so a wrong parser pairing took precedence over it. The page pairing replaces both.
 
-## Still mispaired on the AoC 2026 pages (found 2026-12-17)
+## Two gaps on AoC 2026 (found 2026-12-17, fixed 2026-12-19)
 
-The page pairing mispaired three of the 2026 cells, which the audit above could not cover (the
-pages did not exist): Day 3 Part 1 paired a map with 2 squares with 30, the count for the page's
-last map, because maps of the same size were taken for later states of the first (`_redraws`);
-Day 3 Part 2 and Day 9 Part 1 were also paired wrongly. They account for 30 of the 31 times a
-correct 2026 program failed its example (`aoc2026-results.md`). **Open** (`PLAN.md`, "Open").
+The audit above could not cover the 2026 pages, which did not exist yet. On them correct programs
+failed their example 30 of the 31 times one did (`aoc2026-results.md`), through two gaps:
+
+- **Results stated before their example** (Day 3 Part 1, Day 9 Part 1; 26 of the 30). Those
+  pages state a result in the sentence that introduces its map ("This map contains 30 squares:")
+  and the pairing gave each result to the block above. On Day 3 Part 1 it expected 30 squares on
+  a map that has 2, and maps of the same size were taken for later states of the first. Now a
+  result in a sentence that ends with a colon right before a block belongs to that block, unless
+  the block only repeats lines of an earlier example (2025 d10: one machine of the list) or the
+  sentence points back to the example above (2026 d11 p2: the list of IDs that give the answer).
+- **The page pairing never reached `problem_context=legacy`** (Day 3 Part 2; 4 of the 30). The
+  solver read the page pairs only under the site context, so the context test's cold arm, which
+  recorded `example_tests=page`, was tested against the parser's pairs, and on Day 3 Part 2 two
+  of its trials discarded a correct first draft. `example_tests` now applies under either
+  context.
+
+The audit (`dev/audit_example_pairing.py`, which now follows `AOC_ACCOUNT`), after the fix: on the
+2026 pages every one of the 18 accepted programs with a paired example reproduces it (16 before);
+on 2024–2025 the pairs are identical to before on all 74 parts. Tests: the two page patterns and
+both exceptions on small pages written for the tests, the two 2026 parts on the cached pages
+(skipped without them), and the legacy context in the solver.
 
 ## Plumbing check
 

@@ -330,3 +330,17 @@ async def test_under_the_site_context_a_wrong_answer_is_told_too_high_or_low(mak
     assert trace(solver) == [("generate", 0, 0, Outcome.WRONG), ("repair", 1, 0, Outcome.SOLVED)]
     assert "Your answer 999 is too low." in model.feedback[0]
     assert ANSWER not in model.feedback[0]
+
+
+async def test_page_examples_are_read_under_the_legacy_context_too(make_solver, monkeypatch):
+    # The AoC 2026 cold arm recorded example_tests=page under problem_context=legacy
+    # and was tested with the parser's pairs: the page was read only under "aoc".
+    from shared import problem_context
+
+    asked = []
+    monkeypatch.setattr(problem_context, "statement_examples",
+                        lambda y, d, p: asked.append((y, d, p)) or None)
+    solver = make_solver({"m": ScriptedModel([program("solved")])}, example_tests="page")
+
+    assert await solve(solver) == program("solved")
+    assert asked == [(2022, 1, 1)]
