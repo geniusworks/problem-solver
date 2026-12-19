@@ -1,0 +1,139 @@
+[
+  {
+    "id": "title",
+    "chapter": "Problem Solver: the 2026 test",
+    "scene": "Title card: 'Problem Solver: the 2026 test'; small line 'Narrated by a synthesized voice'. The two earlier thumbnails ('in brief', 'in detail') slide aside.",
+    "caption": "The first two Problem Solver videos asked whether AI models can solve programming puzzles on their own, and ended with a plan: test one on this December's Advent of Code, with puzzles no model could have seen. Here's what happened.",
+    "say": "The first two Problem Solver videos asked whether artificial intelligence models can solve programming puzzles on their own, and ended with a plan: test one on this December's Advent of Code, with puzzles no model could have seen. Here's what happened."
+  },
+  {
+    "id": "why",
+    "chapter": "Why a clean test",
+    "scene": "Timeline: 2024 and 2025 puzzles tagged 'public'; the model's release; Dec 1 2026 beyond it, 'newer than the model'. A thought bubble over the 2024-2025 block: 'solved it, or remembered it?'",
+    "caption": "Every earlier result used puzzles from 2024 and 2025. Those are public and older than the models, so a good score could mean the model solved a puzzle, or that it remembered one. The 2026 puzzles came out after the model I tested, so there was nothing to remember.",
+    "say": "Every earlier result used puzzles from twenty twenty-four and twenty twenty-five. Those are public and older than the models, so a good score could mean the model solved a puzzle, or that it remembered one. The twenty twenty-six puzzles came out after the model I tested, so there was nothing to remember."
+  },
+  {
+    "id": "rules",
+    "scene": "A sealed envelope stamped 'registered Nov 14': model, prompts, settings, readings. Then a Mac at night, 02:00; the steps light up in turn: fetch, sandbox (no network), submit from a separate account, budget '3 wrong per part'.",
+    "caption": "Before December 1st, I froze everything: the model, its instructions, its settings, and how I'd judge the results. Then my Mac ran on its own. Each night at 2 a.m. it fetched the new puzzle, had the model write programs to solve it, ran them with no internet access, and submitted the answers, with at most three wrong guesses per part.",
+    "say": "Before December first, I froze everything: the model, its instructions, its settings, and how I'd judge the results. Then my Mac ran on its own. Each night at two in the morning it fetched the new puzzle, had the model write programs to solve it, ran them with no internet access, and submitted the answers, with at most three wrong guesses per part."
+  },
+  {
+    "id": "run",
+    "scene": "Twelve night tiles fill in, each with a green check. A machine card: 'Apple M5 Pro · 64 GB · 27B model, local'. Counters: 102 trials, 14.3 GPU-hours, 0 interventions.",
+    "caption": "Twelve nights, twelve puzzles, 102 trials. It all ran on one Mac, an Apple M5 Pro with 64 GB of memory, using a 27-billion-parameter model and no cloud service: about fourteen hours of computing. No human intervention was needed.",
+    "say": "Twelve nights, twelve puzzles, a hundred and two trials. It all ran on one Mac, an Apple M5 Pro with sixty-four gigabytes of memory, using a twenty-seven-billion-parameter model and no cloud service: about fourteen hours of computing. No human intervention was needed."
+  },
+  {
+    "id": "results",
+    "chapter": "The results",
+    "scene": "The 12-day grid, two stars per day. Part 1 stars fill: 11 of 12. Part 2 stars fill: 8 of 11 (Day 12's second star greyed, 'needs every other star'). Total 19 of 23; a stamp 'each on its first submission'.",
+    "caption": "Each puzzle has two parts, and the second opens only when the first is solved. The model solved 11 of the 12 first parts, and 19 of the 23 parts it could reach. Each of those 19 was accepted on its first submission.",
+    "say": "Each puzzle has two parts, and the second opens only when the first is solved. The model solved eleven of the twelve first parts, and nineteen of the twenty-three parts it could reach. Each of those nineteen was accepted on its first submission."
+  },
+  {
+    "id": "memory",
+    "scene": "A question card: 'did the older puzzles make it look better?' Two bars, 'older public puzzles' vs '2026, unseen'. Part 1 first attempts: 23 of 30 vs 28 of 36, nearly equal. A small Part 2 note: 'somewhat lower in 2026; setups differ; not separable from chance'.",
+    "caption": "Did the older puzzles make the model look better than it really is? On first parts, its first attempts solved 28 of 36 this year, against 23 of 30 on the older puzzles: no sign that memory was doing the work. Second parts came out somewhat lower this year, but the setups differed, and the gap could be chance.",
+    "say": "Did the older puzzles make the model look better than it really is? On first parts, its first attempts solved twenty-eight of thirty-six this year, against twenty-three of thirty on the older puzzles: no sign that memory was doing the work. Second parts came out somewhat lower this year, but the setups differed, and the gap could be chance."
+  },
+  {
+    "id": "examples",
+    "chapter": "When the test is wrong",
+    "scene": "The Day 3 example map (drawn generically, two squares outlined). 'Programs say: 2' against 'my test expected: 30'; a line shows the 30 belonging to a different, full map. Nine red crosses at the gate; then nine identical answers funnel into one, stamped 'accepted'.",
+    "caption": "Before submitting anything, my system runs a quick test. Each puzzle page prints a small example with its answer. My system copies that example, runs each of the model's programs on it, and compares the results. On day three, all nine programs failed the test. But the programs were right. My system had copied the wrong answer: the example map contained two squares, and it expected thirty, the answer for a different map. What saved the day was agreement: all nine programs gave the same answer to the real puzzle, so the system submitted it, and Advent of Code accepted it.",
+    "say": "Before submitting anything, my system runs a quick test. Each puzzle page prints a small example with its answer. My system copies that example, runs each of the model's programs on it, and compares the results. On day three, all nine programs failed the test. But the programs were right. My system had copied the wrong answer: the example map contained two squares, and it expected thirty, the answer for a different map. What saved the day was agreement: all nine programs gave the same answer to the real puzzle, so the system submitted it, and Advent of Code accepted it."
+  },
+  {
+    "id": "examples-why",
+    "scene": "Two panels: 'failed right answers' (31 this year; 30 were my system's mix-up) and 'passed wrong answers' (a 2025 puzzle).",
+    "caption": "That mix-up caused 30 of the 31 times a right answer failed its test this year. Tests can be wrong the other way, too: on one 2025 puzzle, my system copied the example correctly, but programs that passed it still got the real puzzle wrong.",
+    "say": "That mix-up caused thirty of the thirty-one times a right answer failed its test this year. Tests can be wrong the other way, too: on one twenty twenty-five puzzle, my system copied the example correctly, but programs that passed it still got the real puzzle wrong."
+  },
+  {
+    "id": "misses",
+    "chapter": "What it missed",
+    "scene": "The four empty stars: Day 7, 9 and 10 Part 2, Day 12 Part 1. Day 7 zooms: a generic chain of points with arrows; forwards stops at 'X?', backwards reaches X. The other three: 'wrong answer or out of time'.",
+    "caption": "It missed four parts. One asked for the location of a point called X. The instructions never give it directly; you have to work backwards from other points. The model's programs only worked forwards, so they never found it. On the other three, its programs gave wrong answers, crashed, or ran out of time.",
+    "say": "It missed four parts. One asked for the location of a point called X. The instructions never give it directly; you have to work backwards from other points. The model's programs only worked forwards, so they never found it. On the other three, its programs gave wrong answers, crashed, or ran out of time."
+  },
+  {
+    "id": "bugs",
+    "scene": "Nine red crosses grouped under the four missed parts. Two of them read 'None'; a card 'what a program prints when it produces nothing', stamped 'fixed'.",
+    "caption": "It submitted nine wrong answers, all on those four parts. Two were just the word None, which a program prints when it has no answer. That was a bug in my system, and it's fixed.",
+    "say": "It submitted nine wrong answers, all on those four parts. Two were just the word none, which a program prints when it has no answer. That was a bug in my system, and it's fixed."
+  },
+  {
+    "id": "lessons",
+    "chapter": "What I've learned so far",
+    "hold": 3,
+    "scene": "Lesson 1 of 4, alone on screen: 2 of 53 -> 29 of 37; then the maxim in bold, 'If an AI gets something wrong, first ask what it wasn't told.'",
+    "caption": "Four lessons reach beyond puzzles. One: my biggest improvement came from noticing that my system was leaving out part of the puzzle. With the missing part restored, puzzles the model had been failing went from 2 tries out of 53 solved to 29 out of 37. If an AI gets something wrong, first ask what it wasn't told.",
+    "say": "Four lessons reach beyond puzzles. One: my biggest improvement came from noticing that my system was leaving out part of the puzzle. With the missing part restored, puzzles the model had been failing went from two tries out of fifty-three solved to twenty-nine out of thirty-seven. If an AI gets something wrong, first ask what it wasn't told."
+  },
+  {
+    "id": "lesson-2",
+    "hold": 3,
+    "scene": "Lesson 2 of 4: two rows. 'Right about half the time': wrong, right, wrong -> 'ask again'. 'Wrong every time': three wrong, then three more wrong, faded -> 'change what you ask'. The maxim in bold.",
+    "caption": "Two: an AI model can answer differently each time you ask. Say it's right about half the time. Ask three times, and you'll very likely get a right answer at least once. But if it has been wrong on every try, three more will probably be wrong too, unless you change something, like giving it information it was missing. Mixed results: ask again. Wrong every time: change what you ask.",
+    "say": "Two: an AI model can answer differently each time you ask. Say it's right about half the time. Ask three times, and you'll very likely get a right answer at least once. But if it has been wrong on every try, three more will probably be wrong too, unless you change something, like giving it information it was missing. Mixed results: ask again. Wrong every time: change what you ask."
+  },
+  {
+    "id": "lesson-3",
+    "hold": 3,
+    "scene": "Lesson 3 of 4: nine ticks, nine red crosses from the test, then the test itself marked wrong; the maxim in bold, 'When everything fails the same test, test the test.'",
+    "caption": "Three: on day three, nine correct programs failed because my test had the wrong answer in it. When everything fails the same test, test the test.",
+    "say": "Three: on day three, nine correct programs failed because my test had the wrong answer in it. When everything fails the same test, test the test."
+  },
+  {
+    "id": "lesson-4",
+    "hold": 3,
+    "scene": "Lesson 4 of 4: a quiz team, two overlapping circles of what each player knows, the part only the second knows marked 'what the second adds'. It stays up through a pause.",
+    "caption": "Four: would two AI models together beat one? Think of a quiz team. A second player only helps if they know answers the first one doesn't.",
+    "say": "Four: would two AI models together beat one? Think of a quiz team. A second player only helps if they know answers the first one does not."
+  },
+  {
+    "id": "lesson-4-models",
+    "hold": 3,
+    "scene": "Lesson 4 of 4, continued: two panels. 'What the other model could do that mine couldn't': one puzzle, 10 of 10 against 1 of 10. 'What mine could do that the other couldn't': nothing found. The maxim in bold.",
+    "caption": "I compared my model with another one. The other model solved a puzzle every time that mine solved once in ten tries. But I found no puzzle that mine solved clearly more often. So teaming them up would add nothing; I'd simply use the other model. A second AI only helps if it can do something the first can't.",
+    "say": "I compared my model with another one. The other model solved a puzzle every time that mine solved once in ten tries. But I found no puzzle that mine solved clearly more often. So teaming them up would add nothing; I'd simply use the other model. A second AI only helps if it can do something the first cannot."
+  },
+  {
+    "id": "answered",
+    "chapter": "Where the project stands",
+    "scene": "The question across the top. Three large cards, one per finding: 'Give it the full problem / mattered most' (2 of 53 -> 29 of 37), 'Ask more than once / helps sometimes', 'Self-repair / little to add' (17 of 326), with 'two models together: not tested' under it.",
+    "caption": "This project asked whether organizing an AI model's work, with several tries, repairs, or a second model, beats simply asking once. On these puzzles, for this model, I have my answer. Giving it the full problem mattered most. Extra tries help when results are mixed. Having it repair its own programs added little, and I found no reason to pair it with a second model.",
+    "say": "This project asked whether organizing an AI model's work, with several tries, repairs, or a second model, beats simply asking once. On these puzzles, for this model, I have my answer. Giving it the full problem mattered most. Extra tries help when results are mixed. Having it repair its own programs added little, and I found no reason to pair it with a second model.",
+    "hold": 2
+  },
+  {
+    "id": "research",
+    "hold": 2.5,
+    "scene": "Title 'How this compares with published research'. Three rows marked 'matches': missing information hurts; extra tries help when results are mixed; self-repair often adds little. A fourth row, combining models, in amber: 'Some studies: a mix does worse than the best model asked several times' / 'Others: a mix could solve more, if the right answer can be picked out'. A green panel 'What my research adds': a test on puzzles published after the model, so it couldn't have remembered them; small: most studies used well-known problems the model may have seen, one model, 12 puzzles. A stamp: 'next: real-world problems'.",
+    "caption": "Most of this matches published research: missing information hurts, extra tries help when results are mixed, and self-repair often adds little. On combining models, studies disagree. Some find that mixing models does worse than asking the best one several times. Others find that a mix could solve more problems than the best one alone, but only if something can pick out the right answer. What my research adds: most of those studies used well-known test problems that AI models may have seen during training. I tested on puzzles published after my model was made, so it couldn't have remembered them. That's one model and 12 puzzles, so it's evidence, not proof. More puzzles would only retest the same questions. The open question is whether these lessons hold on real-world problems, not just contest puzzles.",
+    "say": "Most of this matches published research: missing information hurts, extra tries help when results are mixed, and self-repair often adds little. On combining models, studies disagree. Some find that mixing models does worse than asking the best one several times. Others find that a mix could solve more problems than the best one alone, but only if something can pick out the right answer. What my research adds: most of those studies used well-known test problems that AI models may have seen during training. I tested on puzzles published after my model was made, so it could not have remembered them. That is one model and twelve puzzles, so it is evidence, not proof. More puzzles would only retest the same questions. The open question is whether these lessons hold on real-world problems, not just contest puzzles."
+  },
+  {
+    "id": "next",
+    "chapter": "From puzzles to real problems",
+    "scene": "Left: a contest puzzle, 'is it right? you find out right away'. Right: real work, three sample cases passed, 'is it right? not sure'. Then three cards: '1. When an answer passes a few sample cases, how often is it right?' '2. Beyond Advent of Code' '3. A new kind of problem: which lessons survive?'",
+    "caption": "With a contest puzzle, you find out right away whether an answer is right. In real work, you often can't. You might have a few sample cases to test against, but an answer can pass them all and still be wrong. So here's where this project could go next. One: find out how often an answer that passes a few sample cases is actually right. Two: open the system to problems beyond Advent of Code. Three: try it on a new kind of problem, and see which lessons survive.",
+    "say": "With a contest puzzle, you find out right away whether an answer is right. In real work, you often cannot. You might have a few sample cases to test against, but an answer can pass them all and still be wrong. So here's where this project could go next. One: find out how often an answer that passes a few sample cases is actually right. Two: open the system to problems beyond Advent of Code. Three: try it on a new kind of problem, and see which lessons survive."
+  },
+  {
+    "id": "summary",
+    "chapter": "When an AI gets it wrong",
+    "hold": 13,
+    "scene": "A decision chart, 'When an AI's answer fails'. Three questions down the left, each with a green way out on the right: 'Does everything fail the same test?' yes -> 'Test the test' (9 correct programs failed a wrong test); 'Did it get the full problem?' no -> 'Give it what's missing' (2 of 53 -> 29 of 37); 'Across tries: mixed, or always wrong?' mixed -> 'Ask again'; always wrong -> 'Change what you ask', with an arrow back to the top. Then a red dashed panel 'Dead ends': asking again when it's wrong every time; self-repair (17 of 326 successes); a second AI that adds nothing. The chart holds in silence.",
+    "caption": "Here's everything in one picture: what to do when an AI gets it wrong.",
+    "say": "Here's everything in one picture: what to do when an AI gets it wrong."
+  },
+  {
+    "id": "outro",
+    "scene": "Repository card: the plan, the code, the measurements, the 2026 programs. The three thumbnails side by side.",
+    "caption": "The plan, the code, the measurements, and the programs the model wrote are all in the repository. Thanks for watching.",
+    "say": "The plan, the code, the measurements, and the programs the model wrote are all in the repository. Thanks for watching."
+  }
+]

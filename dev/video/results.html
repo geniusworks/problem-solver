@@ -1,0 +1,681 @@
+<!doctype html>
+<!-- The scenes of "Problem Solver: the 2026 test", one per segment of results.json. Uses scenes.css
+     and scenes.js (shared with intro.html and overview.html): record.mjs calls setup(timeline) once,
+     then render(t) for every frame, so each scene is drawn from the time alone and nothing here may
+     depend on the clock or on CSS animations. A scene keys its steps to the moment the narration
+     says a phrase, cue(seg, phrase); a phrase the narration no longer says is an error. Figures
+     shown here are published claims: each must match dev/recompute_results.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Problem Solver: the 2026 test</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<link href="scenes.css" rel="stylesheet">
+<script src="scenes.js"></script>
+<style>
+  .h2 { position: absolute; left: 160px; top: 90px; font: 700 56px Poppins, sans-serif; }
+  .row { display: flex; align-items: center; gap: 24px; }
+  .track { height: 56px; background: rgba(148,163,184,.12); border-radius: 10px; position: relative; flex-shrink: 0; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 10px; width: 0; }
+  .num { font: 700 34px "JetBrains Mono", monospace; white-space: nowrap; }
+  .stat { position: absolute; padding: 26px 32px; border-radius: 20px; background: var(--panel); border: 2px solid var(--line); box-sizing: border-box; }
+  .stat .big { font: 700 46px "JetBrains Mono", monospace; }
+  .stat .lab { font-size: 26px; color: var(--muted); margin-top: 6px; }
+  .step { position: absolute; width: 300px; height: 150px; box-sizing: border-box; padding: 20px; border-radius: 18px;
+          background: var(--panel); border: 2px solid var(--line); text-align: center; }
+  .step .t { font: 700 28px Poppins, sans-serif; line-height: 1.15; }
+  .step .s { font-size: 22px; color: var(--muted); margin-top: 8px; line-height: 1.25; }
+  .tile { width: 108px; height: 120px; border-radius: 16px; background: var(--panel); border: 2px solid var(--line);
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; }
+  .tile .d { font: 700 24px Poppins, sans-serif; color: var(--muted); }
+  .day { width: 118px; text-align: center; }
+  .day .d { font: 700 24px Poppins, sans-serif; color: var(--muted); margin-bottom: 12px; }
+  .star { width: 70px; height: 70px; margin: 0 auto 14px; }
+  .bugcard { position: absolute; width: 760px; height: 290px; box-sizing: border-box; padding: 30px 34px; border-radius: 20px; background: #1e2440; }
+  .bugcard b { display: block; font: 700 22px "JetBrains Mono", monospace; margin-bottom: 12px; letter-spacing: .08em; }
+  .bugcard .t { font: 700 36px Poppins, sans-serif; line-height: 1.2; }
+  .maxim { position: absolute; left: 160px; width: 1600px; top: 650px; box-sizing: border-box; padding: 28px 36px; border-radius: 18px; text-align: center;
+           background: rgba(52,211,153,.12); border: 2px solid rgba(52,211,153,.55); font: 700 42px Poppins, sans-serif; line-height: 1.25; }
+  .tries { gap: 18px; }
+  .try { width: 84px; height: 84px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 700; flex-shrink: 0; }
+  .try.yes { background: rgba(52,211,153,.18); border: 3px solid var(--green); color: var(--green); }
+  .try.no { background: rgba(248,113,113,.12); border: 3px solid var(--red); color: var(--red); }
+  .an-card { top: 210px; width: 506px; height: 490px; padding: 38px 36px; box-sizing: border-box; }
+  .an-v { font: 700 30px "JetBrains Mono", monospace; }
+  .an-t { font: 700 46px Poppins, sans-serif; line-height: 1.18; margin-top: 22px; }
+  .an-e { position: absolute; left: 36px; right: 30px; bottom: 36px; }
+  .x { color: var(--red); font: 700 30px "JetBrains Mono", monospace; }
+  .sm-q { position: absolute; left: 160px; width: 820px; height: 96px; box-sizing: border-box; padding: 0 32px; display: flex; align-items: center;
+          font: 700 34px Poppins, sans-serif; }
+  .sm-a { position: absolute; left: 1100px; width: 660px; height: 96px; box-sizing: border-box; padding: 10px 30px; border-radius: 18px;
+          background: rgba(52,211,153,.12); border: 2px solid rgba(52,211,153,.6); }
+  .sm-a .t { font: 700 32px Poppins, sans-serif; color: var(--green); }
+  .sm-a .s { font-size: 23px; color: var(--muted); margin-top: 2px; }
+  .sm-x { flex: 1; font-size: 27px; line-height: 1.3; }
+  .sm-x b { color: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- the Problem Solver mark, reused -->
+<template id="mark">
+  <svg width="110" height="103" viewBox="0 0 60 56" fill="none">
+    <path d="M13 9 C 26 9, 30 22, 36 26" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+    <path d="M13 28 L 36 28" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M13 47 C 26 47, 30 34, 36 30" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="8" cy="9" r="5" stroke="#10b981" stroke-width="3"/>
+    <circle cx="8" cy="28" r="5" stroke="#94a3b8" stroke-width="3"/>
+    <circle cx="8" cy="47" r="5" stroke="#94a3b8" stroke-width="3"/>
+    <circle cx="47" cy="28" r="11" fill="#10b981"/>
+    <path d="M42 28 L 45.5 31.5 L 52 21" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</template>
+
+<!-- ======================= title ======================= -->
+<section class="scene" id="title">
+  <div class="abs" id="ti-main" style="left:0; right:0; top:230px; text-align:center">
+    <div class="mark-slot"></div>
+    <h1 style="font-size:104px; margin-top:20px">Problem Solver: <span style="color:var(--green)">the 2026 test</span></h1>
+    <div class="note" style="margin-top:26px">Narrated by a synthesized voice</div>
+  </div>
+  <div class="abs" id="ti-earlier" style="left:0; right:0; top:640px; display:flex; justify-content:center; gap:40px">
+    <div class="panel" style="padding:22px 40px"><div class="label">video 1</div><div class="display" style="font-size:34px">in brief</div></div>
+    <div class="panel" style="padding:22px 40px"><div class="label">video 2</div><div class="display" style="font-size:34px">in detail</div></div>
+    <div class="panel" id="ti-third" style="padding:22px 40px; border-color:rgba(52,211,153,.6)"><div class="label">video 3</div><div class="display" style="font-size:34px; color:var(--green)">the 2026 test</div></div>
+  </div>
+</section>
+
+<!-- ======================= why ======================= -->
+<section class="scene" id="why">
+  <div class="h2">Why a clean test</div>
+  <div class="abs" style="left:200px; top:420px; width:1520px; height:4px; background:var(--line)"></div>
+  <div id="why-marks"></div>
+  <div class="abs" id="why-bubble" style="left:250px; top:620px; padding:22px 34px; border-radius:24px; border:2px dashed rgba(251,191,36,.6); font-size:34px; color:var(--amber)">solved it, or remembered it?</div>
+  <div class="abs" id="why-clean" style="left:1250px; top:620px; padding:22px 34px; border-radius:24px; border:2px solid rgba(52,211,153,.6); font-size:34px; color:var(--green)">nothing to remember</div>
+</section>
+
+<!-- ======================= rules ======================= -->
+<section class="scene" id="rules">
+  <div class="h2">The rules, fixed in advance</div>
+  <div class="abs" id="ru-env" style="left:160px; top:220px; width:1600px; display:flex; align-items:center; gap:30px">
+    <svg width="96" height="70" viewBox="0 0 48 35" fill="none"><rect x="2" y="2" width="44" height="31" rx="3" stroke="#fbbf24" stroke-width="2.5"/><path d="M2 4 L24 20 L46 4" stroke="#fbbf24" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div><div class="display" style="font-size:38px">Everything frozen <span class="tag" style="border:2px solid var(--amber); color:var(--amber); margin-left:12px">registered Nov 14</span></div>
+      <div class="label" style="margin-top:8px">the model, its instructions, its settings, and how the results would be judged</div></div>
+  </div>
+  <div class="abs" id="ru-night" style="left:160px; top:430px; font-size:32px; color:var(--soft)">Then, every night at <span class="mono" style="color:var(--green)">02:00</span>, with no one watching:</div>
+  <div id="ru-steps"></div>
+</section>
+
+<!-- ======================= run ======================= -->
+<section class="scene" id="run">
+  <div class="h2">Twelve nights</div>
+  <div class="abs" id="run-tiles" style="left:160px; top:200px; display:flex; gap:24px"></div>
+  <div class="stat" id="run-trials" style="left:160px; top:380px; width:480px"><div class="big">102</div><div class="lab">trials</div></div>
+  <div class="stat" id="run-hours" style="left:720px; top:380px; width:480px"><div class="big">14.3</div><div class="lab">GPU-hours (about fourteen hours of computing)</div></div>
+  <div class="stat" id="run-none" style="left:1280px; top:380px; width:480px; border-color:rgba(52,211,153,.6)"><div class="big" style="color:var(--green)">0</div><div class="lab">human interventions</div></div>
+  <div class="panel abs" id="run-mac" style="left:160px; top:600px; width:1600px; padding:26px 36px; box-sizing:border-box; display:flex; gap:60px; align-items:center">
+    <div class="display" style="font-size:34px">One Mac</div>
+    <div class="mono" style="font-size:30px; color:var(--soft)">Apple M5 Pro · 64 GB</div>
+    <div class="mono" style="font-size:30px; color:var(--soft)">27-billion-parameter model</div>
+    <div class="mono" style="font-size:30px; color:var(--green)">no cloud</div>
+  </div>
+</section>
+
+<!-- ======================= results ======================= -->
+<section class="scene" id="results">
+  <div class="h2">The results</div>
+  <div class="abs" id="re-grid" style="left:250px; top:210px; display:flex; gap:0"></div>
+  <div class="abs label" style="left:110px; top:272px">Part 1</div>
+  <div class="abs label" style="left:110px; top:356px">Part 2</div>
+  <div class="abs" id="re-p1" style="left:250px; top:520px; font-size:34px"><span class="num" style="color:var(--green)">11 of 12</span> <span class="label" style="font-size:32px">first parts</span></div>
+  <div class="abs" id="re-all" style="left:250px; top:590px; font-size:34px"><span class="num" style="color:var(--green)">19 of 23</span> <span class="label" style="font-size:32px">parts it could reach</span></div>
+  <div class="abs label" id="re-note" style="left:1060px; top:525px; width:700px; font-size:26px">Day 12's second star opens only with every other star</div>
+  <div class="abs" id="re-stamp" style="left:1060px; top:600px; padding:16px 28px; border-radius:14px; border:3px solid var(--green); color:var(--green); font:700 30px Poppins, sans-serif; transform:rotate(-3deg)">each accepted on its first submission</div>
+</section>
+
+<!-- ======================= memory ======================= -->
+<section class="scene" id="memory">
+  <div class="h2">Did the older puzzles make it look better?</div>
+  <div class="abs label" style="left:160px; top:200px; font-size:30px">First attempts that solved the puzzle</div>
+  <div class="abs" style="left:160px; top:270px; width:1600px">
+    <div class="display" style="font-size:34px; margin-bottom:18px">First parts</div>
+    <div class="row" style="margin-bottom:16px"><div class="label" style="width:330px">older public puzzles</div><div class="track" style="width:820px"><div class="fill" id="me-b1" style="background:var(--amber)"></div></div><div class="num" id="me-n1">23 of 30</div></div>
+    <div class="row"><div class="label" style="width:330px">2026, unseen</div><div class="track" style="width:820px"><div class="fill" id="me-b2" style="background:var(--green)"></div></div><div class="num" id="me-n2">28 of 36</div></div>
+    <div class="label" id="me-c1" style="margin:12px 0 0 354px; font-size:26px">about the same (change −19 to +22 points)</div>
+  </div>
+  <div class="abs" id="me-part2" style="left:160px; top:600px; width:1600px">
+    <div class="display" style="font-size:34px; margin-bottom:18px">Second parts <span class="label" style="font-size:26px; font-family:Lato; font-weight:400">(the setups differed)</span></div>
+    <div class="row" style="margin-bottom:16px"><div class="label" style="width:330px">older public puzzles</div><div class="track" style="width:820px"><div class="fill" id="me-b3" style="background:var(--amber)"></div></div><div class="num" id="me-n3">8 of 24</div></div>
+    <div class="row"><div class="label" style="width:330px">2026, unseen</div><div class="track" style="width:820px"><div class="fill" id="me-b4" style="background:var(--green)"></div></div><div class="num" id="me-n4">6 of 33</div></div>
+    <div class="label" id="me-c2" style="margin:12px 0 0 354px; font-size:26px">lower, but could be chance (change −38 to +7 points)</div>
+  </div>
+</section>
+
+<!-- ======================= examples ======================= -->
+<section class="scene" id="examples">
+  <div class="h2">When the test is wrong</div>
+  <div class="abs" id="ex-flow" style="left:160px; top:190px; display:flex; align-items:center; gap:22px"></div>
+  <div class="panel abs" id="ex-map" style="left:160px; top:380px; width:420px; height:430px; padding:26px; box-sizing:border-box">
+    <div class="label" style="font-size:24px; margin-bottom:12px">an example map (illustration)</div>
+    <svg width="368" height="340" viewBox="0 0 368 340" id="ex-grid"></svg>
+  </div>
+  <div class="abs" id="ex-say" style="left:620px; top:420px; width:420px">
+    <div class="label" style="font-size:26px">the programs say</div>
+    <div class="num" style="font-size:56px; color:var(--green)">2 ✓</div>
+  </div>
+  <div class="abs" id="ex-want" style="left:620px; top:590px; width:420px">
+    <div class="label" style="font-size:26px">my test expected</div>
+    <div class="num" style="font-size:56px; color:var(--red)">30 ✕</div>
+    <div class="label" style="font-size:24px; margin-top:6px">the answer for a different map</div>
+  </div>
+  <div class="abs" id="ex-day" style="left:1100px; top:380px; width:660px">
+    <div class="display" style="font-size:32px; margin-bottom:20px">Day 3: nine programs</div>
+    <div id="ex-nine" style="display:flex; gap:10px"></div>
+  </div>
+  <div class="abs" id="ex-pool" style="left:1100px; top:650px; width:660px; padding:22px 30px; border-radius:18px; border:2px solid rgba(52,211,153,.6); box-sizing:border-box">
+    <div style="font-size:30px">All nine agree on the real puzzle → <span style="color:var(--green); font-weight:700">accepted</span></div>
+  </div>
+</section>
+
+<!-- ======================= examples-why ======================= -->
+<section class="scene" id="examples-why">
+  <div class="h2">Tests can be wrong both ways</div>
+  <div class="panel abs" id="ew-2026" style="left:160px; top:240px; width:760px; height:460px; padding:40px; box-sizing:border-box">
+    <div class="label">2026: right answers that failed the test</div>
+    <div class="num" style="font-size:96px; color:var(--red); margin-top:24px">30 of 31</div>
+    <div style="font-size:32px; margin-top:24px">came from my system's mix-up</div>
+  </div>
+  <div class="panel abs" id="ew-2025" style="left:1000px; top:240px; width:760px; height:460px; padding:40px; box-sizing:border-box">
+    <div class="label">2025: one puzzle</div>
+    <div style="font-size:36px; margin-top:30px; line-height:1.3">The example was copied correctly, but programs that <span style="color:var(--green)">passed it</span> still got the real puzzle <span style="color:var(--red)">wrong</span></div>
+  </div>
+</section>
+
+<!-- ======================= misses ======================= -->
+<section class="scene" id="misses">
+  <div class="h2">What it missed</div>
+  <div class="abs" id="mi-four" style="left:160px; top:190px; display:flex; gap:24px"></div>
+  <div class="panel abs" id="mi-q" style="left:160px; top:330px; width:980px; height:490px; padding:30px 36px; box-sizing:border-box">
+    <div class="display" style="font-size:36px">Day 7: "Where is <span style="color:var(--amber)">X</span>?"</div>
+    <svg width="900" height="270" viewBox="0 0 900 270" style="margin-top:10px">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+            <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker></defs>
+      <g font-family="JetBrains Mono" font-size="24" font-weight="700">
+        <rect x="10" y="30" width="190" height="70" rx="14" fill="#1e2440" stroke="#34d399" stroke-width="2"/><text x="105" y="73" text-anchor="middle" fill="#34d399">known</text>
+        <line x1="200" y1="65" x2="330" y2="65" stroke="#94a3b8" stroke-width="3" marker-end="url(#ar)"/>
+        <rect x="335" y="30" width="190" height="70" rx="14" fill="#1e2440" stroke="#94a3b8" stroke-width="2"/><text x="430" y="73" text-anchor="middle" fill="#cbd5e1">point</text>
+        <line x1="525" y1="65" x2="655" y2="65" stroke="#94a3b8" stroke-width="3" marker-end="url(#ar)"/>
+        <rect x="660" y="30" width="190" height="70" rx="14" fill="#1e2440" stroke="#94a3b8" stroke-width="2"/><text x="755" y="73" text-anchor="middle" fill="#cbd5e1">point</text>
+        <rect x="660" y="160" width="190" height="70" rx="14" fill="#1e2440" stroke="#fbbf24" stroke-width="2"/><text x="755" y="203" text-anchor="middle" fill="#fbbf24">X ?</text>
+        <line x1="755" y1="160" x2="755" y2="104" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+        <text x="755" y="262" text-anchor="middle" font-size="20" font-family="Lato" font-weight="400" fill="#94a3b8">a point defined from X</text>
+      </g>
+      <g id="mi-back"><path d="M640 100 C 600 160, 620 195, 655 195" stroke="#34d399" stroke-width="4" fill="none" marker-end="url(#ag)"/>
+        <text x="380" y="190" font-size="24" font-family="Lato" fill="#34d399">backwards reaches X</text></g>
+    </svg>
+    <div class="mono" id="mi-err" style="font-size:22px; color:var(--red)">Error: Location X is not defined or cannot be resolved</div>
+    <div class="label" id="mi-fwd" style="margin-top:10px; font-size:26px">the model's programs only worked forwards</div>
+  </div>
+  <div class="panel abs" id="mi-rest" style="left:1180px; top:330px; width:580px; height:490px; padding:30px 36px; box-sizing:border-box">
+    <div class="display" style="font-size:32px">The other three</div>
+    <div class="x" style="margin-top:34px">✕ wrong answers</div>
+    <div class="x" style="margin-top:22px">✕ crashes</div>
+    <div class="x" style="margin-top:22px">✕ out of time</div>
+  </div>
+</section>
+
+<!-- ======================= bugs ======================= -->
+<section class="scene" id="bugs">
+  <div class="h2">Nine wrong submissions</div>
+  <div class="abs" id="bu-groups" style="left:160px; top:220px; display:flex; gap:34px"></div>
+  <div class="bugcard" id="bu-bug" style="left:160px; top:500px; width:1600px; height:250px; border:2px solid rgba(248,113,113,.45)">
+    <b style="color:var(--red)">BUG</b>
+    <div class="t">Two answers were the word <span class="mono">None</span>: what a program prints when it has no answer</div>
+    <div class="abs" id="bu-fixed" style="right:34px; bottom:28px; padding:10px 22px; border-radius:12px; border:3px solid var(--green); color:var(--green); font:700 30px Poppins, sans-serif; transform:rotate(-4deg)">fixed</div>
+  </div>
+</section>
+
+<!-- ======================= lessons ======================= -->
+<section class="scene" id="lessons">
+  <div class="h2">What I've learned so far</div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 1 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span></div>
+  <div class="abs" id="l1-a" style="left:160px; top:230px; width:1600px; font-size:38px; color:var(--soft)">Puzzles the model had been failing, tries that solved them</div>
+  <div class="panel abs" id="l1-b" style="left:160px; top:320px; width:720px; height:250px; padding:34px 40px; box-sizing:border-box"><div class="label">part of the puzzle left out</div><div class="num" style="font-size:88px; color:var(--muted); margin-top:18px">2 of 53</div></div>
+  <div class="abs label" id="l1-c" style="left:925px; top:410px; font-size:60px">→</div>
+  <div class="panel abs" id="l1-d" style="left:1040px; top:320px; width:720px; height:250px; padding:34px 40px; box-sizing:border-box; border-color:rgba(52,211,153,.6)"><div class="label">the missing part restored</div><div class="num" style="font-size:88px; color:var(--green); margin-top:18px">29 of 37</div></div>
+  <div class="maxim" id="lessons-m">If an AI gets something wrong, first ask what it wasn't told.</div>
+</section>
+
+<!-- ======================= lesson-2 ======================= -->
+<section class="scene" id="lesson-2">
+  <div class="h2">What I've learned so far</div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 2 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span></div>
+  <div class="panel abs" id="l2-a" style="left:160px; top:210px; width:1600px; height:190px; padding:0 40px; box-sizing:border-box; display:flex; align-items:center">
+    <div class="display" style="font-size:36px; width:470px">Right about half the time</div><div class="row tries" id="l2-mix" style="width:625px; flex-shrink:0"></div>
+    <div class="display" id="l2-again" style="white-space:nowrap; font-size:34px; color:var(--green)">→ ask again</div></div>
+  <div class="panel abs" id="l2-b" style="left:160px; top:425px; width:1600px; height:190px; padding:0 40px; box-sizing:border-box; display:flex; align-items:center">
+    <div class="display" style="font-size:36px; width:470px">Wrong on every try</div><div class="row tries" id="l2-bad" style="width:625px; flex-shrink:0"></div>
+    <div class="display" id="l2-change" style="white-space:nowrap; font-size:34px; color:var(--amber)">→ change what you ask</div></div>
+  <div class="maxim" id="lesson-2-m">Mixed results: ask again. Wrong every time: change what you ask.</div>
+</section>
+
+<!-- ======================= lesson-3 ======================= -->
+<section class="scene" id="lesson-3">
+  <div class="h2">What I've learned so far</div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 3 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--line)"></span></div>
+  <div class="abs" id="l3-a" style="left:160px; top:230px; width:1600px; font-size:38px; color:var(--soft)">Day 3: nine correct programs, all failing one test</div>
+  <div class="abs" id="l3-nine" style="left:160px; top:330px; display:flex; gap:20px"></div>
+  <div class="panel abs" id="l3-test" style="left:1220px; top:310px; width:540px; height:250px; padding:34px 40px; box-sizing:border-box; border-color:rgba(248,113,113,.6)"><div class="label">the test</div><div class="display" style="font-size:40px; color:var(--red); margin-top:20px; line-height:1.2">had the wrong answer in it</div></div>
+  <div class="maxim" id="lesson-3-m">When everything fails the same test, test the test.</div>
+</section>
+
+<!-- ======================= lesson-4 ======================= -->
+<section class="scene" id="lesson-4">
+  <div class="h2">What I've learned so far</div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 4 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span></div>
+  <div class="panel abs" id="l4-quiz" style="left:160px; top:210px; width:1600px; height:400px; box-sizing:border-box">
+    <div class="display abs" style="left:40px; top:34px; font-size:36px">A quiz team</div>
+    <svg class="abs" style="left:0; top:0" width="1600" height="400" viewBox="0 0 1600 400">
+      <circle cx="640" cy="215" r="150" fill="rgba(148,163,184,.14)" stroke="#94a3b8" stroke-width="3"/>
+      <circle id="l4-c2" cx="800" cy="215" r="150" fill="rgba(52,211,153,.16)" stroke="#34d399" stroke-width="3"/>
+    </svg>
+    <div class="abs label" style="left:250px; top:190px; width:220px; text-align:right; font-size:30px">what the first<br>player knows</div>
+    <div class="abs" id="l4-adds" style="left:980px; top:180px; font-size:34px; font-weight:700; color:var(--green); line-height:1.25">← what the second adds:<br>answers only they know</div>
+  </div>
+</section>
+
+<!-- ======================= lesson-4-models ======================= -->
+<section class="scene" id="lesson-4-models">
+  <div class="h2">What I've learned so far</div>
+  <div class="abs row" style="right:160px; top:118px; gap:12px"><span class="mono" style="font-size:28px; font-weight:700; color:var(--green); margin-right:10px">LESSON 4 OF 4</span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span><span style="width:44px; height:10px; border-radius:5px; background:var(--green)"></span></div>
+  <div class="panel abs" id="l4-a" style="left:160px; top:210px; width:780px; height:400px; padding:34px 40px; box-sizing:border-box">
+    <div class="display" style="font-size:36px; line-height:1.2">What the other model could do that mine couldn't</div>
+    <div class="label" style="margin-top:8px">one puzzle, ten tries each</div>
+    <div class="row" style="margin-top:34px"><div style="font-size:30px; width:220px">other model</div><div class="track" style="width:250px"><div class="fill" style="width:100%; background:var(--green)"></div></div><div class="num" style="color:var(--green)">10 of 10</div></div>
+    <div class="row" style="margin-top:24px"><div style="font-size:30px; width:220px">my model</div><div class="track" style="width:250px"><div class="fill" style="width:10%; background:var(--soft)"></div></div><div class="num" style="color:var(--soft)">1 of 10</div></div>
+  </div>
+  <div class="panel abs" id="l4-b" style="left:980px; top:210px; width:780px; height:400px; padding:34px 40px; box-sizing:border-box">
+    <div class="display" style="font-size:36px; line-height:1.2">What mine could do that the other couldn't</div>
+    <div class="label" style="margin-top:8px">puzzles mine solved clearly more often</div>
+    <div class="display" id="l4-none" style="font-size:72px; color:var(--amber); margin-top:44px">nothing found</div>
+  </div>
+  <div class="maxim" id="lesson-4-m">A second AI only helps if it can do something the first can't.</div>
+</section>
+
+<!-- ======================= answered ======================= -->
+<section class="scene" id="answered">
+  <div class="h2" id="an-q">Does organizing an AI's work beat asking once?</div>
+  <div class="panel abs an-card" style="left:160px; border-color:rgba(52,211,153,.7); background:rgba(52,211,153,.10)">
+    <div class="an-v" style="color:var(--green)">Mattered most</div>
+    <div class="an-t">Give it the full problem</div>
+    <div class="an-e"><span class="num" style="font-size:40px"><span style="color:var(--muted)">2 of 53</span> → <span style="color:var(--green)">29 of 37</span></span><div class="label" style="font-size:26px; margin-top:8px">tries solved, on puzzles it had been failing</div></div>
+  </div>
+  <div class="panel abs an-card" style="left:707px; border-color:rgba(251,191,36,.6)">
+    <div class="an-v" style="color:var(--amber)">Helps sometimes</div>
+    <div class="an-t">Ask more than once</div>
+    <div class="an-e"><div class="row tries" id="an-tries" style="gap:14px"></div><div class="label" style="font-size:26px; margin-top:14px">when results are mixed</div></div>
+  </div>
+  <div class="panel abs an-card" style="left:1254px">
+    <div class="an-v" style="color:var(--muted)">Little to add</div>
+    <div class="an-t">Self-repair</div>
+    <div class="label" style="font-size:26px; margin-top:16px">two models together: not tested</div>
+    <div class="an-e"><span class="num" style="font-size:40px; color:var(--soft)">17 of 326</span><div class="label" style="font-size:26px; margin-top:8px">successes came from a repair</div></div>
+  </div>
+</section>
+
+<!-- ======================= research ======================= -->
+<section class="scene" id="research">
+  <div class="h2">How this compares with published research</div>
+  <div class="panel abs rs-row" style="left:160px; top:205px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Missing information hurts</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
+  <div class="panel abs rs-row" style="left:160px; top:305px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Extra tries help when results are mixed</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
+  <div class="panel abs rs-row" style="left:160px; top:405px; width:1600px; height:84px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Self-repair often adds little</div><div class="mono" style="font-size:30px; font-weight:700; color:var(--green)">matches</div></div>
+  <div class="panel abs rs-row" style="left:160px; top:505px; width:1600px; height:120px; padding:0 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between"><div class="display" style="font-size:36px">Combining models</div><div style="font-size:28px; font-weight:700; color:var(--amber); text-align:right; line-height:1.45">Some studies: a mix does worse than the best model asked several times<br>Others: a mix could solve more, if the right answer can be picked out</div></div>
+  <div class="panel abs" id="rs-add" style="left:160px; top:645px; width:1600px; height:180px; padding:22px 36px; box-sizing:border-box; border-color:rgba(52,211,153,.6); background:rgba(52,211,153,.10)"><div class="label" style="font-size:28px; color:var(--green); font-weight:700">What my research adds</div><div class="display" style="font-size:36px; margin-top:8px">A test on puzzles published after the model, so it couldn't have remembered them</div><div class="label" style="font-size:26px; margin-top:8px">Most studies used well-known problems the model may have seen · this is one model, 12 puzzles</div></div>
+  <div class="abs" id="rs-stamp" style="left:690px; top:850px; width:540px; text-align:center; box-sizing:border-box; padding:16px 28px; border-radius:14px; border:3px solid var(--green); color:var(--green); font:700 30px Poppins, sans-serif">next: real-world problems</div>
+</section>
+
+<!-- ======================= next ======================= -->
+<section class="scene" id="next">
+  <div class="h2">From puzzles to real problems</div>
+  <div class="panel abs" id="nx-puz" style="left:160px; top:200px; width:760px; height:250px; padding:30px 36px; box-sizing:border-box">
+    <div class="display" style="font-size:36px">A contest puzzle</div>
+    <div class="label" style="margin-top:14px">submit the answer</div>
+    <div style="font-size:36px; margin-top:26px">Is it right? <span style="color:var(--green); font-weight:700">You find out right away</span></div>
+  </div>
+  <div class="panel abs" id="nx-real" style="left:1000px; top:200px; width:760px; height:250px; padding:30px 36px; box-sizing:border-box">
+    <div class="display" style="font-size:36px">Real work</div>
+    <div class="label" id="nx-samples" style="margin-top:14px">a few sample cases: <span style="color:var(--green); font-weight:700">✓ ✓ ✓ all passed</span></div>
+    <div id="nx-unsure" style="font-size:36px; margin-top:26px">Is it right? <span style="color:var(--amber); font-weight:700">Maybe not</span></div>
+  </div>
+  <div class="abs label" id="nx-head" style="left:160px; top:490px">Where this project could go next</div>
+  <div id="nx-steps"></div>
+</section>
+
+<!-- ======================= summary ======================= -->
+<section class="scene" id="summary">
+  <div class="h2">When an AI's answer fails</div>
+  <svg class="abs" id="sm-lines" style="left:0; top:0" width="1920" height="1080" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <marker id="sm-hg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#34d399"/></marker>
+      <marker id="sm-hm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+    </defs>
+    <path class="sm-r0" d="M988 248 L1088 248" stroke="#34d399" marker-end="url(#sm-hg)"/>
+    <path class="sm-d0" d="M570 300 L570 336" stroke="#94a3b8" marker-end="url(#sm-hm)"/>
+    <path class="sm-r1" d="M988 388 L1088 388" stroke="#34d399" marker-end="url(#sm-hg)"/>
+    <path class="sm-d1" d="M570 440 L570 476" stroke="#94a3b8" marker-end="url(#sm-hm)"/>
+    <path class="sm-r2" d="M988 528 L1088 528" stroke="#34d399" marker-end="url(#sm-hg)"/>
+    <path class="sm-d2" d="M570 580 L570 616" stroke="#94a3b8" marker-end="url(#sm-hm)"/>
+    <path class="sm-loop" d="M156 666 L120 666 L120 248 L148 248" stroke="#94a3b8" stroke-dasharray="2 10" marker-end="url(#sm-hm)"/>
+  </svg>
+  <div class="panel sm-q sm-s0" style="top:200px">Does everything fail the same test?</div>
+  <div class="abs mono sm-r0" style="left:1000px; top:202px; font-size:24px; font-weight:700; color:var(--green)">yes</div>
+  <div class="sm-a sm-r0" style="top:200px"><div class="t">Test the test</div><div class="s">9 correct programs failed a test with the wrong answer</div></div>
+  <div class="abs mono sm-d0" style="left:590px; top:300px; font-size:22px; font-weight:700; color:var(--muted)">no</div>
+  <div class="panel sm-q sm-s1" style="top:340px">Did it get the full problem?</div>
+  <div class="abs mono sm-r1" style="left:1000px; top:342px; font-size:24px; font-weight:700; color:var(--green)">no</div>
+  <div class="sm-a sm-r1" style="top:340px"><div class="t">Give it what's missing</div><div class="s">2 of 53 → 29 of 37 tries solved</div></div>
+  <div class="abs mono sm-d1" style="left:590px; top:440px; font-size:22px; font-weight:700; color:var(--muted)">yes</div>
+  <div class="panel sm-q sm-s2" style="top:480px">Across tries: mixed, or always wrong?</div>
+  <div class="abs mono sm-r2" style="left:1000px; top:482px; font-size:24px; font-weight:700; color:var(--green)">mixed</div>
+  <div class="sm-a sm-r2" style="top:480px"><div class="t">Ask again</div><div class="s">some tries right, some wrong: more tries can find it</div></div>
+  <div class="abs mono sm-d2" style="left:590px; top:580px; font-size:22px; font-weight:700; color:var(--muted)">always wrong</div>
+  <div class="panel sm-q sm-s3" style="top:620px; height:92px; border-color:rgba(251,191,36,.6)">Change what you ask, then start again</div>
+  <div class="panel abs" id="sm-dead" style="left:160px; top:740px; width:1600px; height:160px; padding:18px 36px; box-sizing:border-box; border:3px dashed rgba(248,113,113,.7); background:rgba(248,113,113,.06)">
+    <div class="mono" style="font-size:26px; font-weight:700; color:var(--red)">Dead ends</div>
+    <div class="row" style="margin-top:12px; gap:60px; align-items:flex-start">
+      <div class="sm-x"><b>✕</b> Asking again when it's<br>wrong every time</div>
+      <div class="sm-x"><b>✕</b> Self-repair: only 17 of 326<br>successes came from a repair</div>
+      <div class="sm-x"><b>✕</b> A second AI that adds nothing:<br>use the better one instead</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= outro ======================= -->
+<section class="scene" id="outro">
+  <div class="abs" style="left:0; right:0; top:200px; text-align:center">
+    <div class="mark-slot"></div>
+    <h1 style="font-size:92px; margin-top:20px">Problem Solver</h1>
+    <div class="label" id="ou-list" style="margin-top:28px; font-size:32px">the plan · the code · the measurements · the 2026 programs</div>
+    <div class="mono" style="font-size:38px; color:var(--green); margin-top:44px">github.com/geniusworks/problem-solver</div>
+  </div>
+</section>
+
+<script>
+// ---- built once ----
+document.querySelectorAll('.mark-slot').forEach((slot) => slot.appendChild($('mark').content.cloneNode(true)))
+const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html) e.innerHTML = html; return e }
+
+const WHY = [
+  { id: 'p24', x: 330, what: '2024 puzzles', tag: 'public', color: 'var(--amber)' },
+  { id: 'p25', x: 760, what: '2025 puzzles', tag: 'public', color: 'var(--amber)' },
+  { id: 'mod', x: 1190, what: 'model released', tag: 'Aug 2026', color: 'var(--soft)' },
+  { id: 'p26', x: 1560, what: '2026 puzzles', tag: 'newer than the model', color: 'var(--green)' },
+]
+for (const m of WHY) {
+  const e = el('div', 'abs', `left:${m.x - 170}px; top:300px; width:340px; text-align:center`,
+    `<div class="display" style="font-size:34px; color:${m.color}; white-space:nowrap">${m.what}</div>
+    <div style="width:26px; height:26px; border-radius:50%; background:${m.color}; margin:30px auto 0"></div>
+    <div class="tag" style="margin-top:26px; border:2px solid ${m.color}; color:${m.color}">${m.tag}</div>`)
+  e.id = `why-${m.id}`
+  $('why-marks').appendChild(e)
+}
+
+// the nightly steps, each keyed to where the narration names it
+const STEPS = [
+  ['Fetch', 'the new puzzle', 'fetched the new puzzle'],
+  ['Write', 'the model writes programs', 'had the model write programs'],
+  ['Run', 'with no internet access', 'with no internet access'],
+  ['Submit', 'the answers', 'submitted the answers'],
+  ['Budget', '3 wrong per part', 'at most three wrong guesses'],
+]
+STEPS.forEach(([t, s], i) => {
+  const e = el('div', 'step ru-step', `left:${160 + i * 325}px; top:510px`, `<div class="t">${t}</div><div class="s">${s}</div>`)
+  $('ru-steps').appendChild(e)
+})
+
+const CHECK = '<svg width="40" height="40" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#10b981"/><path d="M10 18.5 L15.5 24 L26 12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+for (let d = 1; d <= 12; d++) $('run-tiles').appendChild(el('div', 'tile run-tile', '', `<div class="d">Dec ${d}</div><div class="ck">${CHECK}</div>`))
+
+// accepted parts (solutions/2026/): Part 1 every day but 12; Part 2 days 1-6, 8 and 11
+const P2 = [1, 2, 3, 4, 5, 6, 8, 11]
+const STAR = (cls) => `<svg class="star ${cls}" viewBox="0 0 24 24"><path d="M12 2.5 L14.9 8.6 L21.5 9.4 L16.6 13.9 L17.9 20.5 L12 17.2 L6.1 20.5 L7.4 13.9 L2.5 9.4 L9.1 8.6 Z" stroke-width="1.4" stroke-linejoin="round"/></svg>`
+for (let d = 1; d <= 12; d++) {
+  $('re-grid').appendChild(el('div', 'day', '', `<div class="d">${d}</div>${STAR(`re-s1 ${d < 12 ? 'won' : 'miss'}`)}${STAR(`re-s2 ${P2.includes(d) ? 'won' : d === 12 ? 'locked' : 'miss'}`)}`))
+}
+document.querySelectorAll('.star').forEach((s) => {
+  const p = s.querySelector('path')
+  p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#64748b')
+  if (s.classList.contains('locked')) p.setAttribute('stroke-dasharray', '2 2')
+})
+
+// how the test works, each step keyed to the narration
+const FLOW = [['example + its answer', 'from the puzzle page', 'prints a small example'], ['copied', 'by my system', 'copies that example'],
+              ['each program', 'runs on it', 'runs each of'], ['compare', 'pass or fail', 'compares the results']]
+FLOW.forEach(([t, s], i) => {
+  if (i) $('ex-flow').appendChild(el('div', 'label ex-arrow', 'font-size:40px', '→'))
+  $('ex-flow').appendChild(el('div', 'step ex-step', 'position:relative; width:330px; height:130px; padding:18px', `<div class="t" style="font-size:26px">${t}</div><div class="s">${s}</div>`))
+})
+// an illustration, not the puzzle's map: a 7 x 7 grid with two squares of trees
+{
+  const trees = [[0, 0], [0, 4], [4, 0], [4, 4], [2, 2], [2, 6], [6, 2], [6, 6]]
+  let g = ''
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+    const t = trees.some(([a, b]) => a === r && b === c)
+    g += `<circle cx="${34 + c * 50}" cy="${24 + r * 48}" r="${t ? 13 : 4}" fill="${t ? '#34d399' : '#475569'}"/>`
+  }
+  g += `<rect class="ex-sq" x="34" y="24" width="200" height="192" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 6"/>`
+  g += `<rect class="ex-sq" x="134" y="120" width="200" height="192" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 6"/>`
+  $('ex-grid').innerHTML = g
+}
+const PROG = (cls) => el('div', cls, 'position:relative; width:60px; height:76px; border-radius:12px; background:#1e2440; border:2px solid rgba(52,211,153,.6); display:flex; align-items:center; justify-content:center; font:700 22px "JetBrains Mono", monospace; color:var(--green)',
+  '✓<div class="stamp no px" style="width:34px; height:34px; font-size:20px; right:-12px; top:-12px">✕</div>')
+for (let i = 0; i < 9; i++) $('ex-nine').appendChild(PROG('ex-prog'))
+for (let i = 0; i < 9; i++) $('l3-nine').appendChild(PROG('l3-prog'))
+
+const MISSED = [['Day 7', 'Part 2'], ['Day 9', 'Part 2'], ['Day 10', 'Part 2'], ['Day 12', 'Part 1']]
+for (const [d, p] of MISSED) {
+  const e = el('div', 'panel mi-card', 'padding:14px 28px; display:flex; align-items:center; gap:18px', `${STAR('')}<div><div class="display" style="font-size:28px">${d}</div><div class="label" style="font-size:22px">${p}</div></div>`)
+  e.querySelector('.star').style.cssText = 'width:46px; height:46px; margin:0'
+  const path = e.querySelector('path'); path.setAttribute('fill', 'none'); path.setAttribute('stroke', '#64748b')
+  $('mi-four').appendChild(e)
+}
+
+// the nine wrong posts by part (dev/progress/aoc2026-results.md, "The misses"); "None" on Day 9 and Day 12
+const WRONG = [['Day 7', 2, 0], ['Day 9', 3, 1], ['Day 10', 2, 0], ['Day 12', 2, 1]]
+for (const [d, n, none] of WRONG) {
+  const marks = Array.from({ length: n }, (_, i) => i === n - 1 && none
+    ? '<div class="bu-x bu-none mono" style="padding:8px 14px; border-radius:10px; border:2px solid var(--red); color:var(--red); font-size:26px">None</div>'
+    : '<div class="bu-x x" style="font-size:44px">✕</div>').join('')
+  $('bu-groups').appendChild(el('div', 'panel', 'padding:22px 30px', `<div class="display" style="font-size:28px; margin-bottom:14px">${d}</div><div style="display:flex; gap:16px; align-items:center; height:60px">${marks}</div>`))
+}
+
+// tries of one question, as a string: y right, n wrong
+const tries = (id, marks, css = '') => [...marks].forEach((m) => $(id).appendChild(el('div', `try ${m === 'y' ? 'yes' : 'no'}`, css, m === 'y' ? '✓' : '✕')))
+tries('l2-mix', 'nyn')
+tries('l2-bad', 'nnnnnn')
+tries('an-tries', 'nyn', 'width:66px; height:66px; font-size:34px')
+
+const NEXT = [['1', 'When an answer passes a few sample cases, how often is it right?', 'one: find out'], ['2', 'Open it to problems beyond Advent of Code', 'two: open'],
+              ['3', 'A new kind of problem: which lessons survive?', 'three: try']]
+NEXT.forEach(([n, t], i) => {
+  $('nx-steps').appendChild(el('div', 'panel abs nx-step', `left:${160 + i * 547}px; top:550px; width:507px; height:260px; padding:30px; box-sizing:border-box`,
+    `<div class="mono" style="font-size:40px; color:var(--green); font-weight:700">${n}</div><div class="display" style="font-size:32px; margin-top:12px; line-height:1.2">${t}</div>`))
+})
+
+const stamp = (e, p, deg) => { e.style.opacity = p; e.style.transform = `rotate(${deg}deg) scale(${1.3 - 0.3 * p})` }
+
+const scenes = {
+  title(t, s) {
+    show($('ti-main'), prog(t, 0.1, 0.8), 30)
+    show($('ti-earlier'), prog(t, cue(s, 'the first two') - 0.2))
+    $('ti-third').style.opacity = prog(t, cue(s, "here's what happened"), 0.6)
+  },
+  why(t, s) {
+    show($('why-p24'), prog(t, cue(s, 'every earlier result') + 0.6))
+    show($('why-p25'), prog(t, cue(s, 'every earlier result') + 1.1))
+    show($('why-mod'), prog(t, cue(s, 'are public') + 0.6))
+    show($('why-bubble'), prog(t, cue(s, 'a good score')))
+    show($('why-p26'), prog(t, cue(s, 'came out after') - 0.3))
+    show($('why-clean'), prog(t, cue(s, 'nothing to remember') - 0.2))
+  },
+  rules(t, s) {
+    show($('ru-env'), prog(t, cue(s, 'i froze everything') - 0.2))
+    show($('ru-night'), prog(t, cue(s, 'ran on its own') - 0.2))
+    document.querySelectorAll('.ru-step').forEach((e, i) => show(e, prog(t, cue(s, STEPS[i][2]) - 0.2), 30))
+  },
+  run(t, s) {
+    const nights = cue(s, 'twelve nights')
+    document.querySelectorAll('.run-tile').forEach((e, i) => {
+      show(e, prog(t, nights - 0.3 + i * 0.12, 0.35), 16)
+      e.querySelector('.ck').style.opacity = prog(t, nights + 0.4 + i * 0.12, 0.3)
+    })
+    show($('run-trials'), prog(t, cue(s, 'a hundred and two') - 0.2))
+    show($('run-mac'), prog(t, cue(s, 'apple m5 pro') - 0.4))
+    show($('run-hours'), prog(t, cue(s, 'fourteen hours') - 0.3))
+    show($('run-none'), prog(t, cue(s, 'no human intervention') - 0.2))
+  },
+  results(t, s) {
+    const p1 = cue(s, 'eleven of the twelve'), all = cue(s, 'nineteen of the twenty-three')
+    const fillStars = (sel, at) => document.querySelectorAll(sel).forEach((st, i) => {
+      const won = st.classList.contains('won') && prog(t, at - 0.4 + i * 0.08, 0.3) > 0.5
+      const path = st.querySelector('path')
+      path.setAttribute('fill', won ? '#fbbf24' : 'none')
+      path.setAttribute('stroke', won ? '#fbbf24' : '#64748b')
+    })
+    fillStars('.re-s1', p1)
+    fillStars('.re-s2', all)
+    show($('re-p1'), prog(t, p1))
+    show($('re-all'), prog(t, all))
+    show($('re-note'), prog(t, all + 0.8))
+    stamp($('re-stamp'), prog(t, cue(s, 'first submission'), 0.4), -3)
+  },
+  memory(t, s) {
+    const a = prog(t, cue(s, 'twenty-three of thirty') - 0.2, 1), b = prog(t, cue(s, 'twenty-eight of thirty-six') - 0.2, 1)
+    $('me-b1').style.width = `${(23 / 30) * 100 * a}%`; $('me-n1').style.opacity = a
+    $('me-b2').style.width = `${(28 / 36) * 100 * b}%`; $('me-n2').style.opacity = b
+    $('me-c1').style.opacity = prog(t, cue(s, 'no sign that memory'))
+    const two = cue(s, 'second parts came out')
+    show($('me-part2'), prog(t, two - 0.3))
+    const c = prog(t, two + 0.4, 1)
+    $('me-b3').style.width = `${(8 / 24) * 100 * c}%`; $('me-n3').style.opacity = c
+    $('me-b4').style.width = `${(6 / 33) * 100 * c}%`; $('me-n4').style.opacity = c
+    $('me-c2').style.opacity = prog(t, cue(s, 'could be chance') - 0.3)
+  },
+  examples(t, s) {
+    const steps = document.querySelectorAll('.ex-step'), arrows = document.querySelectorAll('.ex-arrow')
+    FLOW.forEach((f, i) => {
+      const p = prog(t, cue(s, f[2]) - 0.3)
+      show(steps[i], p, 20)
+      if (i) arrows[i - 1].style.opacity = p
+    })
+    const day = cue(s, 'on day three')
+    show($('ex-day'), prog(t, day - 0.2))
+    document.querySelectorAll('.ex-prog').forEach((e, i) => { e.style.opacity = prog(t, day + i * 0.06, 0.3) })
+    const fail = cue(s, 'failed the test')
+    document.querySelectorAll('.ex-prog .px').forEach((x, i) => { const p = prog(t, fail - 0.4 + i * 0.06, 0.25); x.style.opacity = p; x.style.transform = `scale(${0.4 + 0.6 * p})` })
+    const right = prog(t, cue(s, 'the programs were right'), 0.5)
+    document.querySelectorAll('.ex-prog .px').forEach((x) => { if (right > 0) x.style.opacity = Math.min(x.style.opacity, 1 - 0.75 * right) })
+    show($('ex-map'), prog(t, cue(s, 'the example map') - 0.4))
+    document.querySelectorAll('.ex-sq').forEach((q, i) => { q.style.opacity = prog(t, cue(s, 'two squares') - 0.2 + i * 0.3, 0.3) })
+    show($('ex-say'), prog(t, cue(s, 'two squares')))
+    show($('ex-want'), prog(t, cue(s, 'expected thirty') - 0.2))
+    show($('ex-pool'), prog(t, cue(s, 'what saved the day') - 0.2))
+  },
+  'examples-why'(t, s) {
+    show($('ew-2026'), prog(t, cue(s, 'that mix-up caused') - 0.3), 40)
+    show($('ew-2025'), prog(t, cue(s, 'the other way') - 0.3), 40)
+  },
+  misses(t, s) {
+    const four = cue(s, 'missed four parts')
+    document.querySelectorAll('.mi-card').forEach((c, i) => show(c, prog(t, four - 0.2 + i * 0.15, 0.4), 16))
+    show($('mi-q'), prog(t, cue(s, 'a point called x') - 0.4))
+    $('mi-back').style.opacity = prog(t, cue(s, 'work backwards') - 0.2)
+    $('mi-err').style.opacity = prog(t, cue(s, 'only worked forwards') - 0.2)
+    $('mi-fwd').style.opacity = prog(t, cue(s, 'only worked forwards'))
+    show($('mi-rest'), prog(t, cue(s, 'on the other three') - 0.2))
+  },
+  bugs(t, s) {
+    const nine = cue(s, 'nine wrong answers')
+    document.querySelectorAll('.bu-x').forEach((x, i) => { x.style.opacity = prog(t, nine - 0.2 + i * 0.1, 0.3) })
+    const none = prog(t, cue(s, 'the word none') - 0.3, 0.4)
+    document.querySelectorAll('.bu-none').forEach((x) => { x.style.transform = `scale(${1 + 0.25 * none * (1 - prog(t, cue(s, 'the word none') + 0.6, 0.6))})` })
+    show($('bu-bug'), none)
+    stamp($('bu-fixed'), prog(t, cue(s, "it's fixed") - 0.1, 0.4), -4)
+  },
+  lessons(t, s) {
+    show($('l1-a'), prog(t, cue(s, 'my biggest improvement') - 0.2))
+    show($('l1-b'), prog(t, cue(s, 'two tries out of') - 0.3))
+    $('l1-c').style.opacity = prog(t, cue(s, 'twenty-nine out of') - 0.4)
+    show($('l1-d'), prog(t, cue(s, 'twenty-nine out of') - 0.2))
+    show($('lessons-m'), prog(t, cue(s, 'if an ai gets') - 0.2), 16)
+  },
+  'lesson-2'(t, s) {
+    show($('l2-a'), prog(t, cue(s, "say it's right") - 0.3))
+    const mix = cue(s, 'ask three times')
+    document.querySelectorAll('#l2-mix .try').forEach((e, i) => { e.style.opacity = prog(t, mix + i * 0.45, 0.3) })
+    $('l2-again').style.opacity = prog(t, cue(s, 'at least once') - 0.1)
+    const bad = cue(s, 'wrong on every try'), more = cue(s, 'three more')
+    show($('l2-b'), prog(t, bad - 0.5))
+    document.querySelectorAll('#l2-bad .try').forEach((e, i) => { e.style.opacity = i < 3 ? prog(t, bad - 0.1 + i * 0.25, 0.3) : 0.45 * prog(t, more + (i - 3) * 0.25, 0.3) })
+    $('l2-change').style.opacity = prog(t, cue(s, 'unless you change') - 0.1)
+    show($('lesson-2-m'), prog(t, cue(s, 'mixed results') - 0.2), 16)
+  },
+  'lesson-3'(t, s) {
+    show($('l3-a'), prog(t, cue(s, 'on day three') - 0.2))
+    document.querySelectorAll('.l3-prog').forEach((e, i) => { e.style.opacity = prog(t, cue(s, 'nine correct programs') + i * 0.05, 0.3); e.style.zoom = 1.45 })
+    document.querySelectorAll('.l3-prog .px').forEach((x, i) => { x.style.opacity = prog(t, cue(s, 'failed because') + i * 0.05, 0.25) })
+    show($('l3-test'), prog(t, cue(s, 'my test had') - 0.2))
+    show($('lesson-3-m'), prog(t, cue(s, 'when everything fails') - 0.2), 16)
+  },
+  'lesson-4'(t, s) {
+    $('l4-quiz').style.opacity = prog(t, cue(s, 'think of a quiz team') - 0.2)
+    $('l4-c2').style.opacity = prog(t, cue(s, 'a second player') - 0.1)
+    $('l4-adds').style.opacity = prog(t, cue(s, 'if they know answers') - 0.1)
+  },
+  'lesson-4-models'(t, s) {
+    show($('l4-a'), prog(t, cue(s, 'i compared my model') - 0.2))
+    show($('l4-b'), prog(t, cue(s, 'but i found no puzzle') - 0.2))
+    $('l4-none').style.opacity = prog(t, cue(s, 'clearly more often'))
+    show($('lesson-4-m'), prog(t, cue(s, 'a second ai only helps') - 0.2), 16)
+  },
+  answered(t, s) {
+    const cards = document.querySelectorAll('.an-card')
+    show(cards[0], prog(t, cue(s, 'giving it the full problem') - 0.2), 40)
+    show(cards[1], prog(t, cue(s, 'extra tries help') - 0.2), 40)
+    show(cards[2], prog(t, cue(s, 'having it repair') - 0.2), 40)
+  },
+  research(t, s) {
+    const rows = document.querySelectorAll('.rs-row')
+    const at = ['missing information hurts', 'extra tries help', 'self-repair often', 'on combining models']
+    rows.forEach((e, i) => show(e, prog(t, cue(s, at[i]) - 0.2), 30))
+    show($('rs-add'), prog(t, cue(s, 'what my research adds') - 0.2), 30)
+    stamp($('rs-stamp'), prog(t, cue(s, 'the open question') - 0.1, 0.4), -2)
+  },
+  next(t, s) {
+    show($('nx-puz'), prog(t, cue(s, 'with a contest puzzle') - 0.3), 30)
+    show($('nx-real'), prog(t, cue(s, 'in real work') - 0.3), 30)
+    $('nx-samples').style.opacity = prog(t, cue(s, 'a few sample cases') - 0.2)
+    $('nx-unsure').style.opacity = prog(t, cue(s, 'still be wrong') - 0.3)
+    show($('nx-head'), prog(t, cue(s, "so here's where") - 0.2))
+    document.querySelectorAll('.nx-step').forEach((e, i) => show(e, prog(t, cue(s, NEXT[i][2]) - 0.3), 30))
+  },
+  summary(t, s) {
+    // one spoken line, then the chart builds in the silent hold and stays up
+    const b = s.spoken + 0.3
+    const fade = (cls, at) => document.querySelectorAll('.' + cls).forEach((e) => { e.style.opacity = prog(t, at, 0.5) })
+    for (let i = 0; i < 3; i++) {
+      fade('sm-s' + i, cue(s, 'here') + i * 1.3)
+      fade('sm-r' + i, b + i * 1.6)
+      fade('sm-d' + i, b + i * 1.6 + 0.6)
+    }
+    fade('sm-s3', b + 4.4)
+    fade('sm-loop', b + 4.8)
+    show($('sm-dead'), prog(t, b + 6), 30)
+  },
+  outro(t, s) {
+    show($('ou-list'), prog(t, cue(s, 'the plan, the code') + 0.2))
+  },
+}
+</script>
+</body>
+</html>

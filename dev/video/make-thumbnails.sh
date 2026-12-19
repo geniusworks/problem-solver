@@ -10,7 +10,7 @@ repo="$(cd "$here/../.." && pwd)"
 chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 profile="$(mktemp -d)"
 trap 'rm -rf "$profile"' EXIT
-for name in intro overview; do
+for name in intro overview results; do
   # The virtual time budget lets the web fonts load before the screenshot.
   "$chrome" --headless=new --disable-gpu --hide-scrollbars --force-color-profile=srgb \
     --user-data-dir="$profile" --window-size=1280,720 --virtual-time-budget=8000 \
@@ -19,4 +19,4 @@ for name in intro overview; do
   echo "Wrote assets/video/problem-solver-$name-thumbnail.png"
 done
 (cd "$repo" && shasum -a 256 dev/video/thumbnails/base.css dev/video/thumbnails/intro.html \
-  dev/video/thumbnails/overview.html | awk '{print "sha256", $1, $2}') > "$repo/assets/video/thumbnails.rendered-from"
+  dev/video/thumbnails/overview.html dev/video/thumbnails/results.html | awk '{print "sha256", $1, $2}') > "$repo/assets/video/thumbnails.rendered-from"

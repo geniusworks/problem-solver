@@ -91,6 +91,14 @@ the same list → 24; 2024 d15 p1 the smaller example → 2028; 2024 d15 p2 no t
 - **Not used here:** the Part 2 pairing added in `part2-prompt-omits-part1.md` only runs when the
   parser found no paired example, so a wrong parser pairing took precedence over it. The page pairing replaces both.
 
+## Still mispaired on the AoC 2026 pages (found 2026-12-17)
+
+The page pairing mispaired three of the 2026 cells, which the audit above could not cover (the
+pages did not exist): Day 3 Part 1 paired a map with 2 squares with 30, the count for the page's
+last map, because maps of the same size were taken for later states of the first (`_redraws`);
+Day 3 Part 2 and Day 9 Part 1 were also paired wrongly. They account for 30 of the 31 times a
+correct 2026 program failed its example (`aoc2026-results.md`). **Open** (`PLAN.md`, "Open").
+
 ## Plumbing check
 
 `m5pro-page-examples-plumbing`, 2024 d1, 3 trials, fingerprint `1ac712678732`: 6/6, no harness

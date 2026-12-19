@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes a narrated Problem Solver video from scratch: dev/video/make-video.sh <intro|overview> [voice]
+# Makes a narrated Problem Solver video from scratch: dev/video/make-video.sh <intro|overview|results> [voice]
 # The script (<name>.json) is voiced by the local Phonon model in Ollama, its scenes (<name>.html)
 # are drawn frame by frame in headless Chrome, and ffmpeg joins picture, narration, captions and
 # chapters. A local whisper transcript of the finished soundtrack is compared with the script.
@@ -13,13 +13,14 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
-name="${1:?usage: make-video.sh <intro|overview> [voice]}"
+name="${1:?usage: make-video.sh <intro|overview|results> [voice]}"
 voice="${2:-Preston}"
 script="$here/$name.json"
 [ -f "$script" ] || { echo "no script $script" >&2; exit 1; }
 case "$name" in
   intro) title="Problem Solver: what this is" ;;
   overview) title="Problem Solver in detail" ;;
+  results) title="Problem Solver: the 2026 test" ;;
   *) title="Problem Solver" ;;
 esac
 out="$repo/assets/video"

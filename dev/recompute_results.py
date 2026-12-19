@@ -397,6 +397,7 @@ def _aoc2026(name: str) -> List[dict]:
 
 TRIALS_2026 = _aoc2026("trials.csv")
 ATTEMPTS_2026 = _aoc2026("attempts.csv")
+RUNS_2026 = [r for r in _rows("aoc2026/runs.csv") if r["run"].startswith("2026_")]
 
 
 def _arm(run: str) -> str:
@@ -443,6 +444,12 @@ def aoc2026_context_test() -> str:
             f"with repair {frac(final[0])} -> {frac(final[1])}")
 
 
+def aoc2026_run() -> str:
+    """Trials on the 2026 puzzles and the GPU time their runs took."""
+    hours = sum(float(r["duration_seconds"]) for r in RUNS_2026) / 3600
+    return f"{len(TRIALS_2026)} trials, {hours:.1f} GPU-hours"
+
+
 def aoc2026_parts() -> str:
     """Part 1 trials and first drafts; parts with an accepted answer (any attempt scored solved)."""
     first, trials = _total(_by_problem("part1", True)), _total(_by_problem("part1", False))
@@ -476,16 +483,23 @@ def aoc2026_against_2024_2025() -> str:
             f"Part 2 cold {p2[0]}/{p2[1]} -> {frac(now2)} ({newcombe(p2[0], p2[1], *now2)})")
 
 
+# Parts whose worked examples the harness paired with the wrong stated result: the program's
+# input was one example and its expected output another's (dev/progress/aoc2026-results.md).
+MISPAIRED_2026 = {"2026_day03_part1", "2026_day03_part2", "2026_day09_part1"}
+
+
 def aoc2026_examples() -> str:
     """Scored attempts with a worked example: wrong ones that passed every example, solved ones
-    that failed one."""
+    that failed one, and how many of those were on a mispaired part."""
     scored = [a for a in ATTEMPTS_2026 if a["outcome"] in ("solved", "wrong")
               and a["examples_total"] not in ("", "0")]
     wrong = [a for a in scored if a["outcome"] == "wrong"]
     right = [a for a in scored if a["outcome"] == "solved"]
     accepts = sum(a["examples_passed"] == a["examples_total"] for a in wrong)
-    rejects = sum(a["examples_passed"] != a["examples_total"] for a in right)
-    return f"{len(scored)} scored; false accepts {accepts} of {len(wrong)}; false rejects {rejects} of {len(right)}"
+    failed = [a for a in right if a["examples_passed"] != a["examples_total"]]
+    mispaired = sum(a["problem_id"] in MISPAIRED_2026 for a in failed)
+    return (f"{len(scored)} scored; false accepts {accepts} of {len(wrong)}; false rejects "
+            f"{len(failed)} of {len(right)}, {mispaired} of them mispaired")
 
 
 @dataclass
@@ -499,6 +513,7 @@ class Claim:
 # The videos' scripts and scene page publish figures too (dev/video/).
 I, O, H = "dev/video/intro.json", "dev/video/overview.json", "dev/video/intro.html"
 D = "dev/video/overview.html"
+R, RH = "dev/video/results.json", "dev/video/results.html"
 
 CLAIMS = [
     Claim("corpus runs", corpus_runs, "125 recorded experiment runs",
@@ -519,7 +534,8 @@ CLAIMS = [
     Claim("headline, matched single drafts", headline_matched, "13 cells: 2/53 -> 29/37",
           {"README.md": ["2 of 53 trials solved to 29 of 37"],
            "RESULTS.md": ["2 of 53\n  trials solved to 29 of 37", "| 2/53 | **29/37** |"],
-           O: ["from 2 out of 53 to 29 out of 37"], D: [">2 of 53<", ">29 of 37<", "(2 / 53)", "(29 / 37)"]}),
+           O: ["from 2 out of 53 to 29 out of 37"], D: [">2 of 53<", ">29 of 37<", "(2 / 53)", "(29 / 37)"],
+           R: ["2 of 53 -> 29 of 37"], RH: [">2 of 53<", ">29 of 37<"]}),
     Claim("headline, all trials", headline_all_trials, "13/71 -> 32/40",
           {"RESULTS.md": ["those Part 2s were 13/71 on\nrecord and 32/40 after"]}),
     Claim("d19 p2 controlled A/B", d19_ab, "6/20 -> 19/19, p = 2.6e-06",
@@ -580,7 +596,7 @@ CLAIMS = [
           {"RESULTS.md": ["17 of the reference's 326 solves came\n  from repair, against 14 of 131",
                           "17 of\nits 326 solved cells were solved by repair", "solved 14 of\nits 131 by repair",
                           "contributed 17 of the reference model's 326 solves", "(17 of its 326 solves came from repair)"],
-           "PLAN.md": ["repair produced 17\nof the reference model's 326 solves"]}),
+           "PLAN.md": ["repair produced 17\nof the reference model's 326 solves"], RH: [">17 of 326<"]}),
     Claim("AoC 2026 held-out context test", aoc2026_context_test,
           "first drafts 6/33 -> 20/33 (+42 points, +18 to +60); ahead on 7 of 11, behind on 0; "
           "with repair 4/33 -> 21/33",
@@ -593,25 +609,44 @@ CLAIMS = [
            "dev/progress/part2-context-heldout-plan.md": ["cold 6/33, with the\nPart 1 context 20/33, +42 points (95% Newcombe interval +18 to +60"],
            "dev/progress/aoc2026-results.md": ["The context arm was ahead on 7 of the 11 Part 2s, behind on none",
                                                "21 of 33 against 4 of 33"]}),
+    Claim("AoC 2026 run size", aoc2026_run, "102 trials, 14.3 GPU-hours",
+          {"RESULTS.md": ["AoC 2026 added 102 trials and 14.3 GPU-hours"],
+           "PLAN.md": ["102 trials, 14.3 GPU-hours."],
+           "dev/progress/checkpoint.md": ["102 trials, 14.3 GPU-hours"],
+           "dev/progress/aoc2026-results.md": ["102 trials, 14.3 GPU-hours."],
+           R: ["twelve puzzles, 102 trials", "about fourteen hours of computing"], RH: [">102<", ">14.3<"]}),
     Claim("AoC 2026 parts", aoc2026_parts,
           "Part 1 trials 26/36, first drafts 28/36; accepted 11 of 12 Part 1s, 19 of 23 parts",
           {"README.md": ["19 of 23 parts accepted", "19 of 23 parts were accepted"],
            "RESULTS.md": ["| parts accepted | **19 of 23** |", "| Part 1, three drafts a trial | 26/36 trials, **28/36 first drafts** |"],
            "PLAN.md": ["Part 1 26/36 trials, 28/36 first drafts"],
            "dev/progress/aoc2026-results.md": ["**Part 1: 26 of 36 trials solved, 28 of 36 first drafts; 11 of 12 Part 1s accepted.**",
-                                               "| **all** | **28, 26 of 36** | **6, 4 of 33** | **20, 21 of 33** | **19 of 23** |"]}),
+                                               "| **all** | **28, 26 of 36** | **6, 4 of 33** | **20, 21 of 33** | **19 of 23** |"],
+           R: ["The model solved 11 of the 12 first parts, and 19 of the 23 parts it could reach."],
+           RH: [">11 of 12<", ">19 of 23<"], "dev/video/thumbnails/results.html": ["19 of 23 parts"]}),
     Claim("AoC 2026 against 2024-2025", aoc2026_against_2024_2025,
           "Part 1 23/30 -> 28/36 (-19 to +22); Part 2 cold 8/24 -> 6/33 (-38 to +7)",
           {"README.md": ["(28 of 36 against 23 of 30)"],
            "RESULTS.md": ["23/30 first drafts (95% interval for the change −19 to +22 points)", "| 6/33 | 2024–2025 scans: 8/24 (−38 to +7) |"],
-           "dev/progress/aoc2026-results.md": ["(+1 point, −19 to +22)", "(−15 points, −38 to +7)"]}),
+           "dev/progress/aoc2026-results.md": ["(+1 point, −19 to +22)", "(−15 points, −38 to +7)"],
+           R: ["its first attempts solved 28 of 36 this year, against 23 of 30 on the older puzzles",
+               "Part 1 first attempts: 23 of 30 vs 28 of 36"],
+           RH: [">23 of 30<", ">28 of 36<", ">8 of 24<", ">6 of 33<", "change −19 to +22 points", "change −38 to +7 points"]}),
     Claim("AoC 2026 worked examples", aoc2026_examples,
-          "105 scored; false accepts 0 of 19; false rejects 31 of 86",
-          {"RESULTS.md": ["0 of 19 wrong passed; 31 of 86 right failed"],
-           "dev/progress/aoc2026-results.md": ["0 of 19 the accepted answer rejected passed every\n   example, and 31 of 86 it accepted failed one"]}),
+          "105 scored; false accepts 0 of 19; false rejects 31 of 86, 30 of them mispaired",
+          {"RESULTS.md": ["0 of 19 wrong passed; 31 of 86 right failed | 30 of the 31 from mispaired examples",
+                          "30 of the 31 correct answers that failed an\n  example"],
+           "dev/progress/aoc2026-results.md": ["0 of 19 the accepted answer rejected passed every example, and 31 of 86 it\n   accepted failed one. 30 of the 31"],
+           "PLAN.md": ["rejected 31 of 86 right ones, 30 of them because", "30 of the 31 through a\n   pairing defect"],
+           "README.md": ["rejected 31 of the 86 correct ones, but 30 of those"],
+           "dev/progress/checkpoint.md": ["rejected 31 of 86 right ones, 30 of them through"],
+           R: ["That mix-up caused 30 of the 31 times a right answer failed its test this year."],
+           RH: [">30 of 31<"]}),
     Claim("arm 3 decider", arm3, "10/10 vs 1/10, p 0.0001",
           {"RESULTS.md": ["10/10 against the reference's 1/10 in the decider (+90 points", "one-sided Fisher p = 0.0001). It also gave"],
-           O: ["10 times in 10 that my reference model solved once in 10"], D: [">10 of 10<", ">1 of 10<"]}),
+           O: ["10 times in 10 that my reference model solved once in 10"], D: [">10 of 10<", ">1 of 10<"],
+           R: ["solved a puzzle every time that mine solved once in ten tries"],
+           RH: [">10 of 10<", ">1 of 10<"]}),
 ]
 
 
@@ -630,11 +665,11 @@ def social_card_rendered() -> List[str]:
 # Each published video and the sources its picture and soundtrack are made from
 # (dev/video/make-video.sh records them).
 VIDEOS = {name: [f"dev/video/{name}.json", f"dev/video/{name}.html", "dev/video/scenes.css", "dev/video/scenes.js"]
-          for name in ("intro", "overview")}
+          for name in ("intro", "overview", "results")}
 
 
 # The thumbnails' sources (dev/video/make-thumbnails.sh records them).
-THUMBNAILS = [f"dev/video/thumbnails/{name}" for name in ("base.css", "intro.html", "overview.html")]
+THUMBNAILS = [f"dev/video/thumbnails/{name}" for name in ("base.css", "intro.html", "overview.html", "results.html")]
 
 
 def _rendered_from(record: Path, sources: List[str]) -> bool:

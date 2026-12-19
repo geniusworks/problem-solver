@@ -1,6 +1,6 @@
 # Results: measuring whether coordinating LLM attempts beats a single one
 
-*Report as of 2026-12-12. Its headline figures are recomputed from the run tables by
+*Report as of 2026-12-18. Its headline figures are recomputed from the run tables by
 `dev/recompute_results.py`, which CI runs against this file.*
 
 ## Abstract
@@ -503,11 +503,12 @@ Twelve instrument defects, each of which made results *look better or worse than
 | `StrategyOptimizer` read a second, dead database (0 rows) | strategy effectiveness computed over no data at all |
 | That token fix stopped at the provider; the solver kept copying the draft's tokens and time onto every repair record *(found 2026-10-12)* | **642 of 642 repair records wrong, in runs after the "fix" too**; arm 2's 3.35× is really "at least 3.09×" |
 | Part 2 prompts carried only the "Part Two" article: no rules, no input format *(found 2026-10-13)* | **on 2024 d19 p2 a draft was right only if it guessed the format (16 of 26 that did, 0 of 54 that did not)**; re-run with the statement, the Part 1/Part 2 cliff and most Part 2 walls dissolved (above) |
-| Example tests paired with an illustration instead of the example input *(found 2026-10-13, fixed 2026-10-14)* | a verified program failed its own example test on 25 of 46 audited problems (3 after the fix); solves are unaffected (the oracle decides), **every repair prompt on those problems carried a false failure** |
+| Example tests paired with an illustration instead of the example input *(found 2026-10-13, fixed 2026-10-14; recurred on the AoC 2026 pages, open)* | a verified program failed its own example test on 25 of 46 audited problems (3 after the fix); solves are unaffected (the oracle decides), **every repair prompt on those problems carried a false failure**; on AoC 2026 three parts were mispaired, causing 30 of the 31 times a correct program failed its example |
 | A last day's "Part Two" with no puzzle was attempted and scored as a miss *(found 2026-10-12)* | denominators off by one in two scans (16/24, 9/20), and **a nonexistent problem written up as "the first genuinely unseen problem"** |
 
-Each is fixed with regression tests. The sharpest lesson came from a tally accumulated in prose
-("0/8… 0/11… never solved once") that turned out to have silently dropped the runs where the problem
+Each is fixed with regression tests except that example pairing, whose AoC 2026 recurrence is
+open (`PLAN.md`, "Open"). The sharpest lesson came from a tally accumulated in prose ("0/8…
+0/11… never solved once") that turned out to have silently dropped the runs where the problem
 *did* solve. It had solved 2 of 16 times, and the contradiction was visible all along: the problem was
 in the verified ledger, which it could only be by solving.
 
@@ -530,8 +531,8 @@ in an empty directory holding a copy of its input since 2026-11-11 in the solve 
 any file but its input. And from 2026-11-11 the 60 s timeout, checked every 0.2 s by the memory
 watchdog, could lose a race with a CPU-time limit of the same 60 s, so that 6 timeouts in the
 speed-repair test were recorded as crashes and 3 of its repairs went without the speed guidance;
-the CPU limit sits 10 s above the timeout since 2026-11-12, and the two affected blocks are to be
-rerun under the test's registered rule.
+the CPU limit sits 10 s above the timeout since 2026-11-12, and the two affected blocks were
+rerun under the test's registered rule with the same result, 2/5 each.
 
 ---
 
@@ -549,7 +550,7 @@ the registered code, model digest and Ollama version throughout.
 | Part 1, three drafts a trial | 26/36 trials, **28/36 first drafts** | 2024–2025 scans: 23/30 first drafts (95% interval for the change −19 to +22 points) |
 | Part 2 cold, first drafts | 6/33 | 2024–2025 scans: 8/24 (−38 to +7) |
 | Part 2 with the Part 1 context, first drafts | **20/33** | against cold: +42 points (+18 to +60) |
-| worked examples, scored attempts | 0 of 19 wrong passed; 31 of 86 right failed | the opposite of 2025 d9 p2 |
+| worked examples, scored attempts | 0 of 19 wrong passed; 31 of 86 right failed | 30 of the 31 from mispaired examples |
 
 - **The Part 1 context informs.** The registered test's primary outcome, first drafts, was 6/33
   cold and 20/33 with the context, ahead on 7 of 11 Part 2s and behind on none. The registered
@@ -561,9 +562,11 @@ the registered code, model digest and Ollama version throughout.
   in more than the year: they had the accepted answer cached (so only first drafts compare), drew
   one draft a trial, covered other day positions, and ran before the 2026-10-13 prompt and example
   changes. Cold Part 2 was 15 points lower, an interval that includes no change.
-- **The worked examples rejected correct programs.** On Day 3 Part 1 every draft produced the
-  accepted answer and failed the example, so every trial ended without an answer; posting the
-  answer most trials recorded got it accepted. The examples accepted no wrong answer.
+- **Correct programs failed mispaired examples.** 30 of the 31 correct answers that failed an
+  example did so because the harness paired an example with the wrong result (Day 3 both parts,
+  Day 9 Part 1). On Day 3 Part 1 every draft produced the accepted answer and failed, so every
+  trial ended without an answer; posting the answer most trials recorded got it accepted. The
+  examples accepted no wrong answer.
 - **The run.** Twelve nights, no halt, no intervention, no part solved by hand.
 
 ## Training-data contamination: the largest threat to validity
@@ -670,28 +673,37 @@ one model and twelve puzzles. Other routes, not taken:
 For a verifier-gated setup like this one (a cheap, exact check picks among candidates), from what
 was measured with local models of about 30B:
 
-1. **Extra draws can only pay where a single draft succeeds part of the time.** Independent draws predict
+1. **Give the model everything a person solving the problem would see.** The largest effect
+   measured was missing information: Part 2 posed without its Part 1 statement looked like a
+   capability limit, and restoring the statement took 2024 d19 p2 from 6/20 to 19/19 and, on the
+   unseen AoC 2026 Part 2s, first drafts from 6/33 to 20/33. When a model fails, first ask what
+   it was not told.
+2. **When correct-looking programs all fail the same check, check the check.** On AoC 2026, 30
+   of the 31 times a correct program failed its worked example, the harness had paired the
+   example with the wrong result.
+3. **Extra draws can only pay where a single draft succeeds part of the time.** Independent draws predict
    that at roughly 25–75% per draft three draws lift the solve rate sharply, and near 0% or near
    100% buy little. The lift was measured under the original harness; under the corrected one, on
    the one mid-rate problem (20% per draft), it was not re-established (37% → 46%, p = 0.31):
    repair already lifted the single draft there. Measure the per-draft rate first, and compare
-   against one draft with repair, not one draft alone.
-2. **Don't count on repair to rescue hard problems.** Feedback with true example results and
+   against one draft with repair, not one draft alone. Where every draft fails, more draws buy
+   little: change what the model is given instead.
+4. **Don't count on repair to rescue hard problems.** Feedback with true example results and
    too-high/too-low hints rarely rescued the reference (17 of its 326 solves came from repair);
    another model's repairs did better (14 of 131). A fresh draft or a different
    model is the more reliable second try.
-3. **Check whether failures are timeouts.** Many hard-cell failures are timeouts on the full input,
+5. **Check whether failures are timeouts.** Many hard-cell failures are timeouts on the full input,
    often after passing the example. On 2025 d9 p2 neither more execution time (none of 45
    timed-out drafts finished correctly within 600 s) nor repair guidance asking for a faster
    algorithm (0 of 5 guided repairs solved; registered test inconclusive) rescued them; a fresh
    draft did better. Cap memory as well as time: those drafts grow past 8 GB in seconds.
-4. **Choose a second model by measurement, not by its maker.** Of six candidates, one reliably
+6. **Choose a second model by measurement, not by its maker.** Of six candidates, one reliably
    solved something the reference missed, and no cell was found where the reference reliably beat
    it, so a mix had nothing to add. Measure each model alone on your failure cases and on your
    successes; often one model should replace the other rather than join it.
-5. **Confirm any lead with more trials before acting on it.** Three trials found three leads that
+7. **Confirm any lead with more trials before acting on it.** Three trials found three leads that
    did not survive ten (Ornith on 2024 d14 p2, the reference on 2024 d15 p2 and d20 p2).
-6. **Without a cheap checker, none of this is measured.** Consensus here only ranks candidates;
+8. **Without a cheap checker, none of this is measured.** Consensus here only ranks candidates;
    the oracle decides. Majority voting without a checker is a different arrangement.
 
 ## Where this generalizes, and where it doesn't
@@ -725,13 +737,34 @@ bounds on what such selectors reach; the example-only selector measured on 2025 
 filter-on-examples case, and one worked example let through more wrong drafts than right ones.
 Under the original harness three fresh drafts beat one draft with repair (58% against 42%), and
 repair produced few of the reference model's solves; that is in line with Olausson et al. (2024),
-who find self-repair gains modest once the cost of repair is counted. Contamination of code
-benchmarks by public solutions is a known threat; the planned AoC
-2026 run follows the usual remedy of evaluating on problems released after the models.
+who find self-repair gains modest once the cost of repair is counted.
+
+That extra samples keep solving more problems is established at far larger budgets than three:
+Brown et al. (2024) report coverage rising over four orders of magnitude of samples (15.9% to 56%
+of SWE-bench Lite issues at 250 samples). Schaeffer et al. (2025) note that one problem's failure
+rate falls exponentially in the number of independent attempts; the independence check here is
+that statement measured at three drafts. "Solved by nearly every draft or by nearly none"
+therefore describes a few drafts, not hundreds. The harness finding has a controlled counterpart
+in Larbi et al. (2025), who remove information from benchmark task descriptions and report
+Pass@1 falling by 20 to 40 points across kinds of flaw; the registered AoC 2026 test adds that the
+effect holds on problems the model cannot have seen.
+
+On mixing models the literature disagrees. Li et al. (2025) find that aggregating several outputs
+of the single best model usually beats mixing different models, most of all when the models
+differ in quality. Vallecillos-Ruiz et al. (2025) find an oracle-selected ensemble's upper bound
+up to 83% above the best single model, and that selecting by consensus amplifies common wrong
+outputs. Arm 3 here compared candidates on a few problems and ran no mix, so it adds one case
+of no complementarity found and settles nothing between them.
+
+Contamination of code benchmarks by public solutions is a known threat. Jain et al. (2024) report
+lower scores on problems released after models' cutoffs; the AoC 2026 run follows that remedy,
+and on it Part 1 first drafts solved at the 2024–2025 rate (28/36 against 23/30), which on 36
+trials of one model does not rule out a drop.
 
 The contribution here is not a new method. It is a set of repeated, partly registered
-measurements of these levers on one model's own frontier, an account of the harness defects that
-had to be removed before the measurements meant anything, and the negative results that followed.
+measurements of these levers on one model's own frontier, among them a registered test on
+puzzles published after the model, an account of the harness defects that had to be removed
+before the measurements meant anything, and the negative results that followed.
 
 ## Data and code availability, and reproducing
 
@@ -739,7 +772,7 @@ had to be removed before the measurements meant anything, and the negative resul
   its exact command, and every result file records the commit, Ollama version, model digest and
   package versions it ran with (since 2026-11-09). Packages are pinned in `requirements.lock`.
 - **Data:** per-run, per-trial and per-attempt outcomes, timings, token counts, example verdicts
-  and execution-error kinds for all 124 runs are in `dev/results/`, with each run's commit, Ollama
+  and execution-error kinds for all 125 runs are in `dev/results/`, with each run's commit, Ollama
   version, model digests and machine where recorded (since 2026-11-09).
   `venv/bin/python dev/recompute_results.py` recomputes this document's headline figures from
   those tables, and CI fails when the two disagree.
@@ -759,18 +792,33 @@ behavior changes to be config-gated so they could be A/B'd at all.
 
 ## References
 
+- Brown, B., Juravsky, J., Ehrlich, R., Clark, R., Le, Q. V., Ré, C., & Mirhoseini, A. (2024).
+  Large language monkeys: Scaling inference compute with repeated sampling. arXiv:2407.21787.
 - Chen, B., Zhang, F., Nguyen, A., Zan, D., Lin, Z., Lou, J.-G., & Chen, W. (2023). CodeT: Code
   generation with generated tests. *ICLR 2023*. arXiv:2207.10397.
 - Chen, M., Tworek, J., Jun, H., et al. (2021). Evaluating large language models trained on code.
   arXiv:2107.03374.
 - Fisher, R. A. (1925). *Statistical Methods for Research Workers*. Oliver and Boyd. (Exact test;
   combination of probabilities.)
+- Jain, N., Han, K., Gu, A., Li, W.-D., Yan, F., Zhang, T., Wang, S., Solar-Lezama, A., Sen, K.,
+  & Stoica, I. (2024). LiveCodeBench: Holistic and contamination free evaluation of large
+  language models for code. arXiv:2403.07974.
+- Larbi, M., Akli, A., Papadakis, M., Bouyousfi, R., Cordy, M., Sarro, F., & Le Traon, Y. (2025).
+  When prompts go wrong: Evaluating code model robustness to ambiguous, contradictory, and
+  incomplete task descriptions. arXiv:2507.20439.
+- Li, W., Lin, Y., Xia, M., & Jin, C. (2025). Rethinking mixture-of-agents: Is mixing different
+  large language models beneficial? arXiv:2502.00674.
 - Li, Y., Choi, D., Chung, J., et al. (2022). Competition-level code generation with AlphaCode.
   *Science*, 378(6624), 1092–1097.
 - Newcombe, R. G. (1998). Interval estimation for the difference between independent proportions:
   comparison of eleven methods. *Statistics in Medicine*, 17(8), 873–890.
 - Olausson, T. X., Inala, J. P., Wang, C., Gao, J., & Solar-Lezama, A. (2024). Is self-repair a
   silver bullet for code generation? *ICLR 2024*. arXiv:2306.09896.
+- Schaeffer, R., Kazdan, J., Hughes, J., Juravsky, J., Price, S., Lynch, A., Jones, E., Kirk, R.,
+  Mirhoseini, A., & Koyejo, S. (2025). How do large language monkeys get their power (laws)?
+  arXiv:2502.17578.
+- Vallecillos-Ruiz, F., Hort, M., & Moonen, L. (2025). Wisdom and delusion of LLM ensembles for
+  code generation and repair. arXiv:2510.21513.
 - Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E. H., Narang, S., Chowdhery, A., & Zhou, D.
   (2023). Self-consistency improves chain of thought reasoning in language models. *ICLR 2023*.
   arXiv:2203.11171.

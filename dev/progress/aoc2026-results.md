@@ -37,13 +37,20 @@ registration's end-to-end test on the same account.
    trial, the scans one; the scans cover 2025 d1–12 and 2024 d8–25, not the same day positions;
    the scans ran before the 2026-10-13 prompt and example changes (fingerprints `5b33a3519b5d`,
    `62ee65d6b521`). First drafts are compared because they come before any of those checks.
-4. **The worked examples rejected correct programs; they never accepted a wrong one.** Of the 105
-   scored attempts with an example to check, 0 of 19 the accepted answer rejected passed every
-   example, and 31 of 86 it accepted failed one, 26 of them on Day 3 Part 1 and Day 9 Part 1. On
-   those two days every trial ended with no answer: on Day 3 all 9 drafts produced the accepted
-   answer and all failed the example, and the solve loop takes no answer from a draft that fails
-   it. The submission step pools every recorded answer across trials and posted the accepted one
-   both times. This is the opposite failure to 2025 d9 p2, where the example passed most of the
+4. **Correct programs failed the example tests, almost always because the harness paired an
+   example with the wrong answer; no wrong answer passed.** Of the 105 scored attempts with an
+   example to check, 0 of 19 the accepted answer rejected passed every example, and 31 of 86 it
+   accepted failed one. 30 of the 31 are on three parts where the harness's pairing of example
+   inputs with their stated results (`statement_examples`, `shared/problem_context.py`) attached
+   a result to the wrong example: on Day 3 Part 1 it expected 30 squares on a map that has 2 (30 is
+   the count for the page's last map; maps of the same size were taken for later states of the
+   first, `_redraws`), and Day 3 Part 2 and Day 9 Part 1 were also paired wrongly. The other
+   one, on Day 6 Part 1, is a correct pair that a correct program failed. On Day 3 and Day 9
+   Part 1 every trial ended with no answer: on Day 3 all 9 drafts produced the accepted answer
+   and all failed the example, and the solve loop takes no answer from a draft that fails it. The
+   submission step pools every recorded answer across trials and posted the accepted one both
+   times. So this run does not show unseen examples rejecting right answers; it shows a pairing
+   defect, open in `PLAN.md`. On 2025 d9 p2, correctly paired, the example passed most of the
    answers the oracle rejected (`m5pro-d9p2-replication.md`).
 5. **The run itself.** Twelve unattended nights, 2026-12-01 to 12-12, each completed: cookie
    check, one fetch, the hidden-text audit (no day held), sandboxed trials with the network denied,
@@ -77,12 +84,17 @@ taken after the examples and consensus, and on those days no draft passed the ex
 
 - **Day 7 Part 2.** The question asks for the coordinates of an X, and no location in the input
   is named `X`. All three context trials looked up a location named `X` and stopped with
-  the same error; the cold trials returned `0` and `0,0`, both posted and wrong. A reading not
-  yet checked: the resolved locations, plotted, draw an X, and the answer is where its strokes
-  cross.
+  the same error; the cold trials returned `0` and `0,0`, both posted and wrong. Checked after
+  the run, offline: no instruction gives X's position, and one places another location relative
+  to X. Solved as one system of equations, the instructions place 628 of the 917 named locations
+  (no contradictions), X among them, exactly. The programs resolved each name from its own
+  definition, forwards, so a name with none, X, raised the error. Whether that position is the
+  accepted answer is not known: nothing was posted. Plotted, the placed locations do not draw an
+  X.
 - **Day 9 Part 2.** `0` wrong, `3556916509` too low (which ruled out the other numbers), then the
   text `None` wrong: three wrong, the part's budget.
-- **Day 10 Part 2.** The only candidates, `0` and `1`, both wrong.
+- **Day 10 Part 2.** The only candidates, `0` and `1`, both wrong; every context draft ran past
+  the time limit.
 - **Day 12 Part 1.** `19472200` too low, which ruled out `-1`, `0` and `18`; then `None`, wrong.
 
 Two weaknesses in the submission step, neither of which cost an answer that could have been
@@ -90,10 +102,10 @@ right. An answer that was the text `None` (a program printing Python's `None`) w
 and was posted twice, each time when "too low" had already ruled out every other candidate; it is
 no longer one (fixed after the run, in `submission/policy.py`). And answers that failed the
 worked examples are posted when nothing better exists, which spent budget on `0`, `0,0` and `1`
-but also got Day 3 Part 1 accepted, where every correct draft failed the example; they are still
-posted, by the maintainer's decision.
+but also got Day 3 Part 1 accepted, where every correct draft failed a mispaired example; they are
+still posted, by the maintainer's decision.
 
 ## Not in this write-up
 
-The Day 7 reading above, and whether a second model would have solved what this one missed (a
-portfolio test on these puzzles, offline against the accepted answers), are open, in `PLAN.md`.
+Whether a second model would have solved what this one missed. The maintainer closed that
+question with the AoC experiments (2026-12-17): it is not planned.
