@@ -6,7 +6,8 @@ Run unattended by launchd at 02:00 Pacific, five hours after each puzzle's relea
 dev/progress/aoc2026-registration.md, "The nightly run":
 
   1. Refuses to start unless a named account is active (AOC_ACCOUNT) and generated code
-     runs without network (execution.deny_network / DENY_NETWORK).
+     runs without network (execution.deny_network / DENY_NETWORK). The by-hand commands
+     (--release-day, --clear-halt, --refresh-page) also refuse without a named account.
   2. One request checks the session; the run stops, loudly, if it has expired.
   3. Fetches the day's page and input once. If either is unavailable it stops and
      reports; it never polls. The page is audited for hidden text: the prompt never sees it
@@ -405,6 +406,11 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="Clear a submission halt after reviewing it, and exit")
     args = parser.parse_args(argv)
 
+    if (args.clear_halt or args.release_day or args.refresh_page) and not settings.account_name():
+        # Without a named account these would act on the maintainer's workspace: its
+        # submission state, its released days, and a page fetched with its cookie.
+        print("AOC_ACCOUNT is not set: these act only on a named account", file=sys.stderr)
+        return 2
     plan = Plan.load(args.plan)
     if args.year:
         plan.year = args.year
