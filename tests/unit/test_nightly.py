@@ -339,3 +339,21 @@ def test_the_launchd_job_keeps_the_mac_awake_and_runs_as_the_experiment_account(
     ]
     assert job["EnvironmentVariables"] == {"AOC_ACCOUNT": "experiment", "DENY_NETWORK": "true"}
     assert job["StartCalendarInterval"] == {"Hour": 2, "Minute": 0}
+
+
+@pytest.mark.parametrize("args", [["--clear-halt"], ["--release-day", "1"], ["--refresh-page", "1"]])
+def test_the_by_hand_commands_refuse_without_a_named_account(account, monkeypatch, capsys, args):
+    # Without AOC_ACCOUNT they would act on the maintainer's workspace, the repository root.
+    monkeypatch.setattr(config, "AOC_ACCOUNT", "")
+    monkeypatch.setattr(nightly, "clear_halt", lambda: pytest.fail("cleared a halt"))
+    monkeypatch.setattr(nightly, "release_day", lambda y, d: pytest.fail("released a day"))
+    import shared.aoc
+    monkeypatch.setattr(shared.aoc, "refresh_problem_page", lambda y, d: pytest.fail("fetched a page"))
+
+    assert nightly.main(args) == 2
+    assert "AOC_ACCOUNT" in capsys.readouterr().err
+
+
+def test_the_by_hand_commands_run_as_the_named_account(account, capsys):
+    assert nightly.main(["--clear-halt"]) == 0
+    assert "no halt was set" in capsys.readouterr().out
