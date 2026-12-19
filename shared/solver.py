@@ -467,10 +467,22 @@ class BaseSolver(GenerationMixin, ConsensusMixin, RepairMixin):
                 logging.info("Top models after filtering: %s", available[:limit])
                 return available[:limit]
 
-        # Cold-start or all suggested models unavailable: fall back to local models
-        fallback = list(self.models.keys())[:limit]
-        logging.info(f"Top models: [] -> using fallback models {fallback}")
-        return fallback
+        # No ranking yet (a cold start, as in every pinned experiment) or none of the
+        # ranked models is installed: use the configured models in order. This is the
+        # normal path, not the fallback stage (enable_fallback_models), so the log
+        # does not call it one.
+        configured = list(self.models.keys())[:limit]
+        if raw_models:
+            logging.info(
+                "None of the ranked models %s is available for role %s: using the "
+                "configured models %s", raw_models, role, configured,
+            )
+        else:
+            logging.info(
+                "No ranked models for role %s yet: using the configured models %s",
+                role, configured,
+            )
+        return configured
 
     async def _get_existing_solution(
         self, year: int, day: int, part: int

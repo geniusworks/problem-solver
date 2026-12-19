@@ -53,16 +53,39 @@ class DummyEmptyLearningDatabase(DummyLearningDatabase):
         return []
 
 
-def test_get_top_models_falls_back_to_local_models_when_db_empty(monkeypatch, tmp_path):
+def test_get_top_models_uses_the_configured_models_when_db_empty(monkeypatch, tmp_path):
     monkeypatch.setattr(solver_module, "LearningDatabase", DummyEmptyLearningDatabase)
 
     solver = _make_solver(tmp_path)
 
     result = solver._get_top_models("general", "primary", limit=1, min_success_rate=0.5)
 
-    # Should fall back to local models when DB returns no entries
+    # Should use the configured models when DB returns no entries
     assert result == ["fallback-1"]
 
     assert DummyEmptyLearningDatabase.last_instance is not None
     # Ensure DB was still queried
     assert DummyEmptyLearningDatabase.last_instance.calls == [("general", "primary", 1, 0.5)]
+
+
+def test_a_cold_start_is_logged_as_the_configured_models_not_a_fallback(monkeypatch, tmp_path, caplog):
+    # Every pinned experiment starts cold, and its logs read "using fallback models",
+    # which is the name of a different stage (enable_fallback_models).
+    monkeypatch.setattr(solver_module, "LearningDatabase", DummyEmptyLearningDatabase)
+    solver = _make_solver(tmp_path)
+
+    with caplog.at_level("INFO"):
+        solver._get_top_models("general", "primary", limit=2)
+
+    assert "No ranked models for role primary yet: using the configured models" in caplog.text
+    assert "fallback" not in caplog.text.replace("'fallback-1', 'fallback-2'", "")
+
+
+def test_unavailable_ranked_models_are_named_in_the_log(monkeypatch, tmp_path, caplog):
+    monkeypatch.setattr(solver_module, "LearningDatabase", DummyLearningDatabase)
+    solver = _make_solver(tmp_path)
+
+    with caplog.at_level("INFO"):
+        assert solver._get_top_models("general", "primary", limit=1) == ["fallback-1"]
+
+    assert "None of the ranked models ['db-model-1', 'db-model-2'] is available" in caplog.text
