@@ -137,7 +137,16 @@ it. In order of how much they changed the project:
 5. **Repair rarely rescued the reference model, and the hardest failures are speed**, which, on
    the problem tested, neither more time nor a repair told to find a faster algorithm fixed. → [Findings the thesis did not predict](RESULTS.md#findings-the-thesis-did-not-predict)
 6. **Measurement is most of the work:** twelve instrument defects, each of which moved results.
+   One recurred on AoC 2026: mispaired worked examples caused 30 of the 31 times a correct
+   program failed its example, so when every program fails the same check, check the check.
    → [What the measurements cost](RESULTS.md#what-the-measurements-cost-in-credibility-and-why-that-matters)
+
+Most of these match published research: missing information lowers solve rates, extra samples
+help where one attempt succeeds part of the time, and self-repair gains are modest. On mixing
+models the literature disagrees, and the comparison here ran no mix. What this project adds is not
+a new method: it is repeated, partly registered measurements on one model, among them a test on
+twelve puzzles published after the model, so it cannot have remembered them, and an account of the
+harness defects that had to be removed first. → [Related work](RESULTS.md#related-work) · [Practical recommendations](RESULTS.md#practical-recommendations)
 
 The dated record behind each finding is in [`dev/progress/`](dev/progress/); the run tables are in
 [`dev/results/`](dev/results/).

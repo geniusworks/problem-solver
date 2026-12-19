@@ -1,6 +1,6 @@
 # Results: measuring whether coordinating LLM attempts beats a single one
 
-*Report as of 2026-12-12. Its headline figures are recomputed from the run tables by
+*Report as of 2026-12-18. Its headline figures are recomputed from the run tables by
 `dev/recompute_results.py`, which CI runs against this file.*
 
 ## Abstract
@@ -503,11 +503,12 @@ Twelve instrument defects, each of which made results *look better or worse than
 | `StrategyOptimizer` read a second, dead database (0 rows) | strategy effectiveness computed over no data at all |
 | That token fix stopped at the provider; the solver kept copying the draft's tokens and time onto every repair record *(found 2026-10-12)* | **642 of 642 repair records wrong, in runs after the "fix" too**; arm 2's 3.35× is really "at least 3.09×" |
 | Part 2 prompts carried only the "Part Two" article: no rules, no input format *(found 2026-10-13)* | **on 2024 d19 p2 a draft was right only if it guessed the format (16 of 26 that did, 0 of 54 that did not)**; re-run with the statement, the Part 1/Part 2 cliff and most Part 2 walls dissolved (above) |
-| Example tests paired with an illustration instead of the example input *(found 2026-10-13, fixed 2026-10-14)* | a verified program failed its own example test on 25 of 46 audited problems (3 after the fix); solves are unaffected (the oracle decides), **every repair prompt on those problems carried a false failure** |
+| Example tests paired with an illustration instead of the example input *(found 2026-10-13, fixed 2026-10-14; recurred on the AoC 2026 pages, open)* | a verified program failed its own example test on 25 of 46 audited problems (3 after the fix); solves are unaffected (the oracle decides), **every repair prompt on those problems carried a false failure**; on AoC 2026 three parts were mispaired, causing 30 of the 31 times a correct program failed its example |
 | A last day's "Part Two" with no puzzle was attempted and scored as a miss *(found 2026-10-12)* | denominators off by one in two scans (16/24, 9/20), and **a nonexistent problem written up as "the first genuinely unseen problem"** |
 
-Each is fixed with regression tests. The sharpest lesson came from a tally accumulated in prose
-("0/8… 0/11… never solved once") that turned out to have silently dropped the runs where the problem
+Each is fixed with regression tests except that example pairing, whose AoC 2026 recurrence is
+open (`PLAN.md`, "Open"). The sharpest lesson came from a tally accumulated in prose ("0/8…
+0/11… never solved once") that turned out to have silently dropped the runs where the problem
 *did* solve. It had solved 2 of 16 times, and the contradiction was visible all along: the problem was
 in the verified ledger, which it could only be by solving.
 
@@ -530,8 +531,8 @@ in an empty directory holding a copy of its input since 2026-11-11 in the solve 
 any file but its input. And from 2026-11-11 the 60 s timeout, checked every 0.2 s by the memory
 watchdog, could lose a race with a CPU-time limit of the same 60 s, so that 6 timeouts in the
 speed-repair test were recorded as crashes and 3 of its repairs went without the speed guidance;
-the CPU limit sits 10 s above the timeout since 2026-11-12, and the two affected blocks are to be
-rerun under the test's registered rule.
+the CPU limit sits 10 s above the timeout since 2026-11-12, and the two affected blocks were
+rerun under the test's registered rule with the same result, 2/5 each.
 
 ---
 
@@ -672,28 +673,37 @@ one model and twelve puzzles. Other routes, not taken:
 For a verifier-gated setup like this one (a cheap, exact check picks among candidates), from what
 was measured with local models of about 30B:
 
-1. **Extra draws can only pay where a single draft succeeds part of the time.** Independent draws predict
+1. **Give the model everything a person solving the problem would see.** The largest effect
+   measured was missing information: Part 2 posed without its Part 1 statement looked like a
+   capability limit, and restoring the statement took 2024 d19 p2 from 6/20 to 19/19 and, on the
+   unseen AoC 2026 Part 2s, first drafts from 6/33 to 20/33. When a model fails, first ask what
+   it was not told.
+2. **When correct-looking programs all fail the same check, check the check.** On AoC 2026, 30
+   of the 31 times a correct program failed its worked example, the harness had paired the
+   example with the wrong result.
+3. **Extra draws can only pay where a single draft succeeds part of the time.** Independent draws predict
    that at roughly 25–75% per draft three draws lift the solve rate sharply, and near 0% or near
    100% buy little. The lift was measured under the original harness; under the corrected one, on
    the one mid-rate problem (20% per draft), it was not re-established (37% → 46%, p = 0.31):
    repair already lifted the single draft there. Measure the per-draft rate first, and compare
-   against one draft with repair, not one draft alone.
-2. **Don't count on repair to rescue hard problems.** Feedback with true example results and
+   against one draft with repair, not one draft alone. Where every draft fails, more draws buy
+   little: change what the model is given instead.
+4. **Don't count on repair to rescue hard problems.** Feedback with true example results and
    too-high/too-low hints rarely rescued the reference (17 of its 326 solves came from repair);
    another model's repairs did better (14 of 131). A fresh draft or a different
    model is the more reliable second try.
-3. **Check whether failures are timeouts.** Many hard-cell failures are timeouts on the full input,
+5. **Check whether failures are timeouts.** Many hard-cell failures are timeouts on the full input,
    often after passing the example. On 2025 d9 p2 neither more execution time (none of 45
    timed-out drafts finished correctly within 600 s) nor repair guidance asking for a faster
    algorithm (0 of 5 guided repairs solved; registered test inconclusive) rescued them; a fresh
    draft did better. Cap memory as well as time: those drafts grow past 8 GB in seconds.
-4. **Choose a second model by measurement, not by its maker.** Of six candidates, one reliably
+6. **Choose a second model by measurement, not by its maker.** Of six candidates, one reliably
    solved something the reference missed, and no cell was found where the reference reliably beat
    it, so a mix had nothing to add. Measure each model alone on your failure cases and on your
    successes; often one model should replace the other rather than join it.
-5. **Confirm any lead with more trials before acting on it.** Three trials found three leads that
+7. **Confirm any lead with more trials before acting on it.** Three trials found three leads that
    did not survive ten (Ornith on 2024 d14 p2, the reference on 2024 d15 p2 and d20 p2).
-6. **Without a cheap checker, none of this is measured.** Consensus here only ranks candidates;
+8. **Without a cheap checker, none of this is measured.** Consensus here only ranks candidates;
    the oracle decides. Majority voting without a checker is a different arrangement.
 
 ## Where this generalizes, and where it doesn't
@@ -752,8 +762,9 @@ and on it Part 1 first drafts solved at the 2024–2025 rate (28/36 against 23/3
 trials of one model does not rule out a drop.
 
 The contribution here is not a new method. It is a set of repeated, partly registered
-measurements of these levers on one model's own frontier, an account of the harness defects that
-had to be removed before the measurements meant anything, and the negative results that followed.
+measurements of these levers on one model's own frontier, among them a registered test on
+puzzles published after the model, an account of the harness defects that had to be removed
+before the measurements meant anything, and the negative results that followed.
 
 ## Data and code availability, and reproducing
 
