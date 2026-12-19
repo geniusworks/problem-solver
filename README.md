@@ -14,7 +14,10 @@ and, more to the point, whether that could be *measured* rather than asserted.
 introduction for anyone, technical or not.
 
 **▶ [Problem Solver in detail, in five and a half minutes](https://youtu.be/0jn4Baeyyn8)**: how it
-works, how I got here, what I learned and what's next. Both have captions.
+works, how I got here, what I learned and what's next.
+
+**▶ [Problem Solver: the 2026 test, in seven minutes](https://youtu.be/MuXoPoakXSQ)**: twelve new
+puzzles the model couldn't have seen, what happened, and four lessons. All three have captions.
 
 > ### The quick version
 >
