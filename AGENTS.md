@@ -138,4 +138,6 @@ To reproduce any result recorded before 2026-10-13, also add
 `problem_context=legacy,analysis_temperature=model_default,example_tests=parser`: those runs posed
 Part 2 without the Part 1 statement (`dev/progress/part2-prompt-omits-part1.md`), and these
 settings keep their fingerprints. The runs of 2026-10-13 itself need only `example_tests=parser`
-(`dev/progress/example-tests-mispaired.md`).
+(`dev/progress/example-tests-mispaired.md`), and so does the AoC 2026 context test's cold arm,
+which recorded `example_tests=page` under `problem_context=legacy` but ran with the parser's pairs
+until 2026-12-19.

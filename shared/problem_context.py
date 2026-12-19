@@ -258,21 +258,43 @@ def resembles_input(block: str, puzzle_input: str) -> bool:
     return _sectioned(block) == _sectioned(puzzle_input)
 
 
+def _excerpt(block: str, earlier: List[str]) -> bool:
+    """Whether every line of a block is a line of an earlier example input."""
+    lines = block.splitlines()
+    return any(all(line in other.splitlines() for line in lines) for other in earlier)
+
+
 def _redraws(block: str, earlier: List[str]) -> bool:
     """Whether a block re-shows an example input already given, not a new one.
 
     Either an excerpt (every line is a line of an earlier input) or a later
     state of it (same number of lines, same widths).
     """
+    if _excerpt(block, earlier):
+        return True
     lines = block.splitlines()
     widths = [len(line) for line in lines]
-    for other in earlier:
-        other_lines = other.splitlines()
-        if all(line in other_lines for line in lines):
-            return True
-        if len(lines) > 1 and widths == [len(line) for line in other_lines]:
-            return True
-    return False
+    return len(lines) > 1 and any(
+        widths == [len(line) for line in other.splitlines()] for other in earlier
+    )
+
+
+def _introduces_next_block(element: Any) -> bool:
+    """Whether a stated result's sentence introduces the code block after it.
+
+    "This map contains <em>30</em> squares:" followed by a map states the result
+    of that map, not of the one above; a sentence ending in a full stop states
+    the result of the example above it.
+    """
+    sentence = element.find_parent(["p", "li"])
+    if sentence is None or not sentence.get_text().rstrip().endswith(":"):
+        return False
+    if re.search(r"\babove\b", sentence.get_text()):
+        # "In the above example, there are exactly 40 IDs ...:" then the IDs:
+        # the result is the example's above, the block a listing of it.
+        return False
+    following = sentence.find_next_sibling()
+    return following is not None and following.name == "pre"
 
 
 def statement_examples(
@@ -286,6 +308,12 @@ def statement_examples(
     example-tests-mispaired.md). Here an example input is a block that
     resembles the puzzle input and does not re-show an earlier one; its result
     is the last emphasised integer between it and the next example input. A
+    result in a sentence that ends with a colon right before a block belongs to
+    that block instead, which is then an example of its own even when it has
+    the shape of an earlier one (AoC 2026 days 3 and 9), unless the block only
+    repeats lines of an earlier example (2025 d10: one machine of the list), or
+    the sentence refers to the example above (2026 d11 p2: "In the above
+    example, there are exactly 40 ...:" before the list of them). A
     Part Two article with no example input of its own states a result for Part
     One's example. When Part One has several examples, Part Two gets no pairs:
     its results refer back to them by description.
@@ -323,6 +351,7 @@ def statement_examples(
             # result belongs to cannot be read off the markup.
             return []
         current = inputs[0] if own_part and inputs else None
+        introduced: Optional[str] = None  # a result whose sentence introduces the next block
         for element in article.find_all(["pre", "em"]):
             if element.name == "pre":
                 code = element.find("code")
@@ -332,14 +361,32 @@ def statement_examples(
                 is_input = resembles_input(block, puzzle_input) or (
                     lone and _sectioned(block) == _sectioned(puzzle_input)
                 )
-                if is_input and not _redraws(block, inputs):
+                if (
+                    is_input and introduced is not None and not _excerpt(block, inputs)
+                ):
+                    if block not in inputs:
+                        inputs.append(block)
+                    current = block
+                    if own_part:
+                        results[block] = introduced
+                elif introduced is not None and own_part and current is not None:
+                    # It introduces a drawing, a part of the current example or
+                    # a listing of its answer (2026 d11 p2: the 40 IDs), not an
+                    # example of its own: the result is the current example's.
+                    results[current] = introduced
+                elif is_input and not _redraws(block, inputs):
                     inputs.append(block)
                     current = block
+                introduced = None
                 continue
-            if not own_part or current is None or element.find_parent("pre"):
+            if element.find_parent("pre"):
                 continue
             in_code = element.find_parent("code") or element.find("code")
             text = element.get_text().strip()
-            if in_code and re.fullmatch(r"-?\d+", text):
+            if not (in_code and re.fullmatch(r"-?\d+", text)):
+                continue
+            if _introduces_next_block(element):
+                introduced = text
+            elif own_part and current is not None:
                 results[current] = text
     return [(block, results[block]) for block in inputs if block in results]

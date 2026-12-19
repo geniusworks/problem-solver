@@ -103,7 +103,8 @@ class SolverConfig:
     #   "parser" -> the parser's pairing, which attaches a result to the code
     #               block above it, often an illustration. Every run before
     #               2026-10-14; a verified program fails 25 of 46 of these
-    #               (dev/progress/example-tests-mispaired.md).
+    #               (dev/progress/example-tests-mispaired.md). Until 2026-12-19
+    #               also every problem_context="legacy" run, whatever this said.
     example_tests: str = "page"
 
     # Under problem_context=aoc, whether each trial must solve Part One before

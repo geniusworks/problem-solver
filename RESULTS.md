@@ -503,11 +503,10 @@ Twelve instrument defects, each of which made results *look better or worse than
 | `StrategyOptimizer` read a second, dead database (0 rows) | strategy effectiveness computed over no data at all |
 | That token fix stopped at the provider; the solver kept copying the draft's tokens and time onto every repair record *(found 2026-10-12)* | **642 of 642 repair records wrong, in runs after the "fix" too**; arm 2's 3.35× is really "at least 3.09×" |
 | Part 2 prompts carried only the "Part Two" article: no rules, no input format *(found 2026-10-13)* | **on 2024 d19 p2 a draft was right only if it guessed the format (16 of 26 that did, 0 of 54 that did not)**; re-run with the statement, the Part 1/Part 2 cliff and most Part 2 walls dissolved (above) |
-| Example tests paired with an illustration instead of the example input *(found 2026-10-13, fixed 2026-10-14; recurred on the AoC 2026 pages, open)* | a verified program failed its own example test on 25 of 46 audited problems (3 after the fix); solves are unaffected (the oracle decides), **every repair prompt on those problems carried a false failure**; on AoC 2026 three parts were mispaired, causing 30 of the 31 times a correct program failed its example |
+| Example tests paired with an illustration instead of the example input *(found 2026-10-13, fixed 2026-10-14; two gaps found on AoC 2026, fixed 2026-12-19)* | a verified program failed its own example test on 25 of 46 audited problems (3 after the fix); solves are unaffected (the oracle decides), **every repair prompt on those problems carried a false failure**; on AoC 2026 the fix missed results stated before their example, and never reached runs with `problem_context=legacy`: 30 of the 31 times a correct program failed its example, and two cold-arm trials of the context test lost a correct answer |
 | A last day's "Part Two" with no puzzle was attempted and scored as a miss *(found 2026-10-12)* | denominators off by one in two scans (16/24, 9/20), and **a nonexistent problem written up as "the first genuinely unseen problem"** |
 
-Each is fixed with regression tests except that example pairing, whose AoC 2026 recurrence is
-open (`PLAN.md`, "Open"). The sharpest lesson came from a tally accumulated in prose ("0/8…
+Each is fixed with regression tests. The sharpest lesson came from a tally accumulated in prose ("0/8…
 0/11… never solved once") that turned out to have silently dropped the runs where the problem
 *did* solve. It had solved 2 of 16 times, and the contradiction was visible all along: the problem was
 in the verified ledger, which it could only be by solving.
@@ -556,15 +555,20 @@ the registered code, model digest and Ollama version throughout.
   cold and 20/33 with the context, ahead on 7 of 11 Part 2s and behind on none. The registered
   reading for 30 points or more is *confirms*: the headline's gain does not need recall. The
   interval treats trials as independent; they cluster by problem, which the per-problem signs
-  show. With repair, beside it: 4/33 and 21/33.
+  show. With repair, beside it: 4/33 and 21/33. The cold 4 is low: under `problem_context=legacy`
+  the solver ignored `example_tests=page` and tested drafts against the parser's pairs, and on
+  Day 3 Part 2 two cold trials discarded a correct first draft that failed a mispaired example;
+  without that it would have been 6/33, its first-draft figure.
 - **Unseen, the model did about as well on Part 1.** The comparison is with the single-draft
   cross-year scans, Part 2 posed without the Part 1 statement as in the 2026 cold arm. They differ
   in more than the year: they had the accepted answer cached (so only first drafts compare), drew
   one draft a trial, covered other day positions, and ran before the 2026-10-13 prompt and example
   changes. Cold Part 2 was 15 points lower, an interval that includes no change.
 - **Correct programs failed mispaired examples.** 30 of the 31 correct answers that failed an
-  example did so because the harness paired an example with the wrong result (Day 3 both parts,
-  Day 9 Part 1). On Day 3 Part 1 every draft produced the accepted answer and failed, so every
+  example did so because the harness paired an example with the wrong result: the page pairing
+  on Day 3 and Day 9 Part 1, which gave a result to the block above the sentence introducing its
+  example, and the parser's pairing on Day 3 Part 2, which the cold arm used. Both fixed
+  2026-12-19. On Day 3 Part 1 every draft produced the accepted answer and failed, so every
   trial ended without an answer; posting the answer most trials recorded got it accepted. The
   examples accepted no wrong answer.
 - **The run.** Twelve nights, no halt, no intervention, no part solved by hand.

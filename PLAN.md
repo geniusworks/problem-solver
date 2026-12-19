@@ -3,23 +3,25 @@
 What is open now, then the path beyond AoC. The sections after those are the record of how the
 roadmap got here.
 
-## Open (as of 2026-12-17)
+## Open (as of 2026-12-19)
 
 Each thesis arm has a verdict (`RESULTS.md`): sampling measured and replicated under the original
 harness, not re-established under the corrected one (on 2025 d9 p2, its one mid-rate problem, a
 powered test was inconclusive and its registered replication gave p = 0.31,
 `m5pro-d9p2-replication.md`); economics splits by whether time or tokens
 is the binding cost; portfolios: the one complementary pair was one-way, so the ensemble was not
-run. In priority order; nothing starts without the maintainer's go, and each item says what it waits
-on:
+run. Nothing on AoC is open. What follows is "Beyond AoC", step 1 first; nothing starts without
+the maintainer's go.
 
-1. **Fix the worked-example pairing.** On the AoC 2026 pages `statement_examples`
-   (`shared/problem_context.py`) attached a stated result to the wrong example on Day 3 (both
-   parts) and Day 9 Part 1: 30 of the 31 times a correct program failed its example
-   (`aoc2026-results.md`). On Day 3 maps of the same size were taken for later states of the first
-   (`_redraws`). A fix with those pages as tests (skipped when the cached pages are absent), then
-   the pairing audit (`dev/audit_example_pairing.py`) re-run on every cached page. *Waits on* code;
-   no GPU time. An instrument change for any later run.
+Done 2026-12-19:
+- **Worked-example pairing fixed** (`example-tests-mispaired.md`). Two gaps behind 30 of the 31
+  times a correct 2026 program failed its example: results stated in the sentence introducing
+  their example went to the block above (Day 3 and Day 9 Part 1), and under
+  `problem_context=legacy` the solver ignored `example_tests=page` and used the parser's pairs
+  (Day 3 Part 2, the context test's cold arm, whose with-repair 4/33 would otherwise have been
+  6/33). On the 2026 pages all 18 accepted programs with a paired example now reproduce it; the
+  2024–2025 pairs are unchanged. An instrument change for any later run
+  (`dev/benchmarks/cross-machine-results.md`); no GPU time.
 
 Done 2026-12-17:
 - **No more AoC experiments to refine the thesis** (maintainer's decision). On these puzzles and
@@ -40,7 +42,7 @@ Done 2026-12-12:
   reading is *confirms*. The headline stands.
 - **Worked examples on unseen problems:** of the scored attempts, they accepted none of 19 wrong
   answers and rejected 31 of 86 right ones, 30 of them because the harness paired an example with
-  the wrong result (Open, item 1); 26 were on two Part 1s whose answers the submission step's
+  the wrong result (fixed 2026-12-19); 26 were on two Part 1s whose answers the submission step's
   pooling still got accepted.
 - **Answers that failed the worked examples are still posted** when nothing better exists
   (maintainer's decision). On the 2026 run that spent wrong posts on `0`, `0,0` and `1`, within
@@ -103,7 +105,7 @@ of the reference model's 326 solves).
    this problem one worked example lets through more wrong drafts than right ones. **On unseen
    problems 2026-12-12** (`aoc2026-results.md`, every scored AoC 2026 attempt): the examples
    accepted none of 19 wrong answers and rejected 31 of 86 right ones, 30 of the 31 through a
-   pairing defect in the harness (Open, item 1), not the examples themselves. What remains: the same
+   pairing defect in the harness (fixed 2026-12-19), not the examples themselves. What remains: the same
    with more than one example where the page has them. This stands in for the partial checkers
    of other domains (unit tests, static analysis). Small, no new GPU work beyond that set.
 2. **Where is AoC hard-wired?** Audit the seams (verification is keyed on year/day/part,
